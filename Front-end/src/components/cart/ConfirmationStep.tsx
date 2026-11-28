@@ -68,10 +68,7 @@ export default function ConfirmationStep({
           <div className="flex flex-col divide-y divide-gray-200/70">
             {items.map((item) => {
               const thumbnail =
-                item.variant.image ||
-                item.product.image ||
-                item.product.images?.[0] ||
-                "";
+                item.product.image || item.variant.images?.[0] || "";
               const lineTotal = item.product.price * item.quantity;
 
               return (

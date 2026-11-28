@@ -1,44 +1,42 @@
+// src/components/blog/BlogHero.tsx
 import { useState } from "react";
 import type { BlogPost } from "../../types/product";
 
 interface BlogHeroProps {
   posts: BlogPost[];
+  likedIds: number[];
+  bookmarkedIds: number[];
   onReadMore: (post: BlogPost) => void;
   onToggleLike: (postId: number) => void;
+  onToggleBookmark: (postId: number) => void;
 }
 
 export default function BlogHero({
   posts,
+  likedIds,
+  bookmarkedIds,
   onReadMore,
   onToggleLike,
+  onToggleBookmark,
 }: BlogHeroProps) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [bookmarkedIds, setBookmarkedIds] = useState<number[]>([]);
 
   if (!posts.length) return null;
 
   const activePost = posts[activeIndex] ?? posts[0];
   const isBookmarked = bookmarkedIds.includes(activePost.id);
+  const isLiked = likedIds.includes(activePost.id);
 
   const bgColor = activePost.theme?.bgColor ?? "#A891C7";
   const accentColor = activePost.theme?.accentColor ?? "#F5B400";
-
-  function handleToggleBookmark() {
-    setBookmarkedIds((prev) =>
-      prev.includes(activePost.id)
-        ? prev.filter((id) => id !== activePost.id)
-        : [...prev, activePost.id],
-    );
-  }
 
   return (
     <section
       style={{ backgroundColor: bgColor }}
       className="w-full text-white transition-colors duration-500 overflow-hidden"
     >
-      {/* Constrained strictly within 1440px */}
       <div className="relative max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
-        {/* ================= MOBILE BACKGROUND IMAGE (< 640px) ================= */}
+        {/* Mobile background preview image */}
         <div className="pointer-events-none absolute inset-y-0 right-0 w-[56%] sm:hidden overflow-hidden">
           <img
             src={activePost.image}
@@ -53,17 +51,17 @@ export default function BlogHero({
           />
         </div>
 
-        {/* ================= MAIN LAYOUT (Rigid 2-col Grid on sm+) ================= */}
+        {/* Main Grid */}
         <div className="relative z-10 grid grid-cols-1 sm:grid-cols-[1.45fr_1fr] lg:grid-cols-[1.35fr_1fr] items-stretch gap-4 lg:gap-8 min-h-[380px] sm:min-h-[460px] lg:min-h-[540px]">
-          {/* LEFT COLUMN: Bookmark + Content + 3-Story Selector */}
-          <div className="py-10 sm:py-10 lg:py-14 flex items-center">
+          {/* Left Column: Bookmark + Text Content */}
+          <div className="py-10 lg:py-14 flex items-center">
             <div className="w-full flex items-start gap-4 lg:gap-8">
-              {/* Bookmark Icon (Tablet & Desktop) */}
+              {/* Bookmark (Wishlist) Button */}
               <button
                 type="button"
-                onClick={handleToggleBookmark}
+                onClick={() => onToggleBookmark(activePost.id)}
                 aria-label={isBookmarked ? "Remove bookmark" : "Bookmark story"}
-                className="hidden sm:flex pt-1.5 text-white/75 hover:text-white transition shrink-0"
+                className="hidden sm:flex pt-1.5 transition shrink-0"
               >
                 <svg
                   className="w-4 h-5 lg:w-5 lg:h-6"
@@ -71,22 +69,26 @@ export default function BlogHero({
                   viewBox="0 0 24 24"
                 >
                   <path
-                    fillOpacity={isBookmarked ? 1 : 0.45}
+                    className={
+                      isBookmarked
+                        ? "text-[#FF8A00]"
+                        : "text-white/50 hover:text-white"
+                    }
                     d="M6 2a2 2 0 00-2 2v18l8-4 8 4V4a2 2 0 00-2-2H6z"
                   />
                 </svg>
               </button>
 
-              <div className="w-full max-w-[78%] sm:max-w-none text-left min-w-0">
+              <div className="w-full max-w-[85%] sm:max-w-none text-left min-w-0">
                 <h1 className="text-2xl sm:text-2xl md:text-3xl lg:text-4xl font-extrabold uppercase leading-[1.15] tracking-wide">
                   {activePost.title}
                 </h1>
 
-                <p className="mt-3.5 sm:mt-4 text-xs sm:text-xs lg:text-sm text-white/90 sm:uppercase leading-relaxed max-w-[460px]">
+                <p className="mt-3.5 sm:mt-4 text-xs lg:text-sm text-white/90 leading-relaxed max-w-[460px]">
                   {activePost.excerpt}
                 </p>
 
-                {/* Meta Row */}
+                {/* Meta Row: Date, Like button, Comments */}
                 <div className="mt-4 sm:mt-5 flex items-center gap-4 sm:gap-6 text-[11px] sm:text-xs text-white/85">
                   <span className="flex items-center gap-1.5">
                     <svg
@@ -103,14 +105,15 @@ export default function BlogHero({
                     <span>{activePost.publishedAt}</span>
                   </span>
 
+                  {/* LIKE BUTTON */}
                   <button
                     type="button"
                     onClick={() => onToggleLike(activePost.id)}
-                    className="flex items-center gap-1.5 hover:text-white transition"
+                    className="flex items-center gap-1.5 hover:text-white transition group"
                   >
                     <svg
-                      className={`w-3.5 h-3.5 ${
-                        activePost.isLiked ? "text-[#FF3B16]" : "text-white/70"
+                      className={`w-3.5 h-3.5 transition-transform group-active:scale-125 ${
+                        isLiked ? "text-[#FF3B16]" : "text-white/70"
                       }`}
                       fill="currentColor"
                       viewBox="0 0 20 20"
@@ -121,7 +124,7 @@ export default function BlogHero({
                         clipRule="evenodd"
                       />
                     </svg>
-                    <span>{activePost.likes}</span>
+                    <span>{activePost.likes + (isLiked ? 1 : 0)}</span>
                   </button>
 
                   <span className="flex items-center gap-1.5">
@@ -152,7 +155,7 @@ export default function BlogHero({
                   </button>
                 </div>
 
-                {/* Bottom 3-Story Selector (Tablet & Desktop) */}
+                {/* Story Tabs Bar */}
                 <div className="hidden sm:block mt-8 lg:mt-12 max-w-[580px]">
                   <div className="relative w-full h-[2px] bg-white/30 mb-3.5 overflow-hidden">
                     <div
@@ -187,7 +190,7 @@ export default function BlogHero({
                           >
                             {post.tabTitle || post.title}
                           </h3>
-                          <p className="mt-1.5 text-[9px] md:text-[10px] leading-relaxed text-white/80 uppercase line-clamp-4">
+                          <p className="mt-1.5 text-[9px] md:text-[10px] leading-relaxed text-white/80 uppercase line-clamp-3">
                             {post.tabSummary || post.excerpt}
                           </p>
                         </button>
@@ -199,7 +202,7 @@ export default function BlogHero({
             </div>
           </div>
 
-          {/* RIGHT COLUMN: Full-height Hero Image (Tablet & Desktop) */}
+          {/* Right Column: Full Height Image with Fade Mask */}
           <div className="hidden sm:block relative min-h-0 overflow-hidden">
             <img
               src={activePost.image}

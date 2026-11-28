@@ -16,7 +16,7 @@ export default function CartItemsList({
 }: CartItemsListProps) {
   return (
     <div className="w-full">
-      <h1 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4">
+      <h1 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4 text-left">
         Card{" "}
         <span className="text-gray-400 font-normal text-base">
           {items.length}
@@ -31,22 +31,36 @@ export default function CartItemsList({
         <div className="w-full flex flex-col divide-y divide-gray-100">
           {items.map((item) => {
             const thumbnail =
-              item.variant.image ||
-              item.product.image ||
-              item.product.images?.[0] ||
-              "";
-            const atMaxStock = item.quantity >= item.variant.stock;
-            const itemOptionsCost = item.options.reduce(
+              item.variant?.images?.[0] || item.product.image || "";
+            const atMaxStock = item.variant
+              ? item.quantity >= item.variant.stock
+              : false;
+
+            // Option costs scaled PROPORTIONALLY by quantity ($9 * quantity)
+            const unitOptionsCost = item.options.reduce(
               (sum, opt) => sum + opt.price,
               0,
+            );
+            const lineTotal =
+              (item.product.price + unitOptionsCost) * item.quantity;
+
+            const hasInsurance = item.options.some(
+              (o) => o.type === "insurance",
             );
 
             return (
               <div
                 key={item.id}
-                className="py-5 flex flex-wrap lg:flex-nowrap items-center justify-between gap-y-4 lg:gap-y-0"
+                className="
+                  py-4 w-full
+                  /* Mobile: Stacked Card */
+                  flex flex-col gap-3
+                  /* Tablet & Desktop: Strict 5-Column Grid for Vertical Alignment */
+                  sm:grid sm:grid-cols-[1fr_80px_110px_90px_36px] sm:items-center sm:gap-2 lg:gap-3
+                "
               >
-                <div className="w-[calc(100%-72px)] lg:w-[44%] lg:pr-4 flex items-center gap-3 min-w-0">
+                {/* Column 1: Image, Details & Attached Options */}
+                <div className="flex items-start gap-3 min-w-0 pr-1">
                   <Link
                     to={`/product/${item.product.id}`}
                     state={{ product: item.product }}
@@ -55,10 +69,11 @@ export default function CartItemsList({
                     <img
                       src={thumbnail}
                       alt={item.product.name}
-                      className="w-14 h-16 rounded object-contain bg-[#F5F6F6] p-1 hover:opacity-85 transition"
+                      className="w-14 h-16 sm:w-16 sm:h-16 rounded object-contain bg-[#F5F6F6] p-1 border border-gray-100 hover:opacity-85 transition"
                     />
                   </Link>
-                  <div className="min-w-0 flex-1">
+
+                  <div className="min-w-0 flex-1 text-left">
                     <Link
                       to={`/product/${item.product.id}`}
                       state={{ product: item.product }}
@@ -66,16 +81,20 @@ export default function CartItemsList({
                     >
                       {item.product.name}
                     </Link>
-                    <div className="flex items-center gap-2 mt-1 text-[11px] text-gray-500">
-                      <span className="flex items-center gap-1.5">
-                        <span>Color:</span>
-                        <span
-                          title={item.variant.color.name}
-                          style={{ backgroundColor: item.variant.color.hex }}
-                          className="w-2.5 h-2.5 rounded-full inline-block border border-gray-200"
-                        />
-                      </span>
-                      {item.variant.size && (
+
+                    {/* Variant Color & Size */}
+                    <div className="flex items-center gap-2 mt-0.5 text-[11px] text-gray-500">
+                      {item.variant?.color && (
+                        <span className="flex items-center gap-1">
+                          <span>Color:</span>
+                          <span
+                            title={item.variant.color.name}
+                            style={{ backgroundColor: item.variant.color.hex }}
+                            className="w-2.5 h-2.5 rounded-full inline-block border border-gray-200"
+                          />
+                        </span>
+                      )}
+                      {item.variant?.size && (
                         <>
                           <span className="text-gray-300">|</span>
                           <span>Size: {item.variant.size}</span>
@@ -83,41 +102,65 @@ export default function CartItemsList({
                       )}
                     </div>
 
-                    {item.options.length > 0 && (
-                      <div className="flex flex-wrap gap-1.5 mt-1.5">
-                        {item.options.map((opt) => (
-                          <span
-                            key={opt.id}
-                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-blue-50 text-[#3B72D9] text-[10px] font-medium"
-                          >
-                            <span>
-                              {opt.label} (+${opt.price.toFixed(2)})
+                    {/* Proportional Options List */}
+                    <div className="flex flex-wrap items-center gap-1 mt-1.5">
+                      {item.options.map((opt) => (
+                        <span
+                          key={opt.id}
+                          className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-blue-50 text-[#3B72D9] text-[10px] font-medium"
+                        >
+                          <span>
+                            {opt.label}: +$
+                            {(opt.price * item.quantity).toFixed(2)}{" "}
+                            <span className="text-[9px] text-blue-400">
+                              (${opt.price}/ea)
                             </span>
-                            {onToggleItemOption && (
-                              <button
-                                type="button"
-                                onClick={() => onToggleItemOption(item.id, opt)}
-                                aria-label={`Remove ${opt.label}`}
-                                className="hover:text-red-500 ml-0.5 font-bold"
-                              >
-                                ×
-                              </button>
-                            )}
                           </span>
-                        ))}
-                      </div>
-                    )}
+                          {onToggleItemOption && (
+                            <button
+                              type="button"
+                              onClick={() => onToggleItemOption(item.id, opt)}
+                              aria-label={`Remove ${opt.label}`}
+                              className="hover:text-red-600 font-bold ml-0.5"
+                            >
+                              ✕
+                            </button>
+                          )}
+                        </span>
+                      ))}
+
+                      {/* Add insurance button if not yet attached */}
+                      {!hasInsurance && onToggleItemOption && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            onToggleItemOption(item.id, {
+                              id: `opt-insurance-${item.id}`,
+                              type: "insurance",
+                              label: "Insurance",
+                              price: 9,
+                            })
+                          }
+                          className="text-[10px] text-gray-400 hover:text-[#3B72D9] underline transition"
+                        >
+                          + Insurance ($9/ea)
+                        </button>
+                      )}
+                    </div>
                   </div>
                 </div>
 
-                {/* Unit Price */}
-                <div className="w-[72px] text-right lg:w-[14%] lg:text-center text-xs sm:text-sm font-medium text-gray-600 shrink-0 whitespace-nowrap">
+                {/* Column 2: Unit Price */}
+                <div className="hidden sm:block text-center text-xs font-medium text-gray-600 whitespace-nowrap">
                   ${item.product.price.toFixed(2)}
                 </div>
 
-                {/* Quantity Counter */}
-                <div className="w-[40%] lg:w-[18%] flex justify-start lg:justify-center">
-                  <div className="flex items-center justify-between w-[101px] h-[38px] rounded border border-gray-200 px-2 shrink-0">
+                {/* Column 3: Quantity Counter (Strict 101px x 40px) */}
+                <div className="flex items-center justify-between sm:justify-center">
+                  <span className="text-xs text-gray-500 sm:hidden">
+                    Quantity:
+                  </span>
+                  <div className="flex items-center justify-between w-[101px] h-[40px] rounded border border-gray-200 px-2 shrink-0 bg-white">
                     <button
                       type="button"
                       disabled={item.quantity <= 1}
@@ -140,22 +183,21 @@ export default function CartItemsList({
                   </div>
                 </div>
 
-                {/* Line Total (including item options) */}
-                <div className="w-[40%] lg:w-[14%] text-center text-xs sm:text-sm font-medium text-gray-800 whitespace-nowrap">
-                  $
-                  {(
-                    item.product.price * item.quantity +
-                    itemOptionsCost
-                  ).toFixed(2)}
+                {/* Column 4: Line Total */}
+                <div className="flex items-center justify-between sm:justify-center text-xs sm:text-sm font-bold text-gray-900 whitespace-nowrap">
+                  <span className="text-xs text-gray-500 font-normal sm:hidden">
+                    Total:
+                  </span>
+                  <span>${lineTotal.toFixed(2)}</span>
                 </div>
 
-                {/* Delete Icon */}
-                <div className="w-[20%] lg:w-[10%] flex justify-end">
+                {/* Column 5: Delete Trash Icon */}
+                <div className="flex justify-end">
                   <button
                     type="button"
                     onClick={() => onRemoveItem(item.id)}
                     aria-label="Remove item"
-                    className="text-gray-400 hover:text-red-500 p-1 shrink-0 transition-colors"
+                    className="text-gray-400 hover:text-red-500 p-1.5 transition-colors"
                   >
                     <svg
                       className="w-4 h-4"

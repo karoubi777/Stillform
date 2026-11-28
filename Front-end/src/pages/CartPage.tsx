@@ -1,10 +1,12 @@
 import { useState, useMemo, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { useSessionStorage } from "../hooks/useStorage";
+
+import { useSessionStorage, useLocalStorage } from "../hooks/useStorage";
 import { useAuth } from "../context/AuthContext";
 import { useCart } from "../context/CartContext";
 import { recommendedProducts } from "../data/recommende-products";
 import { PAYMENT_METHODS, SHIPPING_METHODS } from "../data/checkoutMethods";
+import { fetchProductsByIds } from "../components/product-detail/productService";
 
 import CheckoutStepper from "../components/cart/CheckoutStepper";
 import CartItemsList from "../components/cart/CartItemsList";
@@ -15,12 +17,13 @@ import ShippingPaymentStep, {
 } from "../components/cart/ShippingPaymentStep";
 import ConfirmationStep from "../components/cart/ConfirmationStep";
 import OrderSummary from "../components/cart/OrderSummary";
-import RecommendedProducts from "../components/shared/RecommendedProducts";
+import ProductShelfSwiper from "../components/shared/ProductShelfSwiper";
 import type {
   CartItemOption,
   CartTotals,
   CheckoutStep,
   CustomerInfo,
+  Product,
 } from "../types/product";
 
 const STEP_ORDER: CheckoutStep[] = [
@@ -74,6 +77,7 @@ export default function CartPage() {
       phone: "",
     },
   );
+  const [showCustomerErrors, setShowCustomerErrors] = useState(false);
 
   // Shipping & Payment State
   const [selectedPaymentId, setSelectedPaymentId] = useSessionStorage<string>(
@@ -84,16 +88,39 @@ export default function CartPage() {
     "checkout_shipping_id",
     "",
   );
-
   const [showShippingPaymentErrors, setShowShippingPaymentErrors] =
     useState(false);
 
-  // Final Confirmation & Mock Order Placement State
+  // Order Confirmation State
   const [isOrderConfirmed, setIsOrderConfirmed] = useState(false);
   const [showConfirmationError, setShowConfirmationError] = useState(false);
   const [isConfirmModalOpen, setIsConfirmModalOpen] = useState(false);
   const [isSubmittingOrder, setIsSubmittingOrder] = useState(false);
   const [placedOrderId, setPlacedOrderId] = useState<string | null>(null);
+
+  // Recently Viewed Products
+  const [recentIds] = useLocalStorage<number[]>("recently_viewed_ids", []);
+  const [recentlyViewedProducts, setRecentlyViewedProducts] = useState<
+    Product[]
+  >([]);
+
+  useEffect(() => {
+    let cancelled = false;
+    const ids = Array.isArray(recentIds) ? recentIds : [];
+
+    if (ids.length === 0) {
+      setRecentlyViewedProducts([]);
+      return;
+    }
+
+    fetchProductsByIds(ids, recommendedProducts).then((loaded) => {
+      if (!cancelled) setRecentlyViewedProducts(loaded);
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [recentIds]);
 
   const isCustomerInfoValid = useMemo(() => {
     const errs = validateCustomerInfo(customerInfo);
@@ -116,7 +143,6 @@ export default function CartPage() {
     [selectedShippingId, customerInfo.country],
   );
 
-  // Keep CartContext shipping cost synced with selected shipping method
   useEffect(() => {
     setShippingCost(selectedShippingMethod?.cost ?? 0);
   }, [selectedShippingMethod, setShippingCost]);
@@ -176,7 +202,7 @@ export default function CartPage() {
 
     setCurrentStep(targetStep);
   }
-  const [showCustomerErrors, setShowCustomerErrors] = useState(false);
+
   function handleAdvanceStep() {
     if (!hasCartContent) return;
 
@@ -224,7 +250,6 @@ export default function CartPage() {
     (currentStep !== "shipping-payment" || isShippingPaymentValid) &&
     (currentStep !== "confirmation" || isOrderConfirmed);
 
-  // Only apply coupon discount when authenticated
   const effectiveTotals: CartTotals = useMemo(() => {
     if (isAuthenticated) return totals;
     return {
@@ -258,11 +283,7 @@ export default function CartPage() {
         <p className="text-xs sm:text-sm text-gray-500 mb-6">
           Your order{" "}
           <span className="font-bold text-gray-900">#{placedOrderId}</span> has
-          been placed. A confirmation receipt has been sent to{" "}
-          <span className="font-medium text-gray-800">
-            {customerInfo.email}
-          </span>
-          .
+          been placed.
         </p>
         <Link
           to="/"
@@ -276,14 +297,17 @@ export default function CartPage() {
 
   return (
     <div className="w-full bg-white py-6 px-4 sm:px-6 lg:px-[8.5%] max-w-[1440px] mx-auto text-left overflow-x-hidden sm:overflow-x-visible">
+      {/* 1. STEPPER */}
       <CheckoutStepper
         currentStep={currentStep}
         cartCount={items.length}
         onStepChange={handleStepChange}
       />
 
+      {/* 2. MAIN LAYOUT */}
       <div className="flex flex-col sm:flex-row items-start justify-between gap-6 md:gap-8 lg:gap-12 mb-12 sm:mb-16">
-        <div className="w-full sm:flex-1 min-w-0">
+        {/* Left Side: Cart Items or Steps */}
+        <div className="w-full sm:w-[54%] md:w-[56%] sm:max-w-[403px] lg:max-w-[850px] lg:flex-1 min-w-0">
           {currentStep === "cart" && (
             <CartItemsList
               items={items}
@@ -327,6 +351,7 @@ export default function CartPage() {
           )}
         </div>
 
+        {/* Right Side: Order Summary */}
         <OrderSummary
           totals={effectiveTotals}
           isAuthenticated={isAuthenticated}
@@ -344,14 +369,26 @@ export default function CartPage() {
         />
       </div>
 
+      {/* 3. YOU MIGHT ALSO LIKE & RECENTLY VIEWED */}
       {(currentStep === "cart" || currentStep === "customer-info") && (
-        <RecommendedProducts
-          products={recommendedProducts}
-          onAddToCart={(product, variant) => addToCart(product, variant, 1)}
-        />
+        <>
+          <ProductShelfSwiper
+            title="You might also like"
+            products={recommendedProducts}
+            onAddToCart={(product, variant) => addToCart(product, variant, 1)}
+          />
+
+          {recentlyViewedProducts.length > 0 && (
+            <ProductShelfSwiper
+              title="RECENTLY VIEWED"
+              products={recentlyViewedProducts}
+              onAddToCart={(product, variant) => addToCart(product, variant, 1)}
+            />
+          )}
+        </>
       )}
 
-      {/* Mock Final Confirmation Modal */}
+      {/* Confirmation Modal */}
       {isConfirmModalOpen && (
         <div
           onClick={() => !isSubmittingOrder && setIsConfirmModalOpen(false)}

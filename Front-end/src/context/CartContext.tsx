@@ -215,18 +215,22 @@ export function CartProvider({ children }: { children: ReactNode }) {
       (acc, item) => acc + item.product.price * item.quantity,
       0,
     );
-
+    // 2. Options scale PROPORTIONALLY with item.quantity! ($9 * quantity)
     const itemOptionsSum = items.reduce(
       (acc, item) =>
-        acc + item.options.reduce((optAcc, opt) => optAcc + opt.price, 0),
+        acc +
+        item.options.reduce(
+          (optAcc, opt) => optAcc + opt.price * item.quantity,
+          0,
+        ),
       0,
     );
     const orderOptionsSum = orderOptions.reduce(
       (acc, opt) => acc + opt.price,
       0,
     );
+    scheduler;
     const optionsTotal = itemOptionsSum + orderOptionsSum;
-
     const discount = coupon?.discountAmount ?? 0;
     const shipping = items.length > 0 ? shippingCost : 0;
     const tax = 0;

@@ -93,7 +93,7 @@ export type ProductVariant = {
   };
   size: string | null;
   stock: number;
-    images: string[];
+  images: string[];
 };
 
 export type FlashSaleProduct = Product & {
@@ -234,6 +234,8 @@ export type BlogTheme = {
 
 export type BlogPost = {
   id: number;
+  tabTitle?: string;
+  tabSummary?: string;
   title: string;
   excerpt: string;
   content: string;
@@ -242,8 +244,22 @@ export type BlogPost = {
   publishedAt: string;
   likes: number;
   isLiked?: boolean;
+  isBookmarked?: boolean;
   commentsCount: number;
-  tabTitle?: string;
-  tabSummary?: string;
-  theme?: BlogTheme;
+  theme?: {
+    bgColor: string;
+    accentColor: string;
+  };
+};
+export type BlogReview = {
+  id: number | string;
+  author: string;
+  authorAvatar?: string;
+  authorRole?: string;
+  date: string;
+  comment: string;
+  rating?: number;
+  likes?: number;
+  blogPostId: number;
+  isCurrentUser?: boolean; // Flags comment to be highlighted
 };
