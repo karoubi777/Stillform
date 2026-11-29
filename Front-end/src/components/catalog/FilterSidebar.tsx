@@ -77,6 +77,7 @@ export default function FilterSidebar({
   onCloseMobile,
 }: FilterSidebarProps) {
   const [openSections, setOpenSections] = useState({
+    special: true, // <-- Special Categories accordion
     gender: true,
     brand: true,
     model: true,
@@ -86,23 +87,28 @@ export default function FilterSidebar({
     price: true,
   });
 
-  const [hoveredColor, setHoveredColor] = useState<string | null>(null);
-
   const toggleSection = (key: keyof typeof openSections) =>
     setOpenSections((prev) => ({ ...prev, [key]: !prev[key] }));
 
-  function toggleArrayValue(list: string[], val: string): string[] {
+  function toggleArrayValue(list: string[] = [], val: string): string[] {
     return list.includes(val) ? list.filter((v) => v !== val) : [...list, val];
   }
 
-  // Extract unique brands from rawProducts and filter by brandSearch
+  // Extract unique special categories dynamically from products
+  const availableSpecialCategories = useMemo(() => {
+    const unique = new Set<string>();
+    allProducts.forEach((p) => {
+      p.specialCategories?.forEach((sc) => unique.add(sc));
+    });
+    return Array.from(unique);
+  }, [allProducts]);
+
   const availableBrands = useMemo(() => {
     const unique = Array.from(new Set(allProducts.map((p) => p.brand)));
     const q = filters.brandSearch.trim().toLowerCase();
     return q ? unique.filter((b) => b.toLowerCase().includes(q)) : unique;
   }, [allProducts, filters.brandSearch]);
 
-  // Compute model counts from rawProducts (non-destructive)
   const modelCounts = useMemo(() => {
     const map = new Map<string, number>();
     allProducts.forEach((p) => {
@@ -112,15 +118,6 @@ export default function FilterSidebar({
     });
     return Array.from(map.entries());
   }, [allProducts]);
-
-  const minPercent =
-    maxLimit > minLimit
-      ? ((filters.minPrice - minLimit) / (maxLimit - minLimit)) * 100
-      : 0;
-  const maxPercent =
-    maxLimit > minLimit
-      ? ((filters.maxPrice - minLimit) / (maxLimit - minLimit)) * 100
-      : 100;
 
   const panelContent = (
     <div className="w-full flex flex-col divide-y divide-gray-200 text-left">
@@ -162,6 +159,62 @@ export default function FilterSidebar({
           </button>
         </div>
       </div>
+
+      {/* ================= SPECIAL OFFERS (NEW SECTION) ================= */}
+      {availableSpecialCategories.length > 0 && (
+        <div className="py-4">
+          <SectionHeader
+            title="SPECIAL OFFERS"
+            isOpen={openSections.special}
+            onToggle={() => toggleSection("special")}
+          />
+          {openSections.special && (
+            <div className="mt-3 flex flex-col gap-2">
+              {availableSpecialCategories.map((specialName) => {
+                const isSelected =
+                  filters.specialCategories?.includes(specialName) ||
+                  filters.specialCategory.toLowerCase() ===
+                    specialName.toLowerCase();
+
+                return (
+                  <label
+                    key={specialName}
+                    className="flex items-center gap-2 text-xs text-gray-700 cursor-pointer hover:text-black"
+                  >
+                    <input
+                      type="checkbox"
+                      checked={isSelected}
+                      onChange={() => {
+                        const nextList = toggleArrayValue(
+                          filters.specialCategories,
+                          specialName,
+                        );
+                        onChange({
+                          ...filters,
+                          specialCategories: nextList,
+                          // If unchecked, clear URL-based specialCategory
+                          specialCategory:
+                            filters.specialCategory.toLowerCase() ===
+                            specialName.toLowerCase()
+                              ? "All"
+                              : filters.specialCategory,
+                        });
+                      }}
+                      className="w-3.5 h-3.5 rounded text-[#FF8A00] focus:ring-0"
+                    />
+                    <span
+                      className={isSelected ? "font-bold text-[#FF8A00]" : ""}
+                    >
+                      {specialName}
+                    </span>
+                  </label>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      )}
+
       {/* 1. GENDER */}
       <div className="py-4">
         <SectionHeader
@@ -194,7 +247,7 @@ export default function FilterSidebar({
         )}
       </div>
 
-      {/* 1. BRAND (Search + Checkboxes) */}
+      {/* 2. BRAND */}
       <div className="py-4">
         <SectionHeader
           title="BRAND"
@@ -213,51 +266,34 @@ export default function FilterSidebar({
                 placeholder="Search"
                 className="w-full h-[34px] pl-3 pr-8 rounded border border-gray-200 text-xs text-gray-700 placeholder:text-gray-400 outline-none focus:border-gray-900"
               />
-              <svg
-                className="w-3.5 h-3.5 text-gray-400 absolute right-2.5 top-1/2 -translate-y-1/2"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2}
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"
-                />
-              </svg>
             </div>
 
             <div className="flex flex-col gap-2 max-h-36 overflow-y-auto pr-1">
-              {availableBrands.length === 0 ? (
-                <p className="text-[11px] text-gray-400">No brands found</p>
-              ) : (
-                availableBrands.map((brand) => (
-                  <label
-                    key={brand}
-                    className="flex items-center gap-2 text-xs text-gray-600 cursor-pointer hover:text-gray-900"
-                  >
-                    <input
-                      type="checkbox"
-                      checked={filters.brands.includes(brand)}
-                      onChange={() =>
-                        onChange({
-                          ...filters,
-                          brands: toggleArrayValue(filters.brands, brand),
-                        })
-                      }
-                      className="w-3.5 h-3.5 rounded text-[#3B72D9] focus:ring-0"
-                    />
-                    <span>{brand}</span>
-                  </label>
-                ))
-              )}
+              {availableBrands.map((brand) => (
+                <label
+                  key={brand}
+                  className="flex items-center gap-2 text-xs text-gray-600 cursor-pointer hover:text-gray-900"
+                >
+                  <input
+                    type="checkbox"
+                    checked={filters.brands.includes(brand)}
+                    onChange={() =>
+                      onChange({
+                        ...filters,
+                        brands: toggleArrayValue(filters.brands, brand),
+                      })
+                    }
+                    className="w-3.5 h-3.5 rounded text-[#3B72D9] focus:ring-0"
+                  />
+                  <span>{brand}</span>
+                </label>
+              ))}
             </div>
           </div>
         )}
       </div>
 
-      {/* 2. MODEL */}
+      {/* 3. MODEL */}
       <div className="py-4">
         <SectionHeader
           title="MODEL"
@@ -266,34 +302,31 @@ export default function FilterSidebar({
         />
         {openSections.model && (
           <div className="mt-3 flex flex-col gap-2">
-            {modelCounts.map(([modelName, count]) => {
-              const active = filters.models.includes(modelName);
-              return (
-                <button
-                  key={modelName}
-                  type="button"
-                  onClick={() =>
-                    onChange({
-                      ...filters,
-                      models: toggleArrayValue(filters.models, modelName),
-                    })
-                  }
-                  className={`flex items-center justify-between text-xs text-left transition-colors ${
-                    active
-                      ? "font-bold text-[#3B72D9]"
-                      : "text-gray-600 hover:text-gray-900"
-                  }`}
-                >
-                  <span>{modelName}</span>
-                  <span className="text-[11px] text-gray-400">{count}</span>
-                </button>
-              );
-            })}
+            {modelCounts.map(([modelName, count]) => (
+              <button
+                key={modelName}
+                type="button"
+                onClick={() =>
+                  onChange({
+                    ...filters,
+                    models: toggleArrayValue(filters.models, modelName),
+                  })
+                }
+                className={`flex items-center justify-between text-xs text-left transition-colors ${
+                  filters.models.includes(modelName)
+                    ? "font-bold text-[#3B72D9]"
+                    : "text-gray-600 hover:text-gray-900"
+                }`}
+              >
+                <span>{modelName}</span>
+                <span className="text-[11px] text-gray-400">{count}</span>
+              </button>
+            ))}
           </div>
         )}
       </div>
 
-      {/* 3. STYLE */}
+      {/* 4. STYLE */}
       <div className="py-4">
         <SectionHeader
           title="STYLE"
@@ -325,7 +358,7 @@ export default function FilterSidebar({
         )}
       </div>
 
-      {/* 4. COLOR */}
+      {/* 5. COLOR */}
       <div className="py-4">
         <SectionHeader
           title="COLOR"
@@ -339,57 +372,44 @@ export default function FilterSidebar({
               const isLight = color.name === "White" || color.name === "Beige";
 
               return (
-                <div
+                <button
                   key={color.name}
-                  className="relative flex items-center justify-center"
+                  type="button"
+                  aria-label={color.name}
+                  onClick={() =>
+                    onChange({
+                      ...filters,
+                      colors: toggleArrayValue(filters.colors, color.name),
+                    })
+                  }
+                  style={{ backgroundColor: color.hex }}
+                  className={`w-5 h-5 rounded-full flex items-center justify-center border transition-transform hover:scale-110 ${
+                    isLight ? "border-gray-300" : "border-transparent"
+                  }`}
                 >
-                  {hoveredColor === color.name && (
-                    <span className="absolute -top-7 z-20 px-2 py-0.5 rounded bg-[#242424] text-white text-[10px] whitespace-nowrap pointer-events-none">
-                      {color.name}
-                    </span>
+                  {isSelected && (
+                    <svg
+                      className={`w-3 h-3 ${isLight ? "text-gray-800" : "text-white"}`}
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth={2.5}
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M4.5 12.75l6 6 9-13.5"
+                      />
+                    </svg>
                   )}
-                  <button
-                    type="button"
-                    aria-label={color.name}
-                    onMouseEnter={() => setHoveredColor(color.name)}
-                    onMouseLeave={() => setHoveredColor(null)}
-                    onClick={() =>
-                      onChange({
-                        ...filters,
-                        colors: toggleArrayValue(filters.colors, color.name),
-                      })
-                    }
-                    style={{ backgroundColor: color.hex }}
-                    className={`w-5 h-5 rounded-full flex items-center justify-center border transition-transform hover:scale-110 ${
-                      isLight ? "border-gray-300" : "border-transparent"
-                    }`}
-                  >
-                    {isSelected && (
-                      <svg
-                        className={`w-3 h-3 ${
-                          isLight ? "text-gray-800" : "text-white"
-                        }`}
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth={2.5}
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          d="M4.5 12.75l6 6 9-13.5"
-                        />
-                      </svg>
-                    )}
-                  </button>
-                </div>
+                </button>
               );
             })}
           </div>
         )}
       </div>
 
-      {/* 5. SIZE */}
+      {/* 6. SIZE */}
       <div className="py-4">
         <SectionHeader
           title="SIZE"
@@ -398,33 +418,30 @@ export default function FilterSidebar({
         />
         {openSections.size && (
           <div className="mt-3 grid grid-cols-4 gap-1.5">
-            {SIZE_OPTIONS.map((size) => {
-              const active = filters.sizes.includes(size);
-              return (
-                <button
-                  key={size}
-                  type="button"
-                  onClick={() =>
-                    onChange({
-                      ...filters,
-                      sizes: toggleArrayValue(filters.sizes, size),
-                    })
-                  }
-                  className={`h-[28px] rounded border text-[11px] font-medium transition-colors ${
-                    active
-                      ? "bg-[#D7E3F4] border-[#B4C8E4] text-gray-900"
-                      : "bg-white border-gray-200 text-gray-600 hover:border-gray-400"
-                  }`}
-                >
-                  {size}
-                </button>
-              );
-            })}
+            {SIZE_OPTIONS.map((size) => (
+              <button
+                key={size}
+                type="button"
+                onClick={() =>
+                  onChange({
+                    ...filters,
+                    sizes: toggleArrayValue(filters.sizes, size),
+                  })
+                }
+                className={`h-[28px] rounded border text-[11px] font-medium transition-colors ${
+                  filters.sizes.includes(size)
+                    ? "bg-[#D7E3F4] border-[#B4C8E4] text-gray-900 font-bold"
+                    : "bg-white border-gray-200 text-gray-600 hover:border-gray-400"
+                }`}
+              >
+                {size}
+              </button>
+            ))}
           </div>
         )}
       </div>
 
-      {/* 6. PRICE */}
+      {/* 7. PRICE */}
       <div className="py-4">
         <SectionHeader
           title="PRICE"
@@ -443,17 +460,13 @@ export default function FilterSidebar({
                   min={minLimit}
                   max={filters.maxPrice}
                   value={filters.minPrice}
-                  onChange={(e) => {
-                    const val = Math.max(
-                      minLimit,
-                      Math.min(
-                        Number(e.target.value) || minLimit,
-                        filters.maxPrice,
-                      ),
-                    );
-                    onChange({ ...filters, minPrice: val });
-                  }}
-                  className="w-full h-[34px] pl-5 pr-2 rounded border border-gray-200 text-xs text-gray-700 outline-none focus:border-gray-900"
+                  onChange={(e) =>
+                    onChange({
+                      ...filters,
+                      minPrice: Number(e.target.value) || minLimit,
+                    })
+                  }
+                  className="w-full h-[34px] pl-5 pr-2 rounded border border-gray-200 text-xs text-gray-700 outline-none"
                 />
               </div>
               <span className="text-gray-400 text-xs">–</span>
@@ -466,65 +479,20 @@ export default function FilterSidebar({
                   min={filters.minPrice}
                   max={maxLimit}
                   value={filters.maxPrice}
-                  onChange={(e) => {
-                    const val = Math.min(
-                      maxLimit,
-                      Math.max(
-                        Number(e.target.value) || maxLimit,
-                        filters.minPrice,
-                      ),
-                    );
-                    onChange({ ...filters, maxPrice: val });
-                  }}
-                  className="w-full h-[34px] pl-5 pr-2 rounded border border-gray-200 text-xs text-gray-700 outline-none focus:border-gray-900"
+                  onChange={(e) =>
+                    onChange({
+                      ...filters,
+                      maxPrice: Number(e.target.value) || maxLimit,
+                    })
+                  }
+                  className="w-full h-[34px] pl-5 pr-2 rounded border border-gray-200 text-xs text-gray-700 outline-none"
                 />
               </div>
-            </div>
-
-            {/* Dual-Handle Slider */}
-            <div className="relative h-5 flex items-center">
-              <div className="w-full h-1 bg-gray-200 rounded-full relative">
-                <div
-                  style={{
-                    left: `${minPercent}%`,
-                    width: `${Math.max(0, maxPercent - minPercent)}%`,
-                  }}
-                  className="absolute h-full bg-[#3B72D9] rounded-full"
-                />
-              </div>
-              <input
-                type="range"
-                min={minLimit}
-                max={maxLimit}
-                value={filters.minPrice}
-                onChange={(e) => {
-                  const val = Math.min(
-                    Number(e.target.value),
-                    filters.maxPrice,
-                  );
-                  onChange({ ...filters, minPrice: val });
-                }}
-                className="absolute inset-0 w-full appearance-none bg-transparent pointer-events-none [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-3.5 [&::-webkit-slider-thumb]:h-3.5 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[#3B72D9] [&::-webkit-slider-thumb]:cursor-pointer"
-              />
-              <input
-                type="range"
-                min={minLimit}
-                max={maxLimit}
-                value={filters.maxPrice}
-                onChange={(e) => {
-                  const val = Math.max(
-                    Number(e.target.value),
-                    filters.minPrice,
-                  );
-                  onChange({ ...filters, maxPrice: val });
-                }}
-                className="absolute inset-0 w-full appearance-none bg-transparent pointer-events-none [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-3.5 [&::-webkit-slider-thumb]:h-3.5 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[#3B72D9] [&::-webkit-slider-thumb]:cursor-pointer"
-              />
             </div>
 
             <div className="flex items-center justify-between text-[11px] text-gray-400">
-              <span>Minimum ${minLimit}</span>
-              <span>Maximum ${maxLimit}</span>
+              <span>Min ${minLimit}</span>
+              <span>Max ${maxLimit}</span>
             </div>
 
             <p className="text-[11px] text-gray-500 mt-1">
@@ -538,12 +506,10 @@ export default function FilterSidebar({
 
   return (
     <>
-      {/* Desktop & Tablet Sidebar */}
       <aside className="hidden sm:block w-[220px] lg:w-[250px] shrink-0">
         {panelContent}
       </aside>
 
-      {/* Mobile Slide-Over Drawer */}
       {isMobileOpen && (
         <div
           onClick={onCloseMobile}

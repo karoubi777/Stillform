@@ -78,10 +78,27 @@ export type Product = {
 
   brand: string;
   category?: string;
+  specialCategories?: string[];
   model?: string;
   style?: string;
   variants: ProductVariant[];
   sizing: ProductSizing;
+};
+
+export type ProductFilterState = {
+  searchQuery: string;
+  gender: string;
+  category: string;
+  specialCategory: string; // From URL: e.g., ?special=Summer+Offer
+  specialCategories: string[]; // From sidebar checkboxes
+  brandSearch: string;
+  brands: string[];
+  models: string[];
+  styles: string[];
+  colors: string[];
+  sizes: string[];
+  minPrice: number;
+  maxPrice: number;
 };
 
 export type ProductVariant = {
@@ -180,20 +197,6 @@ export type SortOption =
   | "price-desc"
   | "rating"
   | "discount";
-
-export type ProductFilterState = {
-  searchQuery: string;
-  gender: string;
-  category: string;
-  brandSearch: string;
-  brands: string[];
-  models: string[];
-  styles: string[];
-  colors: string[];
-  sizes: string[];
-  minPrice: number;
-  maxPrice: number;
-};
 
 export type ProductDetails = {
   productId: number;
