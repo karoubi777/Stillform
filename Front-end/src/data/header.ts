@@ -9,6 +9,7 @@ export const CATEGORIES = [
   "Shoe & Bag",
   "Sport & Outdoor",
   "Best seller",
+  "Special Offer",
 ] as const;
 
 export type CategoryName = (typeof CATEGORIES)[number];
@@ -16,6 +17,7 @@ export type CategoryName = (typeof CATEGORIES)[number];
 export type MegaMenuSection = {
   title: string;
   categoryParam?: string;
+  specialParam?: string;
   items: string[];
 };
 
@@ -24,6 +26,7 @@ export type CategoryMenuConfig = {
     gender?: string;
     category?: string;
     sort?: string;
+    special?: string;
   };
   promoImage?: string;
   promoAlt?: string;
@@ -295,11 +298,30 @@ export const CATEGORY_MENUS: Record<CategoryName, CategoryMenuConfig> = {
       [SHARED_SECTIONS.cosmeticsHair],
     ],
   },
+  "Special Offer": {
+    baseParams: { special: "Special Offer" },
+    columns: [
+      [
+        {
+          title: "EXCLUSIVE DEALS",
+          specialParam: "Special Offer",
+          items: ["Summer Offer", "Flash Sale", "Top 100"],
+        },
+      ],
+      [
+        {
+          title: "FEATURED CAMPAIGNS",
+          specialParam: "Summer Offer",
+          items: ["Swimwear & Resort", "Casual Essentials", "Dresses"],
+        },
+      ],
+    ],
+  },
 };
 
 export function buildCatalogUrl(
   categoryName: CategoryName,
-  options?: { sectionCategory?: string; query?: string },
+  options?: { sectionCategory?: string; special?: string; query?: string },
 ): string {
   const config = CATEGORY_MENUS[categoryName];
   const params = new URLSearchParams();
@@ -310,6 +332,10 @@ export function buildCatalogUrl(
   const cat = options?.sectionCategory ?? config.baseParams.category;
   if (cat) {
     params.set("category", cat);
+  }
+  const spec = options?.special ?? config.baseParams.special;
+  if (spec) {
+    params.set("special", spec);
   }
   if (config.baseParams.sort) {
     params.set("sort", config.baseParams.sort);

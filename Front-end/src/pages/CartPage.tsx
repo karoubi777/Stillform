@@ -4,9 +4,13 @@ import { Link, useNavigate } from "react-router-dom";
 import { useSessionStorage, useLocalStorage } from "../hooks/useStorage";
 import { useAuth } from "../context/AuthContext";
 import { useCart } from "../context/CartContext";
-import { recommendedProducts } from "../data/recommende-products";
 import { PAYMENT_METHODS, SHIPPING_METHODS } from "../data/checkoutMethods";
-import { fetchProductsByIds } from "../components/product-detail/productService";
+
+// 1. ALL DATA & FETCHERS COME FROM THE UNIFIED SERVICE:
+import {
+  fetchProductsByIds,
+  recommendedProducts,
+} from "../services/productService";
 
 import CheckoutStepper from "../components/cart/CheckoutStepper";
 import CartItemsList from "../components/cart/CartItemsList";
@@ -98,7 +102,7 @@ export default function CartPage() {
   const [isSubmittingOrder, setIsSubmittingOrder] = useState(false);
   const [placedOrderId, setPlacedOrderId] = useState<string | null>(null);
 
-  // Recently Viewed Products
+  // Recently Viewed Products (Read from localStorage via unified service)
   const [recentIds] = useLocalStorage<number[]>("recently_viewed_ids", []);
   const [recentlyViewedProducts, setRecentlyViewedProducts] = useState<
     Product[]
@@ -304,9 +308,8 @@ export default function CartPage() {
         onStepChange={handleStepChange}
       />
 
-      {/* 2. MAIN LAYOUT */}
+      {/* 2. MAIN LAYOUT: Side-by-side on tablet (sm:) and desktop (lg:) */}
       <div className="flex flex-col sm:flex-row items-start justify-between gap-6 md:gap-8 lg:gap-12 mb-12 sm:mb-16">
-        {/* Left Side: Cart Items or Steps */}
         <div className="w-full sm:w-[54%] md:w-[56%] sm:max-w-[403px] lg:max-w-[850px] lg:flex-1 min-w-0">
           {currentStep === "cart" && (
             <CartItemsList
@@ -369,9 +372,9 @@ export default function CartPage() {
         />
       </div>
 
-      {/* 3. YOU MIGHT ALSO LIKE & RECENTLY VIEWED */}
+      {/* 3. SHELF SWIPERS (Using recommendedProducts from unified service) */}
       {(currentStep === "cart" || currentStep === "customer-info") && (
-        <>
+        <div className="flex flex-col gap-10">
           <ProductShelfSwiper
             title="You might also like"
             products={recommendedProducts}
@@ -385,7 +388,7 @@ export default function CartPage() {
               onAddToCart={(product, variant) => addToCart(product, variant, 1)}
             />
           )}
-        </>
+        </div>
       )}
 
       {/* Confirmation Modal */}

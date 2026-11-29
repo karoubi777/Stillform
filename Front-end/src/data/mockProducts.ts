@@ -1,8 +1,6 @@
 import type {
-  FlashSaleProduct,
   Product,
   ProductSizing,
-  TrendingProduct,
   PromoBannerData,
   MagSafeSlide,
   CartItem,
@@ -25,31 +23,6 @@ const clothingSizing: ProductSizing = {
       { size: "XL", measurements: [102, 84, 110, 64] },
     ],
     note: "Measurements are illustrative mock data. Check the actual brand size guide before using these values.",
-  },
-};
-
-const bagSizing: ProductSizing = {
-  type: "one-size",
-  label: "Size",
-};
-
-const shoeSizing: ProductSizing = {
-  type: "shoe",
-  label: "EU Size",
-  system: "EU",
-  guide: {
-    title: "Shoe size guide",
-    unit: "cm",
-    columns: ["Foot length"],
-    rows: [
-      { size: "38", measurements: [24] },
-      { size: "39", measurements: [24.5] },
-      { size: "40", measurements: [25] },
-      { size: "41", measurements: [25.5] },
-      { size: "42", measurements: [26.5] },
-      { size: "43", measurements: [27] },
-    ],
-    note: "Measurements are illustrative mock data.",
   },
 };
 
@@ -204,131 +177,6 @@ export const mockcartitems: CartItem[] = [
     variant: mockTopProducts[0].variants[1],
     options: [],
     quantity: 1,
-  },
-];
-
-export const mockFlashSales: FlashSaleProduct[] = [
-  {
-    id: 1,
-    brand: "Tonny Black",
-    name: "Shoulder bag-White-Plain",
-    image: "/images/homepage/flash-sales/bag.jpg",
-
-    price: 69.99,
-    originalPrice: 129.99,
-    rating: 4,
-    reviews: 54,
-    endTime: new Date(Date.now() + 12 * 60 * 60 * 1000).toISOString(),
-    reviewCount: 0,
-    gender: "Women",
-    sizing: bagSizing,
-    variants: [
-      {
-        id: 11,
-        color: { id: 5, name: "White", hex: "#F9FAFB" },
-        size: "One Size",
-        stock: 10,
-        images: ["/images/homepage/flash-sales/bag.jpg"],
-      },
-    ],
-  },
-  {
-    id: 2,
-    brand: "Reebok",
-    name: "Women's Powder sneakers",
-    image: "/images/homepage/flash-sales/shoe.png",
-    price: 112.02,
-    originalPrice: 129.99,
-    rating: 4,
-    reviews: 54,
-    endTime: new Date(Date.now() + 2 * 60 * 60 * 1000).toISOString(),
-    reviewCount: 0,
-    gender: "Women",
-    sizing: shoeSizing,
-    variants: [
-      {
-        id: 21,
-        color: { id: 6, name: "Beige", hex: "#E5D3B3" },
-        size: "38",
-        stock: 7,
-        images: ["/images/homepage/flash-sales/shoe.png"],
-      },
-    ],
-  },
-  {
-    id: 3,
-    brand: "Patso",
-    name: "Shoulder bag-Pink-Plain",
-    image: "/images/homepage/flash-sales/bag-2.jpg",
-    price: 69.99,
-    originalPrice: 129.99,
-    rating: 4,
-    reviews: 54,
-    endTime: new Date(
-      Date.now() + 2 * 60 * 60 * 1000 + 14 * 60 * 1000,
-    ).toISOString(),
-    reviewCount: 0,
-    gender: "Women",
-    sizing: bagSizing,
-    variants: [
-      {
-        id: 31,
-        color: { id: 7, name: "Pink", hex: "#F472B6" },
-        size: "One Size",
-        stock: 5,
-        images: ["/images/homepage/flash-sales/bag-2.jpg"],
-      },
-    ],
-  },
-  {
-    id: 4,
-    brand: "Sketchers",
-    name: "Sport-shoe D'LIT",
-    image: "/images/homepage/flash-sales/shoe2.jpg",
-    price: 80.2,
-    originalPrice: 129.99,
-    rating: 4,
-    reviews: 54,
-    endTime: new Date(Date.now() + 25 * 60 * 60 * 1000).toISOString(),
-    reviewCount: 0,
-    gender: "Women",
-    sizing: shoeSizing,
-    variants: [
-      {
-        id: 41,
-        color: { id: 2, name: "Black", hex: "#1F2937" },
-        size: "39",
-        stock: 12,
-        images: ["/images/homepage/flash-sales/shoe2.jpg"],
-      },
-    ],
-  },
-];
-
-export const mockTrendingProducts: TrendingProduct[] = [
-  {
-    id: 1,
-    title: "Cool & Sexy Calvin Klein",
-    description: "Dotted dress-Casual",
-    price: 89,
-    image: "/images/homepage/trending/first-pic.jpg",
-    isNewArrival: true,
-  },
-  {
-    id: 2,
-    title: "Cool & Sexy Calvin Klein",
-    description: "Dotted dress-Casual",
-    price: 89,
-    image: "/images/homepage/trending/second-pic.jpg",
-    isNewArrival: false,
-  },
-  {
-    id: 3,
-    title: "beige coat Zara",
-    description: "Cream-Brown-Formal",
-    price: 102,
-    image: "/images/homepage/trending/third-pic.jpg",
-    isNewArrival: true,
   },
 ];
 

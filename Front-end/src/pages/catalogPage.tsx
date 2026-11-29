@@ -1,9 +1,12 @@
 // src/pages/Catalogpage.tsx
 import { useState } from "react";
-import { mockCatalogProducts } from "../data/mock-general-products";
-import { mockRelatedProducts } from "../data/mockProducts";
-import { useCatalogFilter } from "../hooks/useCatalogFilter";
+// 1. Both the product list and fallback recommendations come from the unified service:
+import {
+  getAllCatalogProducts,
+  mockRelatedProducts,
+} from "../services/productService";
 
+import { useCatalogFilter } from "../hooks/useCatalogFilter";
 import CatalogToolbar from "../components/catalog/CatalogToolbar";
 import FilterSidebar from "../components/catalog/FilterSidebar";
 import CatalogProductGrid from "../components/catalog/CatalogProductGrid";
@@ -12,7 +15,6 @@ import CatalogNotFound from "../components/catalog/ProductNotFound";
 export default function Catalogpage() {
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
 
-  // Hook manages all data, filtering, sorting, and pagination
   const {
     filters,
     sortBy,
@@ -30,11 +32,10 @@ export default function Catalogpage() {
     handleResetFilters,
     minLimit,
     maxLimit,
-  } = useCatalogFilter(mockCatalogProducts);
+  } = useCatalogFilter(getAllCatalogProducts());
 
   return (
     <div className="w-full bg-white min-h-screen pb-14 text-left">
-      {/* 1. TOP TOOLBAR */}
       <CatalogToolbar
         title={pageTitle}
         totalCount={filteredProducts.length}
@@ -46,11 +47,9 @@ export default function Catalogpage() {
         activeFilterCount={activeFilterCount}
       />
 
-      {/* 2. MAIN CATALOG BODY (SIDEBAR + PRODUCT GRID) */}
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-[8.5%] pt-6 flex items-start gap-8">
-        {/* Left Filter Sidebar */}
         <FilterSidebar
-          allProducts={mockCatalogProducts}
+          allProducts={getAllCatalogProducts()}
           filteredCount={filteredProducts.length}
           filters={filters}
           onChange={handleFilterChange}
@@ -61,7 +60,6 @@ export default function Catalogpage() {
           onCloseMobile={() => setIsMobileFilterOpen(false)}
         />
 
-        {/* Right Content Area */}
         <div className="flex-1 min-w-0">
           {paginatedProducts.length === 0 ? (
             <CatalogNotFound

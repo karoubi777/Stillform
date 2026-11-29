@@ -1,18 +1,21 @@
+// src/pages/ProductDetailPage.tsx
 import { useState, useMemo, useEffect } from "react";
 import { useParams, useLocation, useNavigate, Link } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import { useFavorites } from "../hooks/useFavorites";
-import { recommendedProducts } from "../data/recommende-products";
-
 import { useLocalStorage } from "../hooks/useStorage";
-import ProductShelfSwiper from "../components/shared/ProductShelfSwiper";
-import { fetchProductsByIds } from "../components/product-detail/productService";
+
+// 1. ALL DATA & FETCHERS COME FROM THE UNIFIED SERVICE:
 import {
   fetchProductById,
   fetchProductDetails,
   fetchProductReviews,
   fetchShippingAndPaymentOptions,
-} from "../components/product-detail/productService";
+  fetchProductsByIds,
+  recommendedProducts,
+} from "../services/productService";
+
+import ProductShelfSwiper from "../components/shared/ProductShelfSwiper";
 import ProductGallery from "../components/product-detail/ProductGallery";
 import ProductInfoPanel, {
   PurchaseActionsBox,
@@ -36,6 +39,7 @@ export default function ProductDetailPage() {
   const { id } = useParams<{ id: string }>();
   const location = useLocation();
   const navigate = useNavigate();
+
   const [recentIds, setRecentIds] = useLocalStorage<number[]>(
     "recently_viewed_ids",
     [],
@@ -43,6 +47,7 @@ export default function ProductDetailPage() {
   const [recentlyViewedProducts, setRecentlyViewedProducts] = useState<
     Product[]
   >([]);
+
   const passedProduct = (location.state as { product?: Product } | null)
     ?.product;
   const numericId = Number(id);
@@ -87,7 +92,7 @@ export default function ProductDetailPage() {
   const [addInsurance, setAddInsurance] = useState(false);
   const [activeTab, setActiveTab] = useState<DetailTab>("details");
 
-  // 1. Load Product + ProductDetails when :id changes
+  // 1. Load Product + Details
   useEffect(() => {
     let cancelled = false;
 
@@ -136,7 +141,7 @@ export default function ProductDetailPage() {
     };
   }, [numericId, hasMatchingPassedProduct, passedProduct]);
 
-  // 2. Lazy-load Reviews when Reviews tab is selected
+  // 2. Lazy-load Reviews
   useEffect(() => {
     let cancelled = false;
 
@@ -156,7 +161,7 @@ export default function ProductDetailPage() {
     };
   }, [activeTab, hasLoadedReviews, product]);
 
-  // 3. Lazy-load Shipping & Payment options when Shipping tab is selected
+  // 3. Lazy-load Shipping & Payment
   useEffect(() => {
     let cancelled = false;
 
@@ -178,7 +183,8 @@ export default function ProductDetailPage() {
       cancelled = true;
     };
   }, [activeTab, hasLoadedShipping]);
-  // Record valid product ID into localStorage (max 10; drops oldest on overflow)
+
+  // Record viewed product ID into localStorage
   useEffect(() => {
     if (!product?.id) return;
 
@@ -189,7 +195,8 @@ export default function ProductDetailPage() {
       return [product.id, ...withoutDup].slice(0, 10);
     });
   }, [product?.id, setRecentIds]);
-  // Load products for the saved IDs (excluding the currently viewed product)
+
+  // Load recently viewed products
   useEffect(() => {
     let cancelled = false;
     const list = Array.isArray(recentIds) ? recentIds : [];
@@ -209,7 +216,6 @@ export default function ProductDetailPage() {
     };
   }, [recentIds, product?.id]);
 
-  // Memoized stable list of gallery images (variant images + product images)
   const galleryImages = useMemo(() => {
     if (!product) return [];
     const imgs = [
@@ -219,7 +225,6 @@ export default function ProductDetailPage() {
     return Array.from(new Set(imgs));
   }, [product]);
 
-  // Memoized map: image URL -> all variants sharing that image
   const variantsByImage = useMemo(() => {
     const map = new Map<string, ProductVariant[]>();
     if (!product) return map;
@@ -234,7 +239,6 @@ export default function ProductDetailPage() {
     return map;
   }, [product]);
 
-  // InfoPanel -> Gallery sync
   function handleSelectVariant(variant: ProductVariant) {
     setSelectedVariant(variant);
     setQuantity((q) => Math.min(q, Math.max(1, variant.stock)));
@@ -243,15 +247,11 @@ export default function ProductDetailPage() {
     }
   }
 
-  // Gallery -> InfoPanel sync (reverse direction)
   function handleSelectGalleryImage(image: string) {
     setActiveImage(image);
-
     if (!selectedVariant || selectedVariant.images.includes(image)) return;
-
     const matchingVariants = variantsByImage.get(image);
     if (!matchingVariants || matchingVariants.length === 0) return;
-
     const sameSizeInStock = matchingVariants.find(
       (v) => v.size === selectedVariant.size && v.stock > 0,
     );
@@ -365,7 +365,6 @@ export default function ProductDetailPage() {
 
   return (
     <div className="w-full bg-white py-5 sm:py-7 px-4 sm:px-6 lg:px-[8.5%] max-w-[1440px] mx-auto text-left">
-      {/* Breadcrumb */}
       <nav
         aria-label="Breadcrumb"
         className="hidden sm:flex items-center gap-1.5 text-xs text-gray-500 mb-6"
@@ -387,7 +386,7 @@ export default function ProductDetailPage() {
         )}
         <span className="text-gray-700 font-medium">{product.brand}</span>
       </nav>
-      {/* Top Section */}
+
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 lg:gap-12 items-start">
         <ProductGallery
           images={galleryImages}
@@ -413,7 +412,7 @@ export default function ProductDetailPage() {
           onAddToBasket={handleAddToBasket}
         />
       </div>
-      {/* Tabs Section */}
+
       <ProductDetailTabs
         product={product}
         activeTab={activeTab}
@@ -430,7 +429,7 @@ export default function ProductDetailPage() {
         shippingMethods={shippingMethods}
         paymentMethods={paymentMethods}
       />
-      {/* Mobile Bottom Purchase Box */}
+
       <div className="sm:hidden mt-8 pt-4">
         <PurchaseActionsBox
           unitPrice={product.price}
@@ -442,16 +441,18 @@ export default function ProductDetailPage() {
           disabled={selectedVariant.stock <= 0}
         />
       </div>
+
       <ProductShelfSwiper
         title="You might also like"
         products={recommendedProducts}
-        onAddToCart={(product, variant) => addToCart(product, variant, 1)}
+        onAddToCart={(p, v) => addToCart(p, v, 1)}
       />
+
       {recentlyViewedProducts.length > 0 && (
         <ProductShelfSwiper
           title="RECENTLY VIEWED"
           products={recentlyViewedProducts}
-          onAddToCart={(p, variant) => addToCart(p, variant, 1)}
+          onAddToCart={(p, v) => addToCart(p, v, 1)}
         />
       )}
     </div>
