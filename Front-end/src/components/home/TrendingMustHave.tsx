@@ -63,10 +63,15 @@ export default function TrendingMustHave({
       </div>
 
       {/* 3. Desktop: 1 single line (Swiper) with max 6 products */}
-      <div className="hidden lg:block">
-        <Swiper slidesPerView="auto" spaceBetween={24} className="w-full">
+      <div className="hidden lg:block w-full overflow-hidden">
+        <Swiper
+          slidesPerView="auto"
+          spaceBetween={24}
+          className="w-full"
+          wrapperClass="!flex !flex-nowrap"
+        >
           {products.slice(0, 6).map((product) => (
-            <SwiperSlide key={product.id} className="!w-[380px]">
+            <SwiperSlide key={product.id} className="!w-[380px] !shrink-0">
               <TrendingCard {...product} />
             </SwiperSlide>
           ))}

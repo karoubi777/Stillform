@@ -3,7 +3,6 @@ import type {
   ProductSizing,
   PromoBannerData,
   MagSafeSlide,
-  CartItem,
 } from "../types/product";
 
 // Shared sizing configurations
@@ -56,6 +55,7 @@ export const mockTopProducts: Product[] = [
     reviews: 289,
     reviewCount: 4,
     gender: "Women",
+    specialCategories: ["RelatedProducts"],
     sizing: clothingSizing,
     variants: [
       {
@@ -85,6 +85,7 @@ export const mockTopProducts: Product[] = [
     reviews: 523,
     reviewCount: 3,
     gender: "Women",
+    specialCategories: ["RelatedProducts"],
     sizing: clothingSizing,
     variants: [
       {
@@ -107,6 +108,7 @@ export const mockTopProducts: Product[] = [
     reviews: 106,
     reviewCount: 0,
     gender: "Women",
+    specialCategories: ["RelatedProducts"],
     sizing: clothingSizing,
     variants: [
       {
@@ -129,6 +131,7 @@ export const mockTopProducts: Product[] = [
     reviews: 121,
     reviewCount: 0,
     gender: "Women",
+    specialCategories: ["RelatedProducts"],
     sizing: clothingSizing,
     variants: [
       {
@@ -139,44 +142,6 @@ export const mockTopProducts: Product[] = [
         images: ["/images/homepage/top100/photo-4.png"],
       },
     ],
-  },
-];
-
-export const mockcartitems: CartItem[] = [
-  {
-    id: 1,
-    product: mockTopProducts[0],
-    variant: mockTopProducts[0].variants[0],
-    options: [],
-    quantity: 1,
-  },
-  {
-    id: 2,
-    product: mockTopProducts[1],
-    variant: mockTopProducts[1].variants[0],
-    options: [],
-    quantity: 2,
-  },
-  {
-    id: 3,
-    product: mockTopProducts[2],
-    variant: mockTopProducts[2].variants[0],
-    options: [],
-    quantity: 1,
-  },
-  {
-    id: 4,
-    product: mockTopProducts[3],
-    variant: mockTopProducts[3].variants[0],
-    options: [],
-    quantity: 1,
-  },
-  {
-    id: 5,
-    product: mockTopProducts[0],
-    variant: mockTopProducts[0].variants[1],
-    options: [],
-    quantity: 1,
   },
 ];
 
@@ -194,120 +159,5 @@ export const mockMagSafeSlides: MagSafeSlide[] = [
     description:
       "Lose your knack for losing things. Attach one to your keys, slip another in your backpack.",
     image: "/images/homepage/Iphone.png",
-  },
-];
-
-export const mockRelatedProducts: Product[] = mockTopProducts;
-
-export const recommendedProducts: Product[] = [
-  {
-    id: 201,
-    brand: "Zara",
-    name: "SHORT PRINTED DRESS",
-    price: 69.99,
-    originalPrice: 129.99,
-    rating: 4.5,
-    reviews: 32,
-    reviewCount: 12,
-    image: "/images/cart/recommended-1.png",
-    gender: "Women",
-    sizing: clothingSizing,
-    variants: [
-      {
-        id: 2011,
-        color: { id: 8, name: "Blue", hex: "#2563EB" },
-        size: "S",
-        stock: 6,
-        images: ["/images/cart/recommended-1.png"],
-      },
-    ],
-  },
-  {
-    id: 202,
-    brand: "Zara",
-    name: "SHORT PRINTED DRESS",
-    price: 69.99,
-    originalPrice: 129.99,
-    rating: 4.5,
-    reviews: 28,
-    reviewCount: 9,
-    image: "/images/cart/recommended-2.png",
-    gender: "Women",
-    sizing: clothingSizing,
-    variants: [
-      {
-        id: 2021,
-        color: { id: 9, name: "Navy", hex: "#1E3A8A" },
-        size: "M",
-        stock: 5,
-        images: ["/images/cart/recommended-2.png"],
-      },
-    ],
-  },
-  {
-    id: 203,
-    brand: "Zara",
-    name: "SHORT PRINTED DRESS",
-    price: 69.99,
-    originalPrice: 129.99,
-    rating: 4.8,
-    reviews: 41,
-    reviewCount: 15,
-    image: "/images/cart/recommended-3.png",
-    gender: "Women",
-    sizing: clothingSizing,
-    variants: [
-      {
-        id: 2031,
-        color: { id: 7, name: "Pink", hex: "#EC4899" },
-        size: "S",
-        stock: 9,
-        images: ["/images/cart/recommended-3.png"],
-      },
-    ],
-  },
-  {
-    id: 204,
-    brand: "Zara",
-    name: "SHORT PRINTED DRESS",
-    price: 69.99,
-    originalPrice: 129.99,
-    rating: 4.3,
-    reviews: 19,
-    reviewCount: 6,
-    image: "/images/cart/recommended-4.png",
-    gender: "Women",
-    sizing: clothingSizing,
-    variants: [
-      {
-        id: 2041,
-        color: { id: 10, name: "Mint", hex: "#34D399" },
-        size: "M",
-        stock: 4,
-        images: ["/images/cart/recommended-4.png"],
-      },
-    ],
-  },
-  {
-    id: 205,
-    brand: "Zara",
-    name: "SHORT PRINTED DRESS",
-    price: 69.99,
-    originalPrice: 129.99,
-    rating: 4.6,
-    reviews: 22,
-    reviewCount: 7,
-    image: "/images/cart/recommended-1.png",
-    gender: "Women",
-    sizing: clothingSizing,
-    variants: [
-      {
-        id: 2051,
-        color: { id: 8, name: "Blue", hex: "#2563EB" },
-        size: "L",
-        stock: 3,
-        images: ["/images/cart/recommended-1.png"],
-      },
-    ],
   },
 ];

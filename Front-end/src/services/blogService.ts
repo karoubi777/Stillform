@@ -4,7 +4,7 @@ import {
   MOCK_FEATURED_PORTRAIT,
   MOCK_LATEST_POSTS,
   MOCK_LATEST_REVIEWS,
-} from "../data/BlogPage/MockBlog";
+} from "../data/BlogPage/mockBlog";
 import type { BlogPost, Review } from "../types/product";
 
 export type BlogPagePayload = {

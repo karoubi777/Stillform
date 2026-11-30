@@ -1,20 +1,20 @@
-// src/pages/ProductDetailPage.tsx
 import { useState, useMemo, useEffect } from "react";
 import { useParams, useLocation, useNavigate, Link } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import { useFavorites } from "../hooks/useFavorites";
 import { useLocalStorage } from "../hooks/useStorage";
-
-// 1. ALL DATA & FETCHERS COME FROM THE UNIFIED SERVICE:
 import {
-  fetchProductById,
-  fetchProductDetails,
-  fetchProductReviews,
-  fetchShippingAndPaymentOptions,
-  fetchProductsByIds,
-  recommendedProducts,
-} from "../services/productService";
+  useProductQuery,
+  useProductDetailsQuery,
+  useProductReviewsQuery,
+  useShippingPaymentOptionsQuery,
+  useProductsByIdsQuery,
+  useRecommendedProductsQuery,
+  useVoteReviewMutation,
+  useSubmitReviewMutation,
+} from "../hooks/queries/useProductQueries";
 
+import Spinner from "../components/shared/Spinner";
 import ProductShelfSwiper from "../components/shared/ProductShelfSwiper";
 import ProductGallery from "../components/product-detail/ProductGallery";
 import ProductInfoPanel, {
@@ -25,12 +25,9 @@ import type {
   CartItemOption,
   CountryOption,
   DetailTab,
-  PaymentMethod,
   Product,
-  ProductDetails,
   ProductReview,
   ProductVariant,
-  ShippingMethod,
 } from "../types/product";
 
 export default function ProductDetailPage() {
@@ -44,147 +41,76 @@ export default function ProductDetailPage() {
     "recently_viewed_ids",
     [],
   );
-  const [recentlyViewedProducts, setRecentlyViewedProducts] = useState<
-    Product[]
-  >([]);
 
   const passedProduct = (location.state as { product?: Product } | null)
     ?.product;
   const numericId = Number(id);
   const hasMatchingPassedProduct =
-    passedProduct && passedProduct.id === numericId;
+    passedProduct && passedProduct.id === numericId ? passedProduct : undefined;
 
-  // Core Product State
-  const [product, setProduct] = useState<Product | null>(
-    hasMatchingPassedProduct ? passedProduct : null,
-  );
-  const [isLoadingProduct, setIsLoadingProduct] = useState(
-    !hasMatchingPassedProduct,
-  );
-
-  // Separate ProductDetails State
-  const [details, setDetails] = useState<ProductDetails | null>(null);
-  const [isLoadingDetails, setIsLoadingDetails] = useState(true);
-
-  // Lazy Reviews State
-  const [reviews, setReviews] = useState<ProductReview[]>([]);
-  const [isLoadingReviews, setIsLoadingReviews] = useState(false);
-  const [hasLoadedReviews, setHasLoadedReviews] = useState(false);
-
-  // Shipping & Payment Tab State
-  const [countries, setCountries] = useState<CountryOption[]>([]);
-  const [shippingMethods, setShippingMethods] = useState<ShippingMethod[]>([]);
-  const [paymentMethods, setPaymentMethods] = useState<PaymentMethod[]>([]);
+  // UI Interaction State
+  const [activeTab, setActiveTab] = useState<DetailTab>("details");
   const [selectedCountryCode, setSelectedCountryCode] =
     useState<CountryOption["code"]>("US");
-  const [hasLoadedShipping, setHasLoadedShipping] = useState(false);
+  const [quantity, setQuantity] = useState(1);
+  const [addInsurance, setAddInsurance] = useState(false);
+
+  // TanStack Queries
+  const { data: product = null, isPending: isLoadingProduct } = useProductQuery(
+    numericId,
+    hasMatchingPassedProduct,
+  );
+  const { data: details = null, isPending: isLoadingDetails } =
+    useProductDetailsQuery(numericId, Boolean(product));
+  const { data: reviews = [], isPending: isLoadingReviews } =
+    useProductReviewsQuery(
+      numericId,
+      activeTab === "reviews" && Boolean(product),
+    );
+  const { data: shippingOptions } = useShippingPaymentOptionsQuery(
+    activeTab === "shipping",
+  );
+  const { data: recommendedProducts = [] } = useRecommendedProductsQuery();
+
+  const recentIdsToLoad = useMemo(
+    () =>
+      (Array.isArray(recentIds) ? recentIds : []).filter(
+        (rid) => rid !== product?.id,
+      ),
+    [recentIds, product?.id],
+  );
+  const { data: recentlyViewedProducts = [] } =
+    useProductsByIdsQuery(recentIdsToLoad);
+
+  // Mutations
+  const voteReviewMutation = useVoteReviewMutation(numericId);
+  const submitReviewMutation = useSubmitReviewMutation(numericId);
 
   // Synchronized Variant & Gallery Image State
   const [selectedVariant, setSelectedVariant] = useState<ProductVariant | null>(
-    hasMatchingPassedProduct ? (passedProduct.variants[0] ?? null) : null,
+    hasMatchingPassedProduct?.variants[0] ?? null,
   );
   const [activeImage, setActiveImage] = useState<string>(
-    hasMatchingPassedProduct
-      ? passedProduct.variants[0]?.images[0] || passedProduct.image
-      : "",
+    hasMatchingPassedProduct?.variants[0]?.images[0] ||
+      hasMatchingPassedProduct?.image ||
+      "",
   );
-  const [quantity, setQuantity] = useState(1);
-  const [addInsurance, setAddInsurance] = useState(false);
-  const [activeTab, setActiveTab] = useState<DetailTab>("details");
 
-  // 1. Load Product + Details
+  // Reset UI selections when product ID changes or finishes loading
   useEffect(() => {
-    let cancelled = false;
-
-    async function loadPageData() {
-      setActiveTab("details");
-      setHasLoadedReviews(false);
-      setReviews([]);
-      setQuantity(1);
-
-      if (hasMatchingPassedProduct && passedProduct) {
-        const defaultVariant = passedProduct.variants[0] ?? null;
-        setProduct(passedProduct);
-        setSelectedVariant(defaultVariant);
-        setActiveImage(defaultVariant?.images[0] || passedProduct.image);
-        setIsLoadingProduct(false);
-      } else {
-        setIsLoadingProduct(true);
-        const fetchedProduct = await fetchProductById(numericId);
-        if (cancelled) return;
-        const defaultVariant = fetchedProduct?.variants[0] ?? null;
-        setProduct(fetchedProduct);
-        setSelectedVariant(defaultVariant);
-        setActiveImage(
-          defaultVariant?.images[0] || fetchedProduct?.image || "",
-        );
-        setIsLoadingProduct(false);
-      }
-
-      setIsLoadingDetails(true);
-      const fetchedDetails = await fetchProductDetails(numericId);
-      if (cancelled) return;
-      setDetails(fetchedDetails);
-      setIsLoadingDetails(false);
-    }
-
-    if (!Number.isNaN(numericId)) {
-      loadPageData();
+    setActiveTab("details");
+    setQuantity(1);
+    if (product) {
+      const defaultVariant = product.variants[0] ?? null;
+      setSelectedVariant(defaultVariant);
+      setActiveImage(defaultVariant?.images[0] || product.image || "");
     } else {
-      setProduct(null);
-      setIsLoadingProduct(false);
-      setIsLoadingDetails(false);
+      setSelectedVariant(null);
+      setActiveImage("");
     }
+  }, [product]);
 
-    return () => {
-      cancelled = true;
-    };
-  }, [numericId, hasMatchingPassedProduct, passedProduct]);
-
-  // 2. Lazy-load Reviews
-  useEffect(() => {
-    let cancelled = false;
-
-    async function loadReviews() {
-      if (activeTab !== "reviews" || hasLoadedReviews || !product) return;
-      setIsLoadingReviews(true);
-      const data = await fetchProductReviews(product.id);
-      if (cancelled) return;
-      setReviews(data);
-      setHasLoadedReviews(true);
-      setIsLoadingReviews(false);
-    }
-
-    loadReviews();
-    return () => {
-      cancelled = true;
-    };
-  }, [activeTab, hasLoadedReviews, product]);
-
-  // 3. Lazy-load Shipping & Payment
-  useEffect(() => {
-    let cancelled = false;
-
-    async function loadShipping() {
-      if (activeTab !== "shipping" || hasLoadedShipping) return;
-      const data = await fetchShippingAndPaymentOptions();
-      if (cancelled) return;
-      setCountries(data.countries);
-      setShippingMethods(data.shippingMethods);
-      setPaymentMethods(data.paymentMethods);
-      if (data.countries.length > 0) {
-        setSelectedCountryCode(data.countries[0].code);
-      }
-      setHasLoadedShipping(true);
-    }
-
-    loadShipping();
-    return () => {
-      cancelled = true;
-    };
-  }, [activeTab, hasLoadedShipping]);
-
-  // Record viewed product ID into localStorage
+  // Record viewed product ID into localStorage (max 10; drops oldest)
   useEffect(() => {
     if (!product?.id) return;
 
@@ -195,26 +121,6 @@ export default function ProductDetailPage() {
       return [product.id, ...withoutDup].slice(0, 10);
     });
   }, [product?.id, setRecentIds]);
-
-  // Load recently viewed products
-  useEffect(() => {
-    let cancelled = false;
-    const list = Array.isArray(recentIds) ? recentIds : [];
-    const idsToLoad = list.filter((rid) => rid !== product?.id);
-
-    if (idsToLoad.length === 0) {
-      setRecentlyViewedProducts([]);
-      return;
-    }
-
-    fetchProductsByIds(idsToLoad, recommendedProducts).then((loaded) => {
-      if (!cancelled) setRecentlyViewedProducts(loaded);
-    });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [recentIds, product?.id]);
 
   const galleryImages = useMemo(() => {
     if (!product) return [];
@@ -250,8 +156,10 @@ export default function ProductDetailPage() {
   function handleSelectGalleryImage(image: string) {
     setActiveImage(image);
     if (!selectedVariant || selectedVariant.images.includes(image)) return;
+
     const matchingVariants = variantsByImage.get(image);
     if (!matchingVariants || matchingVariants.length === 0) return;
+
     const sameSizeInStock = matchingVariants.find(
       (v) => v.size === selectedVariant.size && v.stock > 0,
     );
@@ -284,29 +192,7 @@ export default function ProductDetailPage() {
   }
 
   function handleVoteReview(reviewId: number, vote: "like" | "dislike") {
-    setReviews((prev) =>
-      prev.map((rev) => {
-        if (rev.id !== reviewId) return rev;
-        const isSameVote = rev.userVote === vote;
-        let likes = rev.likes;
-        let dislikes = rev.dislikes;
-
-        if (rev.userVote === "like") likes -= 1;
-        if (rev.userVote === "dislike") dislikes -= 1;
-
-        if (!isSameVote) {
-          if (vote === "like") likes += 1;
-          if (vote === "dislike") dislikes += 1;
-        }
-
-        return {
-          ...rev,
-          likes,
-          dislikes,
-          userVote: isSameVote ? null : vote,
-        };
-      }),
-    );
+    voteReviewMutation.mutate({ reviewId, vote });
   }
 
   function handleSubmitReview(
@@ -315,15 +201,7 @@ export default function ProductDetailPage() {
       "id" | "date" | "likes" | "dislikes" | "userVote"
     >,
   ) {
-    const created: ProductReview = {
-      ...newRev,
-      id: Date.now(),
-      date: new Date().toISOString().split("T")[0],
-      likes: 0,
-      dislikes: 0,
-      userVote: null,
-    };
-    setReviews((prev) => [created, ...prev]);
+    submitReviewMutation.mutate(newRev);
   }
 
   function handleAddToBasket() {
@@ -339,8 +217,8 @@ export default function ProductDetailPage() {
 
   if (isLoadingProduct) {
     return (
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-[8.5%] py-16 text-center text-sm text-gray-500">
-        Loading product...
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-[8.5%] py-24">
+        <Spinner size="lg" label="Loading product..." />
       </div>
     );
   }
@@ -423,11 +301,11 @@ export default function ProductDetailPage() {
         isLoadingReviews={isLoadingReviews}
         onVoteReview={handleVoteReview}
         onSubmitReview={handleSubmitReview}
-        countries={countries}
+        countries={shippingOptions?.countries ?? []}
         selectedCountryCode={selectedCountryCode}
         onSelectCountry={setSelectedCountryCode}
-        shippingMethods={shippingMethods}
-        paymentMethods={paymentMethods}
+        shippingMethods={shippingOptions?.shippingMethods ?? []}
+        paymentMethods={shippingOptions?.paymentMethods ?? []}
       />
 
       <div className="sm:hidden mt-8 pt-4">

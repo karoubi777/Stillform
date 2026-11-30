@@ -4,9 +4,10 @@ import {
   useState,
   useMemo,
   useEffect,
+  useCallback,
   type ReactNode,
 } from "react";
-import { mockcartitems } from "../data/mockProducts";
+import { mockCartItems } from "../data/masterProducts";
 import type {
   AppliedCoupon,
   CartItem,
@@ -27,8 +28,17 @@ type PersistedCart = {
 };
 
 function loadInitialCart(): PersistedCart {
+  if (typeof window === "undefined") {
+    return {
+      items: mockCartItems,
+      orderOptions: [],
+      coupon: null,
+      shippingCost: 0,
+    };
+  }
+
   try {
-    const raw = localStorage.getItem(CART_STORAGE_KEY);
+    const raw = window.localStorage.getItem(CART_STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as PersistedCart;
       if (Array.isArray(parsed.items)) {
@@ -43,8 +53,9 @@ function loadInitialCart(): PersistedCart {
   } catch {
     // Fallback to mock data if storage is unavailable/corrupted
   }
+
   return {
-    items: mockcartitems,
+    items: mockCartItems,
     orderOptions: [],
     coupon: null,
     shippingCost: 0,
@@ -80,18 +91,27 @@ export function CartProvider({ children }: { children: ReactNode }) {
     initial.orderOptions,
   );
   const [coupon, setCoupon] = useState<AppliedCoupon | null>(initial.coupon);
-  const [shippingCost, setShippingCost] = useState<number>(
+  const [shippingCost, setShippingCostState] = useState<number>(
     initial.shippingCost,
   );
   const [loading] = useState(false);
   const [error] = useState<string | null>(null);
 
   useEffect(() => {
-    localStorage.setItem(
-      CART_STORAGE_KEY,
-      JSON.stringify({ items, orderOptions, coupon, shippingCost }),
-    );
+    if (typeof window === "undefined") return;
+    try {
+      window.localStorage.setItem(
+        CART_STORAGE_KEY,
+        JSON.stringify({ items, orderOptions, coupon, shippingCost }),
+      );
+    } catch {
+      // Ignore quota / privacy mode errors
+    }
   }, [items, orderOptions, coupon, shippingCost]);
+
+  const setShippingCost = useCallback((cost: number) => {
+    setShippingCostState(cost);
+  }, []);
 
   function addToCart(
     product: Product,
@@ -106,7 +126,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
       );
 
       if (existing) {
-        // Merge unique options by option.id
         const mergedOptions = [...existing.options];
         for (const opt of options) {
           if (!mergedOptions.some((o) => o.id === opt.id)) {
@@ -190,7 +209,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
       setCoupon(null);
       return;
     }
-    // Replace with backend POST /api/cart/coupon validation later
     setCoupon({ code: trimmed, discountAmount: 10 });
   }
 
@@ -202,7 +220,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     setItems([]);
     setOrderOptions([]);
     setCoupon(null);
-    setShippingCost(0);
+    setShippingCostState(0);
   }
 
   const totalItemsCount = useMemo(
@@ -215,7 +233,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       (acc, item) => acc + item.product.price * item.quantity,
       0,
     );
-    // 2. Options scale PROPORTIONALLY with item.quantity! ($9 * quantity)
+
     const itemOptionsSum = items.reduce(
       (acc, item) =>
         acc +
@@ -229,7 +247,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       (acc, opt) => acc + opt.price,
       0,
     );
-    scheduler;
+
     const optionsTotal = itemOptionsSum + orderOptionsSum;
     const discount = coupon?.discountAmount ?? 0;
     const shipping = items.length > 0 ? shippingCost : 0;

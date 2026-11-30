@@ -1,7 +1,7 @@
 // src/pages/NotFoundPage.tsx
 import { Link } from "react-router-dom";
 import NotFoundSwiper from "../components/not-found/NotFoundSwiper";
-import { mockRelatedProducts } from "../data/mockProducts";
+import { mockRelatedProducts } from "../data/relatedProduct";
 import type { Product } from "../types/product";
 
 const NO_RESULTS_ILLUSTRATION = "/images/not-found.png";

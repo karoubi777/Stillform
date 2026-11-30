@@ -6,7 +6,9 @@ import Footer from "./Footer";
 import MobileMenu from "./header/SideMenu";
 import BlogFooter from "./blog/BlogFooter";
 import ScrollToTop from "./shared/ScrollToTop";
-import { mockcartitems, mockTopProducts } from "../data/mockProducts";
+import { mockTopProducts } from "../data/mockProducts";
+import { mockCartItems } from "../data/masterProducts";
+
 type LayoutProps = {
   footerVariant?: "default" | "blog";
 };
@@ -24,7 +26,7 @@ export default function SiteLayout({
 
       <Header
         products={mockTopProducts}
-        cartItems={mockcartitems}
+        cartItems={mockCartItems}
         onMenuClick={() => setMenuOpen(true)}
       />
 

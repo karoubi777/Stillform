@@ -1,10 +1,8 @@
 import { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { useFavorites } from "../hooks/useFavorites";
-
-// 1. ALL PRODUCTS COME FROM THE UNIFIED SERVICE:
-import { getAllCatalogProducts } from "../services/productService";
-
+import { useProductsByIdsQuery } from "../hooks/queries/useProductQueries";
+import Spinner from "../components/shared/Spinner";
 import CatalogProductGrid from "../components/catalog/CatalogProductGrid";
 
 const PAGE_SIZE = 9;
@@ -13,24 +11,24 @@ export default function FavoritesPage() {
   const { favoriteIds } = useFavorites();
   const [currentPage, setCurrentPage] = useState(1);
 
-  // Filter master catalog products by the stored favorite IDs
-  const favoriteProducts = useMemo(() => {
-    const all = getAllCatalogProducts();
-    return all.filter((product) => favoriteIds.includes(product.id));
-  }, [favoriteIds]);
+  const { data: favoriteProducts = [], isPending } =
+    useProductsByIdsQuery(favoriteIds);
+
+  const isLoading = favoriteIds.length > 0 && isPending;
 
   const totalPages = Math.max(
     1,
     Math.ceil(favoriteProducts.length / PAGE_SIZE),
   );
+  const safePage = Math.min(currentPage, totalPages);
+
   const paginatedProducts = useMemo(() => {
-    const start = (currentPage - 1) * PAGE_SIZE;
+    const start = (safePage - 1) * PAGE_SIZE;
     return favoriteProducts.slice(start, start + PAGE_SIZE);
-  }, [favoriteProducts, currentPage]);
+  }, [favoriteProducts, safePage]);
 
   return (
     <div className="w-full bg-white min-h-[75vh] py-6 sm:py-8 px-4 sm:px-6 lg:px-[8.5%] max-w-[1440px] mx-auto text-left">
-      {/* 1. BREADCRUMBS */}
       <nav
         aria-label="Breadcrumb"
         className="flex items-center gap-1.5 text-xs text-gray-500 mb-6"
@@ -42,15 +40,14 @@ export default function FavoritesPage() {
         <span className="text-gray-700 font-medium">Favorites</span>
       </nav>
 
-      {/* 2. TITLE BAR */}
       <div className="flex items-baseline justify-between border-b border-gray-100 pb-4 mb-6">
         <div>
           <h1 className="text-xl sm:text-2xl font-bold text-gray-900 tracking-tight">
             Favorites
           </h1>
           <p className="text-xs text-gray-400 mt-1">
-            {favoriteProducts.length}{" "}
-            {favoriteProducts.length === 1 ? "item" : "items"} saved
+            {favoriteIds.length}{" "}
+            {favoriteIds.length === 1 ? "item" : "items"} saved
           </p>
         </div>
 
@@ -59,13 +56,16 @@ export default function FavoritesPage() {
             to="/catalog"
             className="text-xs font-semibold text-[#3B72D9] hover:underline"
           >
-            Continue shopping →
+            Continue shopping &rarr;
           </Link>
         )}
       </div>
 
-      {/* 3. CONTENT AREA */}
-      {favoriteProducts.length === 0 ? (
+      {isLoading ? (
+        <div className="py-20">
+          <Spinner size="lg" label="Loading your favorites..." />
+        </div>
+      ) : favoriteProducts.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-16 sm:py-24 text-center max-w-[420px] mx-auto">
           <div className="w-16 h-16 rounded-full bg-red-50 flex items-center justify-center text-[#FF3B16] mb-4">
             <svg
@@ -99,7 +99,7 @@ export default function FavoritesPage() {
       ) : (
         <CatalogProductGrid
           products={paginatedProducts}
-          currentPage={currentPage}
+          currentPage={safePage}
           totalPages={totalPages}
           onPageChange={setCurrentPage}
         />
@@ -107,4 +107,3 @@ export default function FavoritesPage() {
     </div>
   );
 }
-    

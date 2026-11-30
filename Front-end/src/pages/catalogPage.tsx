@@ -1,12 +1,11 @@
-// src/pages/Catalogpage.tsx
 import { useState } from "react";
-// 1. Both the product list and fallback recommendations come from the unified service:
 import {
-  getAllCatalogProducts,
-  mockRelatedProducts,
-} from "../services/productService";
-
+  useCatalogProductsQuery,
+  useRelatedProductsQuery,
+} from "../hooks/queries/useProductQueries";
 import { useCatalogFilter } from "../hooks/useCatalogFilter";
+
+import Spinner from "../components/shared/Spinner";
 import CatalogToolbar from "../components/catalog/CatalogToolbar";
 import FilterSidebar from "../components/catalog/FilterSidebar";
 import CatalogProductGrid from "../components/catalog/CatalogProductGrid";
@@ -14,6 +13,10 @@ import CatalogNotFound from "../components/catalog/ProductNotFound";
 
 export default function Catalogpage() {
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
+
+  const { data: catalogProducts = [], isPending: isLoadingCatalog } =
+    useCatalogProductsQuery();
+  const { data: relatedProducts = [] } = useRelatedProductsQuery();
 
   const {
     filters,
@@ -32,7 +35,7 @@ export default function Catalogpage() {
     handleResetFilters,
     minLimit,
     maxLimit,
-  } = useCatalogFilter(getAllCatalogProducts());
+  } = useCatalogFilter(catalogProducts);
 
   return (
     <div className="w-full bg-white min-h-screen pb-14 text-left">
@@ -49,7 +52,7 @@ export default function Catalogpage() {
 
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-[8.5%] pt-6 flex items-start gap-8">
         <FilterSidebar
-          allProducts={getAllCatalogProducts()}
+          allProducts={catalogProducts}
           filteredCount={filteredProducts.length}
           filters={filters}
           onChange={handleFilterChange}
@@ -61,7 +64,11 @@ export default function Catalogpage() {
         />
 
         <div className="flex-1 min-w-0">
-          {paginatedProducts.length === 0 ? (
+          {isLoadingCatalog ? (
+            <div className="py-20">
+              <Spinner size="lg" label="Loading products..." />
+            </div>
+          ) : paginatedProducts.length === 0 ? (
             <CatalogNotFound
               searchQuery={
                 filters.searchQuery ||
@@ -69,7 +76,7 @@ export default function Catalogpage() {
                   ? filters.specialCategory
                   : "")
               }
-              recommendedProducts={mockRelatedProducts}
+              recommendedProducts={relatedProducts}
               onResetFilters={handleResetFilters}
             />
           ) : (

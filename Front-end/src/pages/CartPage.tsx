@@ -5,13 +5,12 @@ import { useSessionStorage, useLocalStorage } from "../hooks/useStorage";
 import { useAuth } from "../context/AuthContext";
 import { useCart } from "../context/CartContext";
 import { PAYMENT_METHODS, SHIPPING_METHODS } from "../data/checkoutMethods";
-
-// 1. ALL DATA & FETCHERS COME FROM THE UNIFIED SERVICE:
 import {
-  fetchProductsByIds,
-  recommendedProducts,
-} from "../services/productService";
+  useProductsByIdsQuery,
+  useRecommendedProductsQuery,
+} from "../hooks/queries/useProductQueries";
 
+import Spinner from "../components/shared/Spinner";
 import CheckoutStepper from "../components/cart/CheckoutStepper";
 import CartItemsList from "../components/cart/CartItemsList";
 import CustomerInfoStep from "../components/cart/CustomerInfoStep";
@@ -27,7 +26,6 @@ import type {
   CartTotals,
   CheckoutStep,
   CustomerInfo,
-  Product,
 } from "../types/product";
 
 const STEP_ORDER: CheckoutStep[] = [
@@ -102,29 +100,13 @@ export default function CartPage() {
   const [isSubmittingOrder, setIsSubmittingOrder] = useState(false);
   const [placedOrderId, setPlacedOrderId] = useState<string | null>(null);
 
-  // Recently Viewed Products (Read from localStorage via unified service)
+  // Queries for shelves
   const [recentIds] = useLocalStorage<number[]>("recently_viewed_ids", []);
-  const [recentlyViewedProducts, setRecentlyViewedProducts] = useState<
-    Product[]
-  >([]);
-
-  useEffect(() => {
-    let cancelled = false;
-    const ids = Array.isArray(recentIds) ? recentIds : [];
-
-    if (ids.length === 0) {
-      setRecentlyViewedProducts([]);
-      return;
-    }
-
-    fetchProductsByIds(ids, recommendedProducts).then((loaded) => {
-      if (!cancelled) setRecentlyViewedProducts(loaded);
-    });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [recentIds]);
+  const safeRecentIds = Array.isArray(recentIds) ? recentIds : [];
+  const { data: recentlyViewedProducts = [], isPending: isLoadingRecent } =
+    useProductsByIdsQuery(safeRecentIds);
+  const { data: recommendedProducts = [], isPending: isLoadingRecommended } =
+    useRecommendedProductsQuery();
 
   const isCustomerInfoValid = useMemo(() => {
     const errs = validateCustomerInfo(customerInfo);
@@ -301,14 +283,12 @@ export default function CartPage() {
 
   return (
     <div className="w-full bg-white py-6 px-4 sm:px-6 lg:px-[8.5%] max-w-[1440px] mx-auto text-left overflow-x-hidden sm:overflow-x-visible">
-      {/* 1. STEPPER */}
       <CheckoutStepper
         currentStep={currentStep}
         cartCount={items.length}
         onStepChange={handleStepChange}
       />
 
-      {/* 2. MAIN LAYOUT: Side-by-side on tablet (sm:) and desktop (lg:) */}
       <div className="flex flex-col sm:flex-row items-start justify-between gap-6 md:gap-8 lg:gap-12 mb-12 sm:mb-16">
         <div className="w-full sm:w-[54%] md:w-[56%] sm:max-w-[403px] lg:max-w-[850px] lg:flex-1 min-w-0">
           {currentStep === "cart" && (
@@ -354,7 +334,6 @@ export default function CartPage() {
           )}
         </div>
 
-        {/* Right Side: Order Summary */}
         <OrderSummary
           totals={effectiveTotals}
           isAuthenticated={isAuthenticated}
@@ -372,26 +351,35 @@ export default function CartPage() {
         />
       </div>
 
-      {/* 3. SHELF SWIPERS (Using recommendedProducts from unified service) */}
       {(currentStep === "cart" || currentStep === "customer-info") && (
         <div className="flex flex-col gap-10">
-          <ProductShelfSwiper
-            title="You might also like"
-            products={recommendedProducts}
-            onAddToCart={(product, variant) => addToCart(product, variant, 1)}
-          />
-
-          {recentlyViewedProducts.length > 0 && (
+          {isLoadingRecommended ? (
+            <Spinner size="md" label="Loading recommendations..." />
+          ) : (
             <ProductShelfSwiper
-              title="RECENTLY VIEWED"
-              products={recentlyViewedProducts}
+              title="You might also like"
+              products={recommendedProducts}
               onAddToCart={(product, variant) => addToCart(product, variant, 1)}
             />
           )}
+
+          {safeRecentIds.length > 0 &&
+            (isLoadingRecent ? (
+              <Spinner size="md" label="Loading recently viewed..." />
+            ) : (
+              recentlyViewedProducts.length > 0 && (
+                <ProductShelfSwiper
+                  title="RECENTLY VIEWED"
+                  products={recentlyViewedProducts}
+                  onAddToCart={(product, variant) =>
+                    addToCart(product, variant, 1)
+                  }
+                />
+              )
+            ))}
         </div>
       )}
 
-      {/* Confirmation Modal */}
       {isConfirmModalOpen && (
         <div
           onClick={() => !isSubmittingOrder && setIsConfirmModalOpen(false)}
@@ -428,9 +416,16 @@ export default function CartPage() {
                 type="button"
                 disabled={isSubmittingOrder}
                 onClick={handleMockPlaceOrder}
-                className="px-5 h-[38px] rounded bg-[#3D3D3D] hover:bg-[#2C2C2C] text-white text-xs font-bold uppercase tracking-wider disabled:opacity-60"
+                className="px-5 h-[38px] rounded bg-[#3D3D3D] hover:bg-[#2C2C2C] text-white text-xs font-bold uppercase tracking-wider disabled:opacity-60 flex items-center gap-2"
               >
-                {isSubmittingOrder ? "Processing..." : "Place Order"}
+                {isSubmittingOrder ? (
+                  <>
+                    <Spinner size="sm" className="!py-0" />
+                    <span>Processing...</span>
+                  </>
+                ) : (
+                  "Place Order"
+                )}
               </button>
             </div>
           </div>
