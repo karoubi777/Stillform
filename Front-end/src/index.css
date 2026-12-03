@@ -2,77 +2,42 @@
 @theme {
   --font-sans: "Inter", sans-serif;
 }
-
 @theme {
-  /* Primary blue */
-  --color-blue-100: #bfddff;
-  --color-blue-200: #96c9ff;
-  --color-blue-300: #6eb3ff;
-  --color-blue-400: #55a2ff;
-  --color-blue-500: #4592ff;
-  --color-blue-600: #4484f0;
-  --color-blue-700: #4172dc;
-  --color-blue-800: #3e60c9;
-  --color-blue-900: #3840a9;
+  /* Brand & Interactive */
+  --color-primary: #3b72d9;
+  --color-primary-hover: #2c62c9;
+  --color-brand-indigo: #4f46e5;
+  --color-button: #3b72d9;
 
-  /* Secondary green */
-  --color-green-50: #e5f7ec;
-  --color-green-100: #c0ead1;
-  --color-green-200: #97dcb3;
-  --color-green-300: #68cf95;
-  --color-green-400: #3dc47e;
-  --color-green-500: #00b967;
-  --color-green-600: #00a95d;
-  --color-green-700: #009750;
-  --color-green-800: #008644;
-  --color-green-900: #00662f;
+  /* Semantic Status & Accents */
+  --color-selected: #ff8a00;
+  --color-error: #ff3b16;
+  --color-warning: #ffb900;
+  --color-success: #10b981;
+  --color-disabled: #d1d5db;
 
-  /* Footer blue-gray */
-  --color-footer-50: #eaf3fb;
+  /* Banners, Cards & Tints */
+  --color-hero-blue: #5a95e5;
+  --color-hero-lavender: #a891c7;
+  --color-promo-blue: #0082ca;
+  --color-promo-crimson: #b82b3b;
+  --color-promo-teal: #1f4e5b;
+  --color-blue-tint: #eaf2fc;
+  --color-blue-soft: #d4e5fa;
+  --color-blue-border: #b4c8e4;
+  --color-card-5: #fbe5d8;
+
+  /* Footer / Slate Scale (existing in index.css) */
   --color-footer-100: #d1e2eb;
-  --color-footer-200: #b8ceda;
-  --color-footer-300: #9db8c9;
-  --color-footer-400: #88a7b9;
-  --color-footer-500: #7296ab;
-  --color-footer-600: #658699;
-  --color-footer-700: #557181;
-  --color-footer-800: #465d6b;
-  --color-footer-900: #344752;
+  --color-footer-400: #92adc2;
+  --color-footer-600: #6c8d9e;
+  --color-footer-900: #2e4a53;
 
-  /* Gray */
+  /* Gray Scale (existing in index.css) */
   --color-gray-50: #f5f5f5;
   --color-gray-100: #e9e9e9;
-  --color-gray-200: #d9d9d9;
-  --color-gray-300: #c4c4c4;
-  --color-gray-400: #9d9d9d;
-  --color-gray-500: #7b7b7b;
-  --color-gray-600: #555555;
   --color-gray-700: #434343;
   --color-gray-800: #262626;
-
-  /* Base and special colors */
-  --color-white: #ffffff;
-  --color-black: #000000;
-  --color-selected: #ff7a00;
-  --color-error: #ff2e00;
-  --color-warning: #ffc000;
-  --color-card-5: #f7ddd0;
-
-  /* Semantic colors */
-  --color-text-primary: #262626;
-  --color-text-secondary: #555555;
-  --color-text-tertiary: #9d9d9d;
-  --color-text-inverse: #ffffff;
-  --color-background: #ffffff;
-  --color-background-muted: #f5f5f5;
-  --color-background-gray: #262626;
-  --color-background-footer: #d1e2eb;
-  --color-border: #d9d9d9;
-  --color-icon: #c4c4c4;
-  --color-icon-dark: #434343;
-  --color-icon-secondary: #7b7b7b;
-  --color-button: #4172dc;
-  --color-success: #00a95d;
 }
 
 .sec-text {

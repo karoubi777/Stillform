@@ -31,7 +31,7 @@ export default function NotFoundPage({
         {/* Right: 404 Information Card */}
         <div className="w-full max-w-[430px] rounded-xl border border-gray-200 bg-white p-6 shadow-xs mx-auto sm:mx-0 flex flex-col gap-4">
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-[#FF8A00] block mb-1">
+            <span className="text-xs font-bold uppercase tracking-wider text-selected block mb-1">
               Error 404
             </span>
             <h1 className="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight leading-snug">
@@ -48,7 +48,7 @@ export default function NotFoundPage({
           <div className="pt-2">
             <Link
               to="/"
-              className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 h-[44px] rounded bg-[#3B72D9] hover:bg-[#2C62C9] active:scale-[0.99] transition-all text-white text-xs sm:text-sm font-semibold tracking-wide shadow-md"
+              className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 h-[44px] rounded bg-primary hover:bg-primary-hover active:scale-[0.99] transition-all text-white text-xs sm:text-sm font-semibold tracking-wide shadow-md"
             >
               <svg
                 className="w-4 h-4"

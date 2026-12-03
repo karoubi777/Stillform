@@ -137,8 +137,8 @@ export default function ForgotPasswordPage() {
               w-full h-[48px] lg:h-[54px] rounded text-xs sm:text-sm font-bold uppercase tracking-wider transition-all duration-200 mt-2
               ${
                 canSubmit
-                  ? "bg-[#3B72D9] text-white hover:bg-[#2C62C9] active:scale-[0.99] shadow-md cursor-pointer"
-                  : "bg-[#D1D5DB] text-white cursor-not-allowed"
+                  ? "bg-primary text-white hover:bg-primary-hover active:scale-[0.99] shadow-md cursor-pointer"
+                  : "bg-DISABLED text-white cursor-not-allowed"
               }
             `}
           >
@@ -150,7 +150,7 @@ export default function ForgotPasswordPage() {
             Don&apos;t have an account?{" "}
             <Link
               to="/auth"
-              className="font-bold text-[#FF8A00] hover:underline ml-1"
+              className="font-bold text-selected hover:underline ml-1"
             >
               Sign Up
             </Link>

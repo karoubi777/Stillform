@@ -60,7 +60,7 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
                     <img
                       src={thumbnail}
                       alt={item.product.name}
-                      className="w-10 h-12 object-contain rounded bg-[#F5F6F6] p-0.5"
+                      className="w-10 h-12 object-contain rounded bg-gray-50 p-0.5"
                     />
                   </Link>
 
@@ -84,7 +84,7 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
                     </div>
 
                     {item.options.length > 0 && (
-                      <p className="text-[10px] text-[#3B72D9] truncate mt-0.5">
+                      <p className="text-[10px] text-primary truncate mt-0.5">
                         +{" "}
                         {item.options
                           .map((o) => `${o.label} ($${o.price})`)
@@ -132,7 +132,7 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
                 <Link
                   to="/cart"
                   onClick={onClose}
-                  className="text-[11px] text-[#3B72D9] font-medium hover:underline"
+                  className="text-[11px] text-primary font-medium hover:underline"
                 >
                   + {overflowCartCount} more items in bag
                 </Link>
@@ -180,7 +180,7 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
               <Link
                 to="/cart"
                 onClick={onClose}
-                className="flex-1 flex items-center justify-center h-[36px] rounded bg-[#3B72D9] text-white text-xs font-medium hover:bg-[#2C62C9] transition"
+                className="flex-1 flex items-center justify-center h-[36px] rounded bg-primary text-white text-xs font-medium hover:bg-primary-hover transition"
               >
                 View Bag
               </Link>
@@ -220,7 +220,7 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
           <button
             type="button"
             onClick={onClose}
-            className="w-[180px] h-[34px] rounded bg-[#3B72D9] text-white text-xs font-medium hover:bg-[#2C62C9] transition"
+            className="w-[180px] h-[34px] rounded bg-primary text-white text-xs font-medium hover:bg-primary-hover transition"
           >
             Start Shopping
           </button>

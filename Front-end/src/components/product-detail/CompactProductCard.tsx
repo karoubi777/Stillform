@@ -48,7 +48,7 @@ export default function CompactProductCard({
         <img
           src={thumbnail}
           alt={product.name}
-          className="w-20 h-24 object-contain rounded bg-[#F5F6F6] p-1 hover:opacity-85 transition"
+          className="w-20 h-24 object-contain rounded bg-gray-50 p-1 hover:opacity-85 transition"
         />
       </Link>
 
@@ -75,8 +75,8 @@ export default function CompactProductCard({
               <svg
                 className={`w-3.5 h-3.5 ${
                   favorited
-                    ? "fill-[#FF3B16] text-[#FF3B16]"
-                    : "fill-none text-gray-400 hover:text-[#FF3B16]"
+                    ? "fill-error text-error"
+                    : "fill-none text-gray-400 hover:text-error"
                 }`}
                 stroke="currentColor"
                 strokeWidth={1.8}
@@ -92,7 +92,7 @@ export default function CompactProductCard({
           </div>
 
           <div className="flex items-center gap-1.5 mt-1 flex-wrap">
-            <span className="text-xs font-bold text-[#FF3B16]">
+            <span className="text-xs font-bold text-error">
               ${product.price.toFixed(2)}
             </span>
             {product.originalPrice > product.price && (
@@ -101,7 +101,7 @@ export default function CompactProductCard({
               </span>
             )}
             {discountPercent && (
-              <span className="bg-[#FF3B16] text-white text-[9px] font-bold px-1.5 py-0.5 rounded-[2px] leading-none">
+              <span className="bg-error text-white text-[9px] font-bold px-1.5 py-0.5 rounded-[2px] leading-none">
                 -{discountPercent}%
               </span>
             )}

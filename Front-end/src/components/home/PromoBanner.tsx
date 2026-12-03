@@ -58,7 +58,7 @@ export default function PromoBanner({
           </div>
 
           {/* Right: Image (50% fluid width) */}
-          <div className="w-1/2 h-full bg-[#f5f5f5] overflow-hidden">
+          <div className="w-1/2 h-full bg-gray-50 overflow-hidden">
             <img
               src={firstImage}
               alt="Never-ending summer collection"
@@ -107,7 +107,7 @@ export default function PromoBanner({
           </div>
 
           {/* Right: Image (50% fluid width) */}
-          <div className="w-1/2 h-full bg-[#f5f5f5] overflow-hidden">
+          <div className="w-1/2 h-full bg-gray-50 overflow-hidden">
             <img
               src={secondImage}
               alt="Sport brands collection"

@@ -26,7 +26,7 @@ export default function MagSafeBanner({ slides = [] }: MagSafeBannerProps) {
       <div
         className="
           relative w-full max-w-[991px] lg:max-w-[1440px] mx-auto
-          h-[221px] rounded-lg bg-[#FBE5D8] px-8 sm:px-12
+          h-[221px] rounded-lg bg-card-5 px-8 sm:px-12
           flex items-center shadow-xs overflow-hidden
         "
       >
@@ -79,7 +79,7 @@ export default function MagSafeBanner({ slides = [] }: MagSafeBannerProps) {
                     - Desktop: max-w-[493px]
                 */}
                 <div className="flex flex-col justify-center w-full max-w-[268px] lg:max-w-[493px] text-left shrink-0">
-                  <h3 className="text-sm sm:text-base lg:text-xl font-bold tracking-widest text-[#2E4A53] uppercase mb-1.5">
+                  <h3 className="text-sm sm:text-base lg:text-xl font-bold tracking-widest text-footer-900 uppercase mb-1.5">
                     {slide.title}
                   </h3>
                   <p className="text-xs sm:text-sm lg:text-base text-gray-700 leading-snug lg:leading-normal">

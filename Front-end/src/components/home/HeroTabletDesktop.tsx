@@ -6,7 +6,7 @@ export default function HeroTabletDesktop() {
       className="
         hidden sm:flex relative w-full items-stretch
       
-        bg-[#5A95E5]
+        bg-hero-blue
        
         h-[460px] lg:h-[480px]
         max-w-[1800x] mx-auto
@@ -49,13 +49,11 @@ export default function HeroTabletDesktop() {
             Summer Essentials
           </h4>
 
-          <p className="text-lg font-extrabold text-[#FF3B16] mt-0.5">
-            20% off
-          </p>
+          <p className="text-lg font-extrabold text-error mt-0.5">20% off</p>
         </div>
 
         {/* Bottom Dark Tag */}
-        <div className="w-full bg-[#262626] py-1.5 text-center">
+        <div className="w-full bg-GRAY-800 py-1.5 text-center">
           <span className="text-[11px] font-medium text-white tracking-wider uppercase">
             19 Jul - 30 Jul
           </span>
@@ -89,8 +87,8 @@ export default function HeroTabletDesktop() {
             href="/shop"
             className="
               mt-5 sm:mt-6 lg:mt-8 flex items-center justify-center gap-2.5
-              w-full max-w-[243px] h-[48px] sm:h-[56px] rounded bg-[#3B72D9] 
-              hover:bg-[#2C62C9] active:scale-95 transition-all
+              w-full max-w-[243px] h-[48px] sm:h-[56px] rounded bg-primary 
+              hover:bg-primary-hover active:scale-95 transition-all
               shadow-md hover:shadow-xl text-xs sm:text-sm font-semibold tracking-wide uppercase text-white
             "
           >

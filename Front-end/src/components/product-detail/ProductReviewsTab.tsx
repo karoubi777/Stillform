@@ -22,7 +22,7 @@ function StarRow({ rating }: { rating: number }) {
         <svg
           key={i}
           className={`w-3.5 h-3.5 ${
-            i < filled ? "text-[#FBBF24]" : "text-gray-200"
+            i < filled ? "text-warning" : "text-gray-200"
           }`}
           fill="currentColor"
           viewBox="0 0 20 20"
@@ -139,7 +139,7 @@ export default function ProductReviewsTab({
               <div className="flex-1 h-1.5 bg-gray-200 rounded-full overflow-hidden">
                 <div
                   style={{ width: `${percent}%` }}
-                  className="h-full bg-[#3B72D9] rounded-full transition-all duration-300"
+                  className="h-full bg-primary rounded-full transition-all duration-300"
                 />
               </div>
               <span className="w-8 text-right shrink-0">{percent}%</span>
@@ -181,7 +181,7 @@ export default function ProductReviewsTab({
                     aria-label="Helpful"
                     className={`px-2.5 h-7 flex items-center gap-1.5 text-[11px] transition ${
                       rev.userVote === "like"
-                        ? "bg-blue-50 text-[#3B72D9] font-semibold"
+                        ? "bg-blue-50 text-primary font-semibold"
                         : "text-gray-500 hover:bg-gray-50"
                     }`}
                   >
@@ -201,7 +201,7 @@ export default function ProductReviewsTab({
                     aria-label="Not helpful"
                     className={`px-2.5 h-7 flex items-center gap-1.5 text-[11px] transition ${
                       rev.userVote === "dislike"
-                        ? "bg-red-50 text-[#FF3B16] font-semibold"
+                        ? "bg-red-50 text-error font-semibold"
                         : "text-gray-500 hover:bg-gray-50"
                     }`}
                   >
@@ -249,7 +249,7 @@ export default function ProductReviewsTab({
                       key={`${rev.id}-img-${idx}`}
                       src={img}
                       alt={`Review attachment ${idx + 1}`}
-                      className="w-14 h-16 sm:w-16 sm:h-20 object-cover rounded bg-[#F5F6F6] border border-gray-100"
+                      className="w-14 h-16 sm:w-16 sm:h-20 object-cover rounded bg-gray-50 border border-gray-100"
                     />
                   ))}
                 </div>
@@ -295,7 +295,7 @@ export default function ProductReviewsTab({
                   >
                     <svg
                       className={`w-5 h-5 ${
-                        star <= formRating ? "text-[#FBBF24]" : "text-gray-200"
+                        star <= formRating ? "text-warning" : "text-gray-200"
                       }`}
                       fill="currentColor"
                       viewBox="0 0 20 20"
@@ -382,7 +382,7 @@ export default function ProductReviewsTab({
               </button>
               <button
                 type="submit"
-                className="px-5 h-[36px] rounded bg-[#3B72D9] hover:bg-[#2C62C9] text-white text-xs font-semibold"
+                className="px-5 h-[36px] rounded bg-primary hover:bg-primary-hover text-white text-xs font-semibold"
               >
                 Submit Review
               </button>

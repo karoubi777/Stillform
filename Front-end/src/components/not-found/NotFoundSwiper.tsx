@@ -21,7 +21,7 @@ export default function NotFoundSwiper({ products }: NotFoundSwiperProps) {
   if (!products.length) return null;
 
   return (
-    <section className="w-full bg-[#F8F9FA] h-[411px] flex items-center py-4">
+    <section className="w-full bg-GRAY-50 h-[411px] flex items-center py-4">
       <div className="w-full max-w-[991px] mx-auto px-4 sm:px-6 relative h-full flex items-center">
         {/* Left Arrow Button */}
         <button

@@ -120,7 +120,7 @@ export default function BlogPage() {
             {/* Header: Category & Close */}
             <div className="flex items-start justify-between gap-4 mb-3">
               <div>
-                <span className="text-[11px] font-bold text-[#FF8A00] uppercase tracking-wider">
+                <span className="text-[11px] font-bold text-selected uppercase tracking-wider">
                   {selectedPost.category}
                 </span>
                 <h2 className="text-lg sm:text-xl font-bold text-gray-900 mt-0.5 leading-snug">
@@ -146,7 +146,7 @@ export default function BlogPage() {
                 - Uses `object-contain` so pictures are NEVER cropped or distorted
                 - Has a soft background and clean border
                ======================================================== */}
-            <div className="w-full h-56 sm:h-72 rounded-md bg-[#F8F9FA] border border-gray-100 flex items-center justify-center p-2 overflow-hidden mb-4">
+            <div className="w-full h-56 sm:h-72 rounded-md bg-GRAY-50 border border-gray-100 flex items-center justify-center p-2 overflow-hidden mb-4">
               <img
                 src={selectedPost.image}
                 alt={selectedPost.title}
@@ -168,7 +168,7 @@ export default function BlogPage() {
                   onClick={() => toggleLike(selectedPost.id)}
                   className={`inline-flex items-center gap-1.5 px-3 h-8 rounded border transition font-medium ${
                     postIsLiked
-                      ? "border-[#FF3B16] text-[#FF3B16] bg-red-50"
+                      ? "border-error text-error bg-red-50"
                       : "border-gray-200 text-gray-700 hover:bg-gray-50"
                   }`}
                 >
@@ -184,7 +184,7 @@ export default function BlogPage() {
                   onClick={() => toggleBookmark(selectedPost.id)}
                   className={`inline-flex items-center gap-1.5 px-3 h-8 rounded border transition font-medium ${
                     postIsBookmarked
-                      ? "border-[#FF8A00] text-[#FF8A00] bg-orange-50"
+                      ? "border-selected text-selected bg-orange-50"
                       : "border-gray-200 text-gray-700 hover:bg-gray-50"
                   }`}
                 >
@@ -209,7 +209,7 @@ export default function BlogPage() {
               {/* Add Comment Form */}
               <form
                 onSubmit={handleCommentSubmit}
-                className="flex flex-col gap-2.5 mb-5 bg-[#F9FAFB] p-3 rounded-md border border-gray-100"
+                className="flex flex-col gap-2.5 mb-5 bg-GRAY-50 p-3 rounded-md border border-gray-100"
               >
                 <input
                   type="text"
@@ -229,7 +229,7 @@ export default function BlogPage() {
                 />
                 <button
                   type="submit"
-                  className="self-end px-4 h-8 rounded bg-[#3B72D9] hover:bg-[#2C62C9] text-white text-xs font-semibold active:scale-95 transition"
+                  className="self-end px-4 h-8 rounded bg-primary hover:bg-primary-hover text-white text-xs font-semibold active:scale-95 transition"
                 >
                   Post Comment
                 </button>
@@ -248,7 +248,7 @@ export default function BlogPage() {
                       key={comment.id}
                       className={`p-3 rounded text-xs transition-colors ${
                         isUser
-                          ? "bg-blue-50/70 border-l-4 border-[#3B72D9] shadow-xs"
+                          ? "bg-blue-50/70 border-l-4 border-primary shadow-xs"
                           : "bg-white border border-gray-100"
                       }`}
                     >
@@ -259,7 +259,7 @@ export default function BlogPage() {
                           </span>
                           {/* USER HIGHLIGHT BADGE */}
                           {isUser && (
-                            <span className="px-1.5 py-0.5 rounded bg-[#3B72D9] text-white text-[9px] font-bold uppercase tracking-wider">
+                            <span className="px-1.5 py-0.5 rounded bg-primary text-white text-[9px] font-bold uppercase tracking-wider">
                               You
                             </span>
                           )}

@@ -23,7 +23,7 @@ export default function NewsletterBanner({
   }
 
   return (
-    <div className="w-full max-w-[580px]  mx-auto bg-[#6C8D9E] text-white rounded-lg shadow-lg px-6 py-8 text-center">
+    <div className="w-full max-w-[580px]  mx-auto bg-footer-600 text-white rounded-lg shadow-lg px-6 py-8 text-center">
       <h2 className="text-xl md:text-2xl font-bold tracking-tight mb-2">
         Stillform <span className="font-light">Store</span>
       </h2>

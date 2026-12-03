@@ -60,7 +60,7 @@ export default function ConfirmationStep({
         Confirmation
       </h2>
 
-      <div className="w-full bg-[#F7F7F7] rounded-md p-4 sm:p-6">
+      <div className="w-full bg-GRAY-50 rounded-md p-4 sm:p-6">
         {/* 1. SHOPPING ITEMS */}
         <div>
           <p className="text-xs text-gray-500 mb-3">Shopping items</p>
@@ -197,7 +197,7 @@ export default function ConfirmationStep({
           <label
             className={`flex items-start gap-2.5 cursor-pointer text-xs p-2.5 rounded border transition-colors ${
               showError && !isConfirmed
-                ? "border-[#FF3B16] bg-red-50/40"
+                ? "border-error bg-red-50/40"
                 : "border-transparent"
             }`}
           >
@@ -205,7 +205,7 @@ export default function ConfirmationStep({
               type="checkbox"
               checked={isConfirmed}
               onChange={(e) => onToggleConfirm(e.target.checked)}
-              className="mt-0.5 w-3.5 h-3.5 rounded text-[#3B72D9] focus:ring-0 shrink-0"
+              className="mt-0.5 w-3.5 h-3.5 rounded text-primary focus:ring-0 shrink-0"
             />
             <span className="text-gray-700 leading-relaxed">
               I confirm that my order items, shipping address, and selected
@@ -213,7 +213,7 @@ export default function ConfirmationStep({
             </span>
           </label>
           {showError && !isConfirmed && (
-            <p className="text-[11px] text-[#FF3B16] mt-1 pl-2.5">
+            <p className="text-[11px] text-error mt-1 pl-2.5">
               Please check the confirmation box before placing your order.
             </p>
           )}

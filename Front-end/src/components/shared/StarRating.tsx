@@ -22,11 +22,11 @@ export default function StarRating({ rating }: StarRatingProps) {
             className="relative inline-block text-[21px] leading-none"
           >
             {/* Empty star */}
-            <span className="text-[#e5e5e5]">★</span>
+            <span className="text-gray-100">★</span>
 
             {/* Filled portion */}
             <span
-              className="absolute left-0 top-0 overflow-hidden text-[#ffb900]"
+              className="absolute left-0 top-0 overflow-hidden text-warning"
               style={{ width: `${fillPercentage}%` }}
             >
               ★

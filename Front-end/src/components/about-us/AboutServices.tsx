@@ -8,7 +8,7 @@ const SERVICES = [
       "Explore our comprehensive online store where you'll find a diverse range of products across multiple categories, all curated to cater to your various needs and ..",
     icon: (
       <svg
-        className="w-8 h-8 text-[#3B72D9]"
+        className="w-8 h-8 text-primary"
         fill="none"
         stroke="currentColor"
         strokeWidth={1.5}
@@ -29,7 +29,7 @@ const SERVICES = [
       "Experience unparalleled savings on a wide selection of premium products that enhance your lifestyle without compromising on quality...",
     icon: (
       <svg
-        className="w-8 h-8 text-[#3B72D9]"
+        className="w-8 h-8 text-primary"
         fill="none"
         stroke="currentColor"
         strokeWidth={1.5}
@@ -50,7 +50,7 @@ const SERVICES = [
       "Enjoy the convenience of free cargo services, ensuring your purchases are delivered right to your doorstep without any additional cost. Experience seamless..",
     icon: (
       <svg
-        className="w-8 h-8 text-[#3B72D9]"
+        className="w-8 h-8 text-primary"
         fill="none"
         stroke="currentColor"
         strokeWidth={1.5}
@@ -71,7 +71,7 @@ const SERVICES = [
       "Our commitment to exceptional customer care means our 24-hour customer service team is always available to assist you, ensuring your inquiries and concerns..",
     icon: (
       <svg
-        className="w-8 h-8 text-[#3B72D9]"
+        className="w-8 h-8 text-primary"
         fill="none"
         stroke="currentColor"
         strokeWidth={1.5}
@@ -99,7 +99,7 @@ export default function AboutServices() {
             </p>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-gray-900 leading-tight">
               We offer the best service that will{" "}
-              <span className="text-[#3B72D9]">make it easier</span>
+              <span className="text-primary">make it easier</span>
             </h2>
             <p className="text-xs sm:text-sm text-gray-600 leading-relaxed mt-4 max-w-[540px]">
               Discover unparalleled convenience with our top-tier service,
@@ -134,7 +134,7 @@ export default function AboutServices() {
 
                 <button
                   type="button"
-                  className="w-full h-[38px] rounded-md bg-[#3B72D9] hover:bg-[#2C62C9] active:scale-95 text-white text-[11px] font-bold tracking-wider uppercase flex items-center justify-center gap-1.5 transition mt-2"
+                  className="w-full h-[38px] rounded-md bg-primary hover:bg-primary-hover active:scale-95 text-white text-[11px] font-bold tracking-wider uppercase flex items-center justify-center gap-1.5 transition mt-2"
                 >
                   READ MORE →
                 </button>
@@ -154,7 +154,7 @@ export default function AboutServices() {
 
             <div className="absolute top-6 right-6 bg-white/95 backdrop-blur-xs rounded-full px-4 py-1.5 shadow-md flex items-center gap-2 text-xs font-semibold text-gray-800">
               <svg
-                className="w-4 h-4 text-[#3B72D9]"
+                className="w-4 h-4 text-primary"
                 fill="currentColor"
                 viewBox="0 0 24 24"
               >

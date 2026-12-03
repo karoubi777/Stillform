@@ -99,7 +99,7 @@ export default function CustomerInfoStep({
   const inputClass = (field: keyof CustomerInfo) =>
     `w-full h-[42px] px-3 rounded border text-xs sm:text-sm text-gray-800 bg-white outline-none transition-colors ${
       hasError(field)
-        ? "border-[#FF3B16] focus:border-[#FF3B16]"
+        ? "border-error focus:border-error"
         : "border-gray-300 focus:border-gray-900"
     }`;
 
@@ -131,7 +131,7 @@ export default function CustomerInfoStep({
             className={inputClass("email")}
           />
           {hasError("email") && (
-            <p className="text-[11px] text-[#FF3B16] mt-1">{errors.email}</p>
+            <p className="text-[11px] text-error mt-1">{errors.email}</p>
           )}
         </div>
 
@@ -157,9 +157,7 @@ export default function CustomerInfoStep({
               className={inputClass("firstName")}
             />
             {hasError("firstName") && (
-              <p className="text-[11px] text-[#FF3B16] mt-1">
-                {errors.firstName}
-              </p>
+              <p className="text-[11px] text-error mt-1">{errors.firstName}</p>
             )}
           </div>
 
@@ -181,9 +179,7 @@ export default function CustomerInfoStep({
               className={inputClass("lastName")}
             />
             {hasError("lastName") && (
-              <p className="text-[11px] text-[#FF3B16] mt-1">
-                {errors.lastName}
-              </p>
+              <p className="text-[11px] text-error mt-1">{errors.lastName}</p>
             )}
           </div>
         </div>
@@ -268,7 +264,7 @@ export default function CustomerInfoStep({
           )}
 
           {hasError("country") && (
-            <p className="text-[11px] text-[#FF3B16] mt-1">{errors.country}</p>
+            <p className="text-[11px] text-error mt-1">{errors.country}</p>
           )}
         </div>
 
@@ -377,7 +373,7 @@ export default function CustomerInfoStep({
           )}
 
           {hasError("state") && (
-            <p className="text-[11px] text-[#FF3B16] mt-1">{errors.state}</p>
+            <p className="text-[11px] text-error mt-1">{errors.state}</p>
           )}
         </div>
 
@@ -400,7 +396,7 @@ export default function CustomerInfoStep({
             className={inputClass("address")}
           />
           {hasError("address") && (
-            <p className="text-[11px] text-[#FF3B16] mt-1">{errors.address}</p>
+            <p className="text-[11px] text-error mt-1">{errors.address}</p>
           )}
         </div>
 
@@ -426,7 +422,7 @@ export default function CustomerInfoStep({
             className={inputClass("phone")}
           />
           {hasError("phone") && (
-            <p className="text-[11px] text-[#FF3B16] mt-1">{errors.phone}</p>
+            <p className="text-[11px] text-error mt-1">{errors.phone}</p>
           )}
         </div>
       </div>

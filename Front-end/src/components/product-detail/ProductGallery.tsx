@@ -44,7 +44,7 @@ export default function ProductGallery({
               <img
                 src={img}
                 alt={`${productName} view ${idx + 1}`}
-                className="w-full h-full object-cover bg-[#F5F6F6]"
+                className="w-full h-full object-cover bg-gray-50"
               />
             </button>
           );
@@ -52,7 +52,7 @@ export default function ProductGallery({
       </div>
 
       {/* MAIN IMAGE */}
-      <div className="relative w-full flex-1 aspect-[3/4] sm:aspect-[4/5] bg-[#F5F6F6] rounded overflow-hidden">
+      <div className="relative w-full flex-1 aspect-[3/4] sm:aspect-[4/5] bg-gray-50 rounded overflow-hidden">
         <img
           src={currentImage}
           alt={productName}
@@ -65,7 +65,7 @@ export default function ProductGallery({
           onClick={onToggleFavorite}
           aria-label={isFavorite ? "Remove from favorites" : "Add to favorites"}
           className={`sm:hidden absolute top-3 right-3 w-9 h-9 rounded-full flex items-center justify-center shadow-md transition active:scale-90 ${
-            isFavorite ? "bg-[#FF3B16] text-white" : "bg-white text-gray-700"
+            isFavorite ? "bg-error text-white" : "bg-white text-gray-700"
           }`}
         >
           <svg
@@ -117,7 +117,7 @@ export default function ProductGallery({
             <img
               src={img}
               alt={`${productName} thumbnail ${idx + 1}`}
-              className="w-full h-full object-cover bg-[#F5F6F6]"
+              className="w-full h-full object-cover bg-gray-50"
             />
           </button>
         ))}

@@ -49,7 +49,7 @@ export default function BlogEditorialSection({
   return (
     <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 pt-10 sm:pt-14 pb-12 sm:pb-16 text-left">
       {/* Headline with Left Blue Accent Bar */}
-      <h2 className="border-l-[3px] border-[#3B72D9] pl-3 sm:pl-4 text-sm sm:text-base lg:text-lg font-bold uppercase text-gray-900 tracking-wide leading-snug mb-5 sm:mb-6">
+      <h2 className="border-l-[3px] border-primary pl-3 sm:pl-4 text-sm sm:text-base lg:text-lg font-bold uppercase text-gray-900 tracking-wide leading-snug mb-5 sm:mb-6">
         {data.title}
       </h2>
 
@@ -65,7 +65,7 @@ export default function BlogEditorialSection({
 
       {/* Asymmetric Photo Collage (1 Large Left + 3 Stacked Right) */}
       <div className="mt-8 sm:mt-10 grid grid-cols-[2fr_1fr] gap-2.5 sm:gap-4 h-[280px] sm:h-[430px] lg:h-[520px] overflow-hidden">
-        <div className="w-full h-full min-h-0 overflow-hidden rounded-xs bg-[#F5F6F6]">
+        <div className="w-full h-full min-h-0 overflow-hidden rounded-xs bg-gray-50">
           <img
             src={data.mainImage}
             alt="Vintage fashion editorial look"
@@ -77,7 +77,7 @@ export default function BlogEditorialSection({
           {data.sideImages.map((img, idx) => (
             <div
               key={`${img}-${idx}`}
-              className="w-full h-full min-h-0 overflow-hidden rounded-xs bg-[#F5F6F6]"
+              className="w-full h-full min-h-0 overflow-hidden rounded-xs bg-gray-50"
             >
               <img
                 src={img}

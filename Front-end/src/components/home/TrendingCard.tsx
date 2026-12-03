@@ -24,7 +24,7 @@ export default function TrendingCard({
   return (
     <article
       className="
-        flex flex-col justify-between overflow-hidden rounded-xl bg-[#262626]
+        flex flex-col justify-between overflow-hidden rounded-xl bg-GRAY-800
         w-full h-[437px] 
         sm:max-w-[811px] 
         lg:max-w-[406px]
@@ -43,7 +43,7 @@ export default function TrendingCard({
         />
 
         {isNewArrival && (
-          <span className="absolute left-3 top-3 flex items-center gap-1.5 rounded bg-[#00B96B] px-2.5 py-1 text-[11px] font-medium text-white shadow-sm">
+          <span className="absolute left-3 top-3 flex items-center gap-1.5 rounded bg-success px-2.5 py-1 text-[11px] font-medium text-white shadow-sm">
             <svg
               className="w-3.5 h-3.5"
               viewBox="0 0 24 24"
@@ -64,7 +64,7 @@ export default function TrendingCard({
       </Link>
 
       {/* Product Information Footer */}
-      <div className="flex h-[80px] shrink-0 items-center justify-between gap-3 px-5 py-3 text-white bg-[#262626]">
+      <div className="flex h-[80px] shrink-0 items-center justify-between gap-3 px-5 py-3 text-white bg-GRAY-800">
         <div className="min-w-0 flex-1">
           <h3 className="truncate text-sm sm:text-base font-semibold leading-tight text-white">
             {title}
@@ -76,7 +76,7 @@ export default function TrendingCard({
 
         <Link
           to={targetUrl}
-          className="flex shrink-0 items-center justify-center whitespace-nowrap rounded border border-neutral-500/80 px-3.5 py-2 text-xs font-medium text-neutral-200 transition-colors hover:border-white hover:bg-white hover:text-[#262626]"
+          className="flex shrink-0 items-center justify-center whitespace-nowrap rounded border border-neutral-500/80 px-3.5 py-2 text-xs font-medium text-neutral-200 transition-colors hover:border-white hover:bg-white hover:text-GRAY-800"
         >
           ${price.toFixed(0)}&nbsp; Shop Now
         </Link>

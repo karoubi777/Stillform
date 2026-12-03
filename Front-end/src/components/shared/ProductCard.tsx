@@ -32,7 +32,7 @@ export default function ProductCard({
       <Link
         to={`/product/${product.id}`}
         state={{ product }}
-        className="block w-full aspect-[4/5] bg-[#F5F6F6] overflow-hidden"
+        className="block w-full aspect-[4/5] bg-gray-50 overflow-hidden"
       >
         <img
           src={product.image}
@@ -69,8 +69,8 @@ export default function ProductCard({
             <svg
               className={`w-4 h-4 ${
                 favorited
-                  ? "fill-[#FF3B16] text-[#FF3B16]"
-                  : "fill-none text-gray-700 hover:text-[#FF3B16]"
+                  ? "fill-error text-error"
+                  : "fill-none text-gray-700 hover:text-error"
               }`}
               stroke="currentColor"
               strokeWidth={1.7}
@@ -92,7 +92,7 @@ export default function ProductCard({
               <svg
                 key={i}
                 className={`w-3.5 h-3.5 ${
-                  i < filledStars ? "text-[#FBBF24]" : "text-gray-200"
+                  i < filledStars ? "text-warning" : "text-gray-200"
                 }`}
                 fill="currentColor"
                 viewBox="0 0 20 20"
@@ -108,16 +108,14 @@ export default function ProductCard({
 
         {/* Prices */}
         <div className="flex items-center gap-2 mt-1">
-          <span className="text-xs font-bold text-[#FF3B16]">
-            ${product.price}
-          </span>
+          <span className="text-xs font-bold text-error">${product.price}</span>
           {product.originalPrice > product.price && (
             <span className="text-[11px] text-gray-400 line-through">
               ${product.originalPrice}
             </span>
           )}
           {discountPercent && (
-            <span className="text-[10px] font-medium text-[#FF3B16]">
+            <span className="text-[10px] font-medium text-error">
               -{discountPercent}%
             </span>
           )}

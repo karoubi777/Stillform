@@ -45,7 +45,7 @@ export default function BlogFooter() {
   return (
     <footer className="w-full text-left">
       {/* ================= TOP LIGHT-BLUE BAND ================= */}
-      <div className="w-full bg-[#D1E2EE] py-8 sm:py-10 px-4 sm:px-6 lg:px-[4%]">
+      <div className="w-full bg-footer-100 py-8 sm:py-10 px-4 sm:px-6 lg:px-[4%]">
         <div className="max-w-[1680px] mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-8">
           {/* Left: Brand + Email Form */}
           <div className="w-full sm:max-w-[340px]">
@@ -120,7 +120,7 @@ export default function BlogFooter() {
       </div>
 
       {/* ================= BOTTOM CHARCOAL BAND ================= */}
-      <div className="w-full bg-[#2C2C2C] text-gray-300 py-6 sm:py-7 px-4 sm:px-6 lg:px-[4%]">
+      <div className="w-full bg-GRAY-800 text-gray-300 py-6 sm:py-7 px-4 sm:px-6 lg:px-[4%]">
         <div className="max-w-[1680px] mx-auto">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             {/* Left Footer Links */}

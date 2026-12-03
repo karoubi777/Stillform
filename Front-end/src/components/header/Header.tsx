@@ -114,7 +114,7 @@ export default function Header({ products = [], onMenuClick }: HeaderProps) {
 
             <Link to="/" className="flex items-center gap-1.5">
               <svg
-                className="h-6 w-6 text-[#4F46E5]"
+                className="h-6 w-6 text-	brand-indigo"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -146,7 +146,7 @@ export default function Header({ products = [], onMenuClick }: HeaderProps) {
                 <path d="M9 8V6a3 3 0 0 1 6 0v2" />
               </svg>
               {totalItemsCount > 0 && (
-                <span className="absolute -top-1 -right-2.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#10B981] text-[10px] font-bold text-white">
+                <span className="absolute -top-1 -right-2.5 flex h-4 w-4 items-center justify-center rounded-full bg-success text-[10px] font-bold text-white">
                   {totalItemsCount}
                 </span>
               )}
@@ -161,7 +161,7 @@ export default function Header({ products = [], onMenuClick }: HeaderProps) {
           <div className="flex items-center justify-between gap-4 px-4 sm:px-6 lg:px-10 xl:px-14 py-3 min-h-[56px] max-w-[1680px] mx-auto">
             <Link to="/" className="flex items-center gap-2 shrink-0">
               <svg
-                className="w-8 h-8 text-[#4F46E5]"
+                className="w-8 h-8 text-	brand-indigo"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -250,7 +250,7 @@ export default function Header({ products = [], onMenuClick }: HeaderProps) {
 
           {/* Dark Nav Row */}
 
-          <div className="w-full bg-[#242424] text-white">
+          <div className="w-full bg-gray-800 text-white">
             <div className="flex items-center justify-between px-4 sm:px-6 lg:px-10 xl:px-14 h-[48px] lg:h-[80px] max-w-[1680px] mx-auto text-xs">
               <div className="flex items-center gap-6 shrink-0">
                 <button
@@ -376,7 +376,7 @@ export default function Header({ products = [], onMenuClick }: HeaderProps) {
                     </svg>
                     <span>Cart</span>
                     {totalItemsCount > 0 && (
-                      <span className="flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-[#10B981] text-white text-[10px] font-bold">
+                      <span className="flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-success text-white text-[10px] font-bold">
                         {totalItemsCount}
                       </span>
                     )}
@@ -405,7 +405,7 @@ export default function Header({ products = [], onMenuClick }: HeaderProps) {
                   onClick={() => setActiveCategory(null)}
                   className={`shrink-0 py-2 transition-colors cursor-pointer ${
                     activeCategory === cat
-                      ? "text-[#FF8A00] font-semibold"
+                      ? "text-selected font-semibold"
                       : "hover:text-black"
                   }`}
                 >

@@ -41,7 +41,7 @@ export default function MegaMenu({
                       sectionCategory: section.categoryParam,
                     })}
                     onClick={onSelectLink}
-                    className="text-xs font-bold tracking-wider text-gray-900 uppercase hover:text-[#FF8A00] transition-colors"
+                    className="text-xs font-bold tracking-wider text-gray-900 uppercase hover:text-selected transition-colors"
                   >
                     {section.title}
                   </Link>
@@ -54,7 +54,7 @@ export default function MegaMenu({
                             query: item,
                           })}
                           onClick={onSelectLink}
-                          className="text-[12px] text-gray-500 hover:text-[#FF8A00] hover:underline transition-colors block"
+                          className="text-[12px] text-gray-500 hover:text-selected hover:underline transition-colors block"
                         >
                           {item}
                         </Link>

@@ -101,7 +101,7 @@ export default function MobileCartSheet({
                         <span>Size: {item.variant.size}</span>
                       </div>
                       {item.options.length > 0 && (
-                        <p className="text-[11px] text-[#3B72D9] mt-0.5 truncate">
+                        <p className="text-[11px] text-primary mt-0.5 truncate">
                           +{" "}
                           {item.options
                             .map((o) => `${o.label} ($${o.price})`)
@@ -181,7 +181,7 @@ export default function MobileCartSheet({
               <Link
                 to="/cart"
                 onClick={onClose}
-                className="flex items-center justify-center h-[42px] rounded-md bg-[#3B72D9] text-white text-xs font-semibold hover:bg-[#2C62C9] active:scale-95 transition"
+                className="flex items-center justify-center h-[42px] rounded-md bg-primary text-white text-xs font-semibold hover:bg-primary-hover active:scale-95 transition"
               >
                 View Bag
               </Link>
@@ -220,7 +220,7 @@ export default function MobileCartSheet({
             <button
               type="button"
               onClick={onClose}
-              className="w-full h-[44px] rounded-md bg-[#3B72D9] text-white text-sm font-semibold hover:bg-[#2C62C9] transition"
+              className="w-full h-[44px] rounded-md bg-primary text-white text-sm font-semibold hover:bg-primary-hover transition"
             >
               Start Shopping
             </button>

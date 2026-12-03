@@ -50,7 +50,7 @@ export default function CatalogNotFound({
 
           <div className="flex flex-col gap-2.5 text-xs text-gray-600">
             <div className="flex items-start gap-2.5">
-              <span className="flex items-center justify-center w-4 h-4 rounded-full border border-[#FF8A00] text-[#FF8A00] text-[10px] font-bold shrink-0 mt-0.5">
+              <span className="flex items-center justify-center w-4 h-4 rounded-full border border-selected text-selected text-[10px] font-bold shrink-0 mt-0.5">
                 !
               </span>
               <p className="leading-relaxed">
@@ -60,7 +60,7 @@ export default function CatalogNotFound({
             </div>
 
             <div className="flex items-start gap-2.5">
-              <span className="flex items-center justify-center w-4 h-4 rounded-full border border-[#FF8A00] text-[#FF8A00] text-[10px] font-bold shrink-0 mt-0.5">
+              <span className="flex items-center justify-center w-4 h-4 rounded-full border border-selected text-selected text-[10px] font-bold shrink-0 mt-0.5">
                 !
               </span>
               <p className="leading-relaxed">
@@ -73,7 +73,7 @@ export default function CatalogNotFound({
             <button
               type="button"
               onClick={onResetFilters}
-              className="px-4 h-[32px] rounded bg-[#3B72D9] text-white text-xs font-semibold hover:bg-[#2C62C9] active:scale-95 transition"
+              className="px-4 h-[32px] rounded bg-primary text-white text-xs font-semibold hover:bg-primary-hover active:scale-95 transition"
             >
               Reset Filters
             </button>
@@ -86,7 +86,7 @@ export default function CatalogNotFound({
           - Contained so it NEVER causes horizontal scroll overflow
          ======================================================== */}
       {recommendedProducts.length > 0 && (
-        <div className="w-full bg-[#F8F9FA] rounded-xl p-4 sm:p-6 relative min-w-0">
+        <div className="w-full bg-GRAY-50 rounded-xl p-4 sm:p-6 relative min-w-0">
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-xs sm:text-sm font-bold text-gray-900 uppercase tracking-wide">
               Related Purchased Products
@@ -131,7 +131,7 @@ export default function CatalogNotFound({
               {recommendedProducts.map((product) => (
                 <SwiperSlide key={product.id} className="!w-[206px]">
                   <article className="w-[206px] h-[380px] bg-white rounded-md border border-gray-100 shadow-xs flex flex-col justify-between p-3.5 text-left">
-                    <div className="w-full h-[200px] flex items-center justify-center p-2 overflow-hidden bg-[#F5F6F6] rounded">
+                    <div className="w-full h-[200px] flex items-center justify-center p-2 overflow-hidden bg-gray-50 rounded">
                       <img
                         src={product.image}
                         alt={product.name}
@@ -143,11 +143,11 @@ export default function CatalogNotFound({
                       <h4 className="text-xs font-bold text-gray-900 truncate">
                         {product.name}
                       </h4>
-                      <div className="flex items-center gap-1 text-[#FFB900] text-xs mt-1">
+                      <div className="flex items-center gap-1 text-warning text-xs mt-1">
                         {"★".repeat(Math.round(product.rating || 5))}
                       </div>
                       <div className="flex items-center gap-2 text-xs mt-2">
-                        <span className="font-bold text-[#FF3B16] text-sm">
+                        <span className="font-bold text-error text-sm">
                           ${product.price.toFixed(2)}
                         </span>
                         {product.originalPrice && (

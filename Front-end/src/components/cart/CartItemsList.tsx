@@ -69,7 +69,7 @@ export default function CartItemsList({
                     <img
                       src={thumbnail}
                       alt={item.product.name}
-                      className="w-14 h-16 sm:w-16 sm:h-16 rounded object-contain bg-[#F5F6F6] p-1 border border-gray-100 hover:opacity-85 transition"
+                      className="w-14 h-16 sm:w-16 sm:h-16 rounded object-contain bg-gray-50 p-1 border border-gray-100 hover:opacity-85 transition"
                     />
                   </Link>
 
@@ -107,7 +107,7 @@ export default function CartItemsList({
                       {item.options.map((opt) => (
                         <span
                           key={opt.id}
-                          className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-blue-50 text-[#3B72D9] text-[10px] font-medium"
+                          className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-blue-50 text-primary text-[10px] font-medium"
                         >
                           <span>
                             {opt.label}: +$
@@ -141,7 +141,7 @@ export default function CartItemsList({
                               price: 9,
                             })
                           }
-                          className="text-[10px] text-gray-400 hover:text-[#3B72D9] underline transition"
+                          className="text-[10px] text-gray-400 hover:text-primary underline transition"
                         >
                           + Insurance ($9/ea)
                         </button>

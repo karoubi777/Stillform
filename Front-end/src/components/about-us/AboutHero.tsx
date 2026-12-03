@@ -25,7 +25,7 @@ export default function AboutHero() {
           {/* Main Title */}
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-gray-900 leading-tight tracking-tight mb-6">
             Providing the best experience to make your{" "}
-            <span className="text-[#3B72D9]">Online Shopping</span>
+            <span className="text-primary">Online Shopping</span>
           </h1>
 
           {/* Description Body Text */}
@@ -40,7 +40,7 @@ export default function AboutHero() {
           {/* 3. Statistics Counters (Always under the text) */}
           <div className="flex flex-wrap items-center gap-8 sm:gap-14 pt-2">
             <div>
-              <span className="block text-3xl sm:text-4xl font-extrabold text-[#3B72D9]">
+              <span className="block text-3xl sm:text-4xl font-extrabold text-primary">
                 20+
               </span>
               <span className="text-xs sm:text-sm text-gray-500 font-medium mt-1 block">
@@ -49,7 +49,7 @@ export default function AboutHero() {
             </div>
 
             <div>
-              <span className="block text-3xl sm:text-4xl font-extrabold text-[#3B72D9]">
+              <span className="block text-3xl sm:text-4xl font-extrabold text-primary">
                 10+
               </span>
               <span className="text-xs sm:text-sm text-gray-500 font-medium mt-1 block">
@@ -58,7 +58,7 @@ export default function AboutHero() {
             </div>
 
             <div>
-              <span className="block text-3xl sm:text-4xl font-extrabold text-[#3B72D9]">
+              <span className="block text-3xl sm:text-4xl font-extrabold text-primary">
                 4M+
               </span>
               <span className="text-xs sm:text-sm text-gray-500 font-medium mt-1 block">
@@ -70,9 +70,9 @@ export default function AboutHero() {
 
         {/* ================= RIGHT COLUMN: QUOTE BUBBLE ================= */}
 
-        <div className="hidden md:flex relative shrink-0 bg-[#EAF2FC] rounded-2xl p-6 sm:p-8 max-w-[280px] lg:max-w-[320px] w-full text-center mt-12 lg:mt-16 shadow-xs">
+        <div className="hidden md:flex relative shrink-0 bg-blue-tint rounded-2xl p-6 sm:p-8 max-w-[280px] lg:max-w-[320px] w-full text-center mt-12 lg:mt-16 shadow-xs">
           {/* Circular Quote Mark Badge */}
-          <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-[#D4E5FA] flex items-center justify-center text-[#3B72D9] text-3xl font-serif ">
+          <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-blue-soft flex items-center justify-center text-primary text-3xl font-serif ">
             <img src="/images/about-us/quotes.png" alt="" className="paddin" />
           </div>
           <p className="text-xs sm:text-sm font-semibold text-gray-700 leading-relaxed pt-2">

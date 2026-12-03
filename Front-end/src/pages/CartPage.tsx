@@ -248,7 +248,7 @@ export default function CartPage() {
   if (placedOrderId) {
     return (
       <div className="w-full bg-white py-14 px-4 sm:px-6 max-w-[640px] mx-auto text-center">
-        <div className="w-14 h-14 rounded-full bg-emerald-50 text-[#10B981] flex items-center justify-center mx-auto mb-4">
+        <div className="w-14 h-14 rounded-full bg-emerald-50 text-success flex items-center justify-center mx-auto mb-4">
           <svg
             className="w-7 h-7"
             fill="none"
@@ -273,7 +273,7 @@ export default function CartPage() {
         </p>
         <Link
           to="/"
-          className="inline-flex items-center justify-center px-6 h-[42px] rounded bg-[#3D3D3D] hover:bg-[#2C2C2C] text-white text-xs font-bold uppercase tracking-wider transition"
+          className="inline-flex items-center justify-center px-6 h-[42px] rounded bg-GRAY-700 hover:bg-GRAY-800 text-white text-xs font-bold uppercase tracking-wider transition"
         >
           Continue Shopping
         </Link>
@@ -416,7 +416,7 @@ export default function CartPage() {
                 type="button"
                 disabled={isSubmittingOrder}
                 onClick={handleMockPlaceOrder}
-                className="px-5 h-[38px] rounded bg-[#3D3D3D] hover:bg-[#2C2C2C] text-white text-xs font-bold uppercase tracking-wider disabled:opacity-60 flex items-center gap-2"
+                className="px-5 h-[38px] rounded bg-GRAY-700 hover:bg-GRAY-800 text-white text-xs font-bold uppercase tracking-wider disabled:opacity-60 flex items-center gap-2"
               >
                 {isSubmittingOrder ? (
                   <>

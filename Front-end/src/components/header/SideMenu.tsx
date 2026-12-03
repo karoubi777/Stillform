@@ -46,7 +46,7 @@ export default function MobileMenu({ isOpen, onClose }: MenuProps) {
 
   return (
     <div className="fixed inset-0 z-50 flex bg-black/50 backdrop-blur-xs transition-opacity animate-in fade-in">
-      <aside className="relative h-full flex flex-col justify-between overflow-y-auto w-full sm:w-[400px] bg-[#f5f5f5] text-[#222] shadow-2xl animate-in slide-in-from-left duration-200">
+      <aside className="relative h-full flex flex-col justify-between overflow-y-auto w-full sm:w-[400px] bg-gray-50 text-GRAY-800 shadow-2xl animate-in slide-in-from-left duration-200">
         {/* TOP BAR / CLOSE BUTTON */}
         <div>
           <header className="sticky top-0 z-10 flex h-[52px] items-center justify-center bg-white border-b border-gray-100">
@@ -76,7 +76,7 @@ export default function MobileMenu({ isOpen, onClose }: MenuProps) {
                     aria-expanded={isActive}
                     className={`flex items-center justify-between w-full py-2.5 text-left text-xs transition-colors ${
                       isActive
-                        ? "font-bold text-[#f47721]"
+                        ? "font-bold text-selected"
                         : "text-gray-600 hover:text-black"
                     }`}
                   >
@@ -93,7 +93,7 @@ export default function MobileMenu({ isOpen, onClose }: MenuProps) {
                         <Link
                           to={buildCatalogUrl(category)}
                           onClick={onClose}
-                          className="text-[11px] font-bold text-[#3B72D9] hover:underline"
+                          className="text-[11px] font-bold text-primary hover:underline"
                         >
                           View all {category} &rsaquo;
                         </Link>
@@ -107,7 +107,7 @@ export default function MobileMenu({ isOpen, onClose }: MenuProps) {
                                 sectionCategory: group.categoryParam,
                               })}
                               onClick={onClose}
-                              className="block mb-2 text-[10px] font-bold tracking-wider uppercase text-gray-900 leading-tight hover:text-[#f47721]"
+                              className="block mb-2 text-[10px] font-bold tracking-wider uppercase text-gray-900 leading-tight hover:text-selected"
                             >
                               {group.title}
                             </Link>

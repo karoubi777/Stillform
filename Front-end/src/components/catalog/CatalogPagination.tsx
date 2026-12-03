@@ -25,7 +25,7 @@ export default function CatalogPagination({
             onClick={() => onPageChange(page)}
             className={`w-8 h-8 rounded text-xs font-semibold transition ${
               isActive
-                ? "bg-[#242424] text-white"
+                ? "bg-GRAY-800 text-white"
                 : "border border-gray-200 text-gray-700 hover:bg-gray-50"
             }`}
           >

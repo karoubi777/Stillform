@@ -146,7 +146,7 @@ export default function FilterSidebar({
           <button
             type="button"
             onClick={onReset}
-            className="text-[11px] text-[#3B72D9] hover:underline"
+            className="text-[11px] text-primary hover:underline"
           >
             Reset
           </button>
@@ -200,10 +200,10 @@ export default function FilterSidebar({
                               : filters.specialCategory,
                         });
                       }}
-                      className="w-3.5 h-3.5 rounded text-[#FF8A00] focus:ring-0"
+                      className="w-3.5 h-3.5 rounded text-selected focus:ring-0"
                     />
                     <span
-                      className={isSelected ? "font-bold text-[#FF8A00]" : ""}
+                      className={isSelected ? "font-bold text-selected" : ""}
                     >
                       {specialName}
                     </span>
@@ -238,7 +238,7 @@ export default function FilterSidebar({
                       gender: filters.gender === gender ? "All" : gender,
                     })
                   }
-                  className="w-3.5 h-3.5 rounded text-[#3B72D9] focus:ring-0"
+                  className="w-3.5 h-3.5 rounded text-primary focus:ring-0"
                 />
                 <span>{gender}</span>
               </label>
@@ -283,7 +283,7 @@ export default function FilterSidebar({
                         brands: toggleArrayValue(filters.brands, brand),
                       })
                     }
-                    className="w-3.5 h-3.5 rounded text-[#3B72D9] focus:ring-0"
+                    className="w-3.5 h-3.5 rounded text-primary focus:ring-0"
                   />
                   <span>{brand}</span>
                 </label>
@@ -314,7 +314,7 @@ export default function FilterSidebar({
                 }
                 className={`flex items-center justify-between text-xs text-left transition-colors ${
                   filters.models.includes(modelName)
-                    ? "font-bold text-[#3B72D9]"
+                    ? "font-bold text-primary"
                     : "text-gray-600 hover:text-gray-900"
                 }`}
               >
@@ -349,7 +349,7 @@ export default function FilterSidebar({
                       styles: toggleArrayValue(filters.styles, style),
                     })
                   }
-                  className="w-3.5 h-3.5 rounded text-[#3B72D9] focus:ring-0"
+                  className="w-3.5 h-3.5 rounded text-primary focus:ring-0"
                 />
                 <span>{style}</span>
               </label>
@@ -430,7 +430,7 @@ export default function FilterSidebar({
                 }
                 className={`h-[28px] rounded border text-[11px] font-medium transition-colors ${
                   filters.sizes.includes(size)
-                    ? "bg-[#D7E3F4] border-[#B4C8E4] text-gray-900 font-bold"
+                    ? "bg-blue-soft border-blue-border text-gray-900 font-bold"
                     : "bg-white border-gray-200 text-gray-600 hover:border-gray-400"
                 }`}
               >

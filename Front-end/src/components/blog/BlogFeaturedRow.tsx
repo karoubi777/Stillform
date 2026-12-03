@@ -14,7 +14,7 @@ export default function BlogFeaturedRow({
   return (
     <div className="grid grid-cols-[1.6fr_1fr] sm:grid-cols-3 gap-3 sm:gap-4">
       {/* Left Wide Featured Card */}
-      <article className="sm:col-span-2 relative bg-[#EDEDED] rounded-sm overflow-hidden min-h-[210px] sm:min-h-[270px] flex items-center justify-between p-4 sm:p-6">
+      <article className="sm:col-span-2 relative bg-GRAY-100 rounded-sm overflow-hidden min-h-[210px] sm:min-h-[270px] flex items-center justify-between p-4 sm:p-6">
         <div className="relative z-10 w-[62%] sm:w-[56%] flex flex-col justify-between h-full text-left gap-2.5 sm:gap-3">
           <div>
             <h2 className="text-xs sm:text-base font-bold text-gray-900 leading-snug line-clamp-3">
@@ -29,7 +29,7 @@ export default function BlogFeaturedRow({
             <button
               type="button"
               onClick={() => onSelectPost(widePost)}
-              className="inline-flex items-center gap-1.5 px-3.5 sm:px-5 h-[30px] sm:h-[36px] rounded bg-[#3B72D9] hover:bg-[#2C62C9] text-white text-[10px] sm:text-xs font-semibold uppercase tracking-wide transition active:scale-[0.99]"
+              className="inline-flex items-center gap-1.5 px-3.5 sm:px-5 h-[30px] sm:h-[36px] rounded bg-primary hover:bg-primary-hover text-white text-[10px] sm:text-xs font-semibold uppercase tracking-wide transition active:scale-[0.99]"
             >
               <span>READ MORE</span>
               <span aria-hidden="true">&rarr;</span>

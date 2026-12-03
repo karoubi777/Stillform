@@ -24,7 +24,7 @@ export default function CatalogToolbar({
   return (
     <>
       {/* Desktop & Tablet Top Gray Bar */}
-      <div className="hidden sm:block w-full bg-[#F3F3F3] border-b border-gray-200/70">
+      <div className="hidden sm:block w-full bg-gray-50 border-b border-gray-200/70">
         <div className="max-w-[1440px] mx-auto px-6 lg:px-[8.5%] py-4 flex items-center justify-between gap-4">
           <div className="flex items-baseline gap-4">
             <h1 className="text-lg font-bold text-gray-900">{title}</h1>
@@ -105,7 +105,7 @@ export default function CatalogToolbar({
           className="w-full h-[40px] rounded border border-gray-200 bg-white flex items-center justify-center gap-2 text-xs font-semibold text-gray-800 shadow-xs active:scale-[0.99] transition"
         >
           <svg
-            className="w-4 h-4 text-[#FF8A00]"
+            className="w-4 h-4 text-selected"
             fill="none"
             stroke="currentColor"
             strokeWidth={1.8}

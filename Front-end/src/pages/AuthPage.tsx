@@ -191,11 +191,11 @@ export default function AuthPage() {
                   type="checkbox"
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
-                  className="w-3.5 h-3.5 rounded text-[#3B72D9] border-gray-300 focus:ring-0"
+                  className="w-3.5 h-3.5 rounded text-primary border-gray-300 focus:ring-0"
                 />
                 Remember for 30 days
               </label>
-              <Link to="/forgotpass" className="text-[#3B72D9] hover:underline">
+              <Link to="/forgotpass" className="text-primary hover:underline">
                 Forgot password
               </Link>
             </div>
@@ -206,7 +206,7 @@ export default function AuthPage() {
                 checked={agreedToTerms}
                 onChange={(e) => setAgreedToTerms(e.target.checked)}
                 required
-                className="w-3.5 h-3.5 mt-0.5 rounded text-[#3B72D9] border-gray-300 focus:ring-0 shrink-0"
+                className="w-3.5 h-3.5 mt-0.5 rounded text-primary border-gray-300 focus:ring-0 shrink-0"
               />
               <span>
                 Terms and conditions agreement should start with an introduction
@@ -223,8 +223,8 @@ export default function AuthPage() {
               w-full h-[48px] lg:h-[54px] rounded text-xs sm:text-sm font-bold uppercase tracking-wider transition-all duration-200 mt-1
               ${
                 canSubmit && !isLoading
-                  ? "bg-[#3B72D9] text-white hover:bg-[#2C62C9] active:scale-[0.99] shadow-md cursor-pointer"
-                  : "bg-[#D1D5DB] text-white cursor-not-allowed"
+                  ? "bg-primary text-white hover:bg-primary-hover active:scale-[0.99] shadow-md cursor-pointer"
+                  : "bg-DISABLED text-white cursor-not-allowed"
               }
             `}
           >
@@ -247,7 +247,7 @@ export default function AuthPage() {
           {/* Google Sign In/Up Button */}
           <button
             type="button"
-            className="w-full h-[48px] lg:h-[54px] rounded bg-[#3D3D3D] hover:bg-[#2C2C2C] active:scale-[0.99] text-white text-xs sm:text-sm font-medium flex items-center justify-center gap-3 transition-colors shadow-xs"
+            className="w-full h-[48px] lg:h-[54px] rounded bg-GRAY-700 hover:bg-GRAY-800 active:scale-[0.99] text-white text-xs sm:text-sm font-medium flex items-center justify-center gap-3 transition-colors shadow-xs"
           >
             <svg className="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24">
               <path
@@ -273,7 +273,7 @@ export default function AuthPage() {
           </button>
 
           {/* Promotional Free Shipping Notice */}
-          <div className="flex items-center gap-1.5 text-[11px] sm:text-xs text-[#FF3B16] font-medium">
+          <div className="flex items-center gap-1.5 text-[11px] sm:text-xs text-error font-medium">
             <svg
               className="w-3.5 h-3.5 shrink-0"
               fill="none"
@@ -304,7 +304,7 @@ export default function AuthPage() {
                     setMode("signup");
                     setErrorMessage(null);
                   }}
-                  className="font-bold text-[#FF8A00] hover:underline cursor-pointer ml-1"
+                  className="font-bold text-selected hover:underline cursor-pointer ml-1"
                 >
                   Sign up
                 </button>
@@ -318,7 +318,7 @@ export default function AuthPage() {
                     setMode("signin");
                     setErrorMessage(null);
                   }}
-                  className="font-bold text-[#FF8A00] hover:underline cursor-pointer ml-1"
+                  className="font-bold text-selected hover:underline cursor-pointer ml-1"
                 >
                   Sign in
                 </button>

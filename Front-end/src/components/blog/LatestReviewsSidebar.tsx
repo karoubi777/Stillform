@@ -11,7 +11,7 @@ export default function LatestReviewsSidebar({
   if (!reviews.length) return null;
 
   return (
-    <aside className="w-full sm:w-[225px] md:w-[250px] lg:w-[270px] shrink-0 bg-[#92ADC2] text-white rounded-sm divide-y divide-white/25 text-left">
+    <aside className="w-full sm:w-[225px] md:w-[250px] lg:w-[270px] shrink-0 bg-footer-400 text-white rounded-sm divide-y divide-white/25 text-left">
       {reviews.map((rev) => (
         <div key={rev.id} className="p-4 sm:p-5 flex flex-col gap-3">
           {/* Quote Mark + Title */}

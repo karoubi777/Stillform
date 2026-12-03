@@ -24,14 +24,13 @@ export default function ContactConcerns() {
           - Mobile: Single column dark form
           - Tablet & Desktop: 2 equal columns (form on left, photo on right)
       */}
-      <div className="w-full overflow-hidden rounded-xl bg-[#262626] flex flex-col sm:flex-row shadow-2xl">
+      <div className="w-full overflow-hidden rounded-xl bg-GRAY-800 flex flex-col sm:flex-row shadow-2xl">
         {/* ================= LEFT: DARK CONTACT FORM ================= */}
         <div className="w-full sm:w-1/2 p-6 sm:p-10 lg:p-14 flex flex-col justify-between text-left">
           {/* Header Title with Orange Accent */}
           <div className="mb-6">
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-tight">
-              Tell us about your{" "}
-              <span className="text-[#FFB800]">Concerns</span>
+              Tell us about your <span className="text-warning">Concerns</span>
             </h2>
           </div>
 
@@ -69,7 +68,7 @@ export default function ContactConcerns() {
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Enter Your Name here"
                   required
-                  className="w-full h-[46px] sm:h-[48px] pl-10 pr-4 rounded bg-[#333333] border border-neutral-700 text-xs text-white placeholder:text-gray-400 outline-none focus:border-neutral-500 transition"
+                  className="w-full h-[46px] sm:h-[48px] pl-10 pr-4 rounded bg-GRAY-700 border border-neutral-700 text-xs text-white placeholder:text-gray-400 outline-none focus:border-neutral-500 transition"
                 />
               </div>
             </div>
@@ -99,7 +98,7 @@ export default function ContactConcerns() {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter Your Email here"
                   required
-                  className="w-full h-[46px] sm:h-[48px] pl-10 pr-4 rounded bg-[#333333] border border-neutral-700 text-xs text-white placeholder:text-gray-400 outline-none focus:border-neutral-500 transition"
+                  className="w-full h-[46px] sm:h-[48px] pl-10 pr-4 rounded bg-GRAY-700 border border-neutral-700 text-xs text-white placeholder:text-gray-400 outline-none focus:border-neutral-500 transition"
                 />
               </div>
             </div>
@@ -115,14 +114,14 @@ export default function ContactConcerns() {
                 placeholder="Tell us about your concerns"
                 rows={4}
                 required
-                className="w-full p-3.5 rounded bg-[#333333] border border-neutral-700 text-xs text-white placeholder:text-gray-400 outline-none focus:border-neutral-500 transition resize-none"
+                className="w-full p-3.5 rounded bg-GRAY-700 border border-neutral-700 text-xs text-white placeholder:text-gray-400 outline-none focus:border-neutral-500 transition resize-none"
               />
             </div>
 
             {/* 4. SEND Button */}
             <button
               type="submit"
-              className="w-full h-[48px] rounded bg-[#3B72D9] hover:bg-[#2C62C9] active:scale-[0.99] text-white text-xs font-bold uppercase tracking-wider transition shadow-md mt-2"
+              className="w-full h-[48px] rounded bg-primary hover:bg-primary-hover active:scale-[0.99] text-white text-xs font-bold uppercase tracking-wider transition shadow-md mt-2"
             >
               SEND
             </button>

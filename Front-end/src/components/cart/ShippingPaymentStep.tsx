@@ -85,7 +85,7 @@ export default function ShippingPaymentStep({
         </p>
 
         {paymentMissing && (
-          <p className="text-[11px] text-[#FF3B16] mb-2">
+          <p className="text-[11px] text-error mb-2">
             Please select a payment method to continue.
           </p>
         )}
@@ -103,12 +103,12 @@ export default function ShippingPaymentStep({
                 onClick={() => isAvailable && onSelectPayment(method.id)}
                 className={`w-full text-left rounded-md p-3.5 lg:p-4 transition-all border ${
                   !isAvailable
-                    ? "bg-[#F5F6F6] border-transparent opacity-60 cursor-not-allowed"
+                    ? "bg-gray-50 border-transparent opacity-60 cursor-not-allowed"
                     : isSelected
-                      ? "bg-[#EAEAEA] border-gray-300 cursor-pointer"
+                      ? "bg-GRAY-100 border-gray-300 cursor-pointer"
                       : paymentMissing
-                        ? "bg-[#F5F6F6] border-[#FF3B16] cursor-pointer"
-                        : "bg-[#F5F6F6] border-transparent hover:border-gray-300 cursor-pointer"
+                        ? "bg-gray-50 border-error cursor-pointer"
+                        : "bg-gray-50 border-transparent hover:border-gray-300 cursor-pointer"
                 }`}
               >
                 {/* Header Row: Radio + Name + Logo */}
@@ -119,7 +119,7 @@ export default function ShippingPaymentStep({
                         !isAvailable
                           ? "border-gray-300 bg-gray-100"
                           : isSelected
-                            ? "border-[#3B72D9] bg-[#3B72D9]"
+                            ? "border-primary bg-primary"
                             : "border-gray-300 bg-white"
                       }`}
                     >
@@ -153,7 +153,7 @@ export default function ShippingPaymentStep({
                 </p>
 
                 {!isAvailable && (
-                  <p className="text-[10px] font-semibold text-[#FF3B16] mt-2">
+                  <p className="text-[10px] font-semibold text-error mt-2">
                     Unavailable
                   </p>
                 )}
@@ -173,7 +173,7 @@ export default function ShippingPaymentStep({
         </p>
 
         {shippingMissing && (
-          <p className="text-[11px] text-[#FF3B16] mb-2">
+          <p className="text-[11px] text-error mb-2">
             Please select a shipping method to continue.
           </p>
         )}
@@ -194,12 +194,12 @@ export default function ShippingPaymentStep({
                 onClick={() => isAvailable && onSelectShipping(method.id)}
                 className={`w-full text-left rounded-md p-3.5 lg:p-4 transition-all border ${
                   !isAvailable
-                    ? "bg-[#F5F6F6] border-transparent opacity-60 cursor-not-allowed"
+                    ? "bg-gray-50 border-transparent opacity-60 cursor-not-allowed"
                     : isSelected
-                      ? "bg-[#EAEAEA] border-gray-300 cursor-pointer"
+                      ? "bg-GRAY-100 border-gray-300 cursor-pointer"
                       : shippingMissing
-                        ? "bg-[#F5F6F6] border-[#FF3B16] cursor-pointer"
-                        : "bg-[#F5F6F6] border-transparent hover:border-gray-300 cursor-pointer"
+                        ? "bg-gray-50 border-error cursor-pointer"
+                        : "bg-gray-50 border-transparent hover:border-gray-300 cursor-pointer"
                 }`}
               >
                 {/* Header Row: Radio + Name + Logo */}
@@ -210,7 +210,7 @@ export default function ShippingPaymentStep({
                         !isAvailable
                           ? "border-gray-300 bg-gray-100"
                           : isSelected
-                            ? "border-[#3B72D9] bg-[#3B72D9]"
+                            ? "border-primary bg-primary"
                             : "border-gray-300 bg-white"
                       }`}
                     >
@@ -257,15 +257,15 @@ export default function ShippingPaymentStep({
                         !isAvailable
                           ? "text-gray-400"
                           : method.insuranceAvailable
-                            ? "text-[#10B981]"
-                            : "text-[#FF3B16]"
+                            ? "text-success"
+                            : "text-error"
                       }`}
                     >
                       {method.insuranceAvailable ? "Available" : "Unavailable"}
                     </span>
                   </p>
                   {!isAvailable && (
-                    <p className="text-[10px] font-semibold text-[#FF3B16] mt-0.5">
+                    <p className="text-[10px] font-semibold text-error mt-0.5">
                       Unavailable for your region
                     </p>
                   )}

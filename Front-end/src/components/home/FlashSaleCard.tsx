@@ -75,14 +75,12 @@ export default function FlashSaleCard(product: FlashSaleCardProps) {
         </Link>
 
         <div className="mt-1.5 flex items-center gap-1.5 text-xs">
-          <span className="text-[#FFB900]">
-            {"★".repeat(Math.round(rating))}
-          </span>
+          <span className="text-warning">{"★".repeat(Math.round(rating))}</span>
           <span className="text-gray-400 text-[11px]">({reviews})</span>
         </div>
 
         <div className="mt-2.5 flex items-center justify-between">
-          <span className="text-sm sm:text-base font-bold text-[#FF3B16]">
+          <span className="text-sm sm:text-base font-bold text-error">
             ${price.toFixed(2)}
           </span>
           {originalPrice > price && (
@@ -91,7 +89,7 @@ export default function FlashSaleCard(product: FlashSaleCardProps) {
             </span>
           )}
           {discount > 0 && (
-            <span className="rounded bg-[#FF3B16] px-1.5 py-0.5 text-[10px] font-bold text-white leading-tight">
+            <span className="rounded bg-error px-1.5 py-0.5 text-[10px] font-bold text-white leading-tight">
               -{discount}%
             </span>
           )}

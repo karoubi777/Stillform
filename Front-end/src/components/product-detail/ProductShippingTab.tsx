@@ -130,7 +130,7 @@ export default function ProductShippingTab({
                       aria-hidden="true"
                       className={`w-4 h-4 rounded-[3px] border flex items-center justify-center shrink-0 ${
                         method.insuranceAvailable && isAvailable
-                          ? "bg-[#3B72D9] border-[#3B72D9] text-white"
+                          ? "bg-primary border-primary text-white"
                           : "bg-white border-gray-300"
                       }`}
                     >

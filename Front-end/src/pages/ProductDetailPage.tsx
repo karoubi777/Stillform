@@ -231,7 +231,7 @@ export default function ProductDetailPage() {
         </p>
         <Link
           to="/catalog"
-          className="text-xs font-semibold text-[#3B72D9] hover:underline"
+          className="text-xs font-semibold text-primary hover:underline"
         >
           Back to catalog
         </Link>

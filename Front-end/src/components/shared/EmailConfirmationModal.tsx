@@ -54,7 +54,7 @@ export default function EmailConfirmationModal({
           {type === "registration" ? (
             /* Party Popper Icon (Registration) */
             <svg
-              className="w-16 h-16 text-[#3B72D9]"
+              className="w-16 h-16 text-primary"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -69,7 +69,7 @@ export default function EmailConfirmationModal({
           ) : (
             /* Envelope with @ Icon (Password Reset) */
             <svg
-              className="w-16 h-16 text-[#3B72D9]"
+              className="w-16 h-16 text-primary"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"

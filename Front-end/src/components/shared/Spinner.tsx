@@ -26,7 +26,7 @@ export default function Spinner({
       } ${className}`}
     >
       <svg
-        className={`${SIZE_CLASSES[size]} animate-spin text-[#3B72D9]`}
+        className={`${SIZE_CLASSES[size]} animate-spin text-primary`}
         viewBox="0 0 24 24"
         fill="none"
         aria-hidden="true"

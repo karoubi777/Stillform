@@ -34,7 +34,7 @@ export default function NotFoundProductCard({
       <Link
         to={`/product/${product.id}`}
         state={{ product }}
-        className="w-full h-[210px] flex items-center justify-center p-2 overflow-hidden bg-[#F5F6F6] rounded"
+        className="w-full h-[210px] flex items-center justify-center p-2 overflow-hidden bg-gray-50 rounded"
       >
         <img
           src={product.image}
@@ -75,8 +75,8 @@ export default function NotFoundProductCard({
               <svg
                 className={`w-4 h-4 ${
                   favorited
-                    ? "fill-[#FF3B16] text-[#FF3B16]"
-                    : "fill-none text-gray-400 hover:text-[#FF3B16]"
+                    ? "fill-error text-error"
+                    : "fill-none text-gray-400 hover:text-error"
                 }`}
                 stroke="currentColor"
                 strokeWidth={1.8}
@@ -98,7 +98,7 @@ export default function NotFoundProductCard({
                 <svg
                   key={i}
                   className={`w-3 h-3 ${
-                    i < filledStars ? "text-[#FBBF24]" : "text-gray-200"
+                    i < filledStars ? "text-warning" : "text-gray-200"
                   }`}
                   fill="currentColor"
                   viewBox="0 0 20 20"
@@ -115,7 +115,7 @@ export default function NotFoundProductCard({
 
         {/* Pricing & Discount */}
         <div className="flex items-center gap-2 mt-2 pt-1 border-t border-gray-50">
-          <span className="text-xs sm:text-sm font-bold text-[#FF3B16]">
+          <span className="text-xs sm:text-sm font-bold text-error">
             ${product.price.toFixed(2)}
           </span>
           {product.originalPrice && product.originalPrice > product.price && (
@@ -124,7 +124,7 @@ export default function NotFoundProductCard({
             </span>
           )}
           {discountPercent && (
-            <span className="text-[10px] font-semibold text-[#FF3B16] ml-auto">
+            <span className="text-[10px] font-semibold text-error ml-auto">
               -{discountPercent}%
             </span>
           )}
@@ -133,4 +133,3 @@ export default function NotFoundProductCard({
     </article>
   );
 }
- 

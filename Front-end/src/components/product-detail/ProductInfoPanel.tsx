@@ -24,7 +24,7 @@ export function PurchaseActionsBox({
 
   return (
     <div className="w-full flex flex-col gap-3">
-      <div className="w-full bg-[#EDEDED] rounded-md p-4">
+      <div className="w-full bg-GRAY-100 rounded-md p-4">
         <p className="text-base font-bold text-gray-900 pb-3 border-b border-gray-300/80">
           ${total.toFixed(2)}
         </p>
@@ -34,7 +34,7 @@ export function PurchaseActionsBox({
             type="checkbox"
             checked={addInsurance}
             onChange={(e) => onToggleInsurance(e.target.checked)}
-            className="mt-0.5 w-3.5 h-3.5 rounded-full text-[#3B72D9] focus:ring-0 shrink-0"
+            className="mt-0.5 w-3.5 h-3.5 rounded-full text-primary focus:ring-0 shrink-0"
           />
           <span>
             Add shipping insurance for $9{" "}
@@ -50,7 +50,7 @@ export function PurchaseActionsBox({
           type="button"
           disabled={disabled}
           onClick={onShopNow}
-          className="h-[44px] rounded bg-[#3B72D9] hover:bg-[#2C62C9] disabled:opacity-50 text-white text-xs font-semibold uppercase tracking-wide transition active:scale-[0.99]"
+          className="h-[44px] rounded bg-primary hover:bg-primary-hover disabled:opacity-50 text-white text-xs font-semibold uppercase tracking-wide transition active:scale-[0.99]"
         >
           SHOP NOW
         </button>
@@ -220,7 +220,7 @@ export default function ProductInfoPanel({
           <svg
             className={`w-4 h-4 ${
               isFavorite
-                ? "fill-[#FF3B16] text-[#FF3B16]"
+                ? "fill-error text-error"
                 : "fill-gray-400 text-gray-400"
             }`}
             viewBox="0 0 24 24"
@@ -275,7 +275,7 @@ export default function ProductInfoPanel({
                   type="button"
                   aria-expanded={showSizeGuide}
                   onClick={() => setShowSizeGuide((prev) => !prev)}
-                  className="text-[11px] font-medium text-[#FF8A00] hover:underline mt-2 inline-block"
+                  className="text-[11px] font-medium text-selected hover:underline mt-2 inline-block"
                 >
                   {showSizeGuide ? "Hide size guide" : "Size guideline"}
                 </button>

@@ -46,15 +46,15 @@ export default function FavoritesPage() {
             Favorites
           </h1>
           <p className="text-xs text-gray-400 mt-1">
-            {favoriteIds.length}{" "}
-            {favoriteIds.length === 1 ? "item" : "items"} saved
+            {favoriteIds.length} {favoriteIds.length === 1 ? "item" : "items"}{" "}
+            saved
           </p>
         </div>
 
         {favoriteProducts.length > 0 && (
           <Link
             to="/catalog"
-            className="text-xs font-semibold text-[#3B72D9] hover:underline"
+            className="text-xs font-semibold text-primary hover:underline"
           >
             Continue shopping &rarr;
           </Link>
@@ -67,7 +67,7 @@ export default function FavoritesPage() {
         </div>
       ) : favoriteProducts.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-16 sm:py-24 text-center max-w-[420px] mx-auto">
-          <div className="w-16 h-16 rounded-full bg-red-50 flex items-center justify-center text-[#FF3B16] mb-4">
+          <div className="w-16 h-16 rounded-full bg-red-50 flex items-center justify-center text-error mb-4">
             <svg
               className="w-8 h-8 fill-none stroke-current"
               strokeWidth={1.7}
@@ -91,7 +91,7 @@ export default function FavoritesPage() {
 
           <Link
             to="/catalog"
-            className="inline-flex items-center justify-center px-6 h-[44px] rounded bg-[#3B72D9] hover:bg-[#2C62C9] active:scale-95 text-white text-xs sm:text-sm font-semibold tracking-wide transition shadow-sm"
+            className="inline-flex items-center justify-center px-6 h-[44px] rounded bg-primary hover:bg-primary-hover active:scale-95 text-white text-xs sm:text-sm font-semibold tracking-wide transition shadow-sm"
           >
             Explore Catalog
           </Link>

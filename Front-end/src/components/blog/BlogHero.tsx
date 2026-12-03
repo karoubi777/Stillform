@@ -27,7 +27,7 @@ export default function BlogHero({
   const isBookmarked = bookmarkedIds.includes(activePost.id);
   const isLiked = likedIds.includes(activePost.id);
 
-  const bgColor = activePost.theme?.bgColor ?? "#A891C7";
+  const bgColor = activePost.theme?.bgColor ?? "var(--color-hero-lavender)";
   const accentColor = activePost.theme?.accentColor ?? "#F5B400";
 
   return (
@@ -71,7 +71,7 @@ export default function BlogHero({
                   <path
                     className={
                       isBookmarked
-                        ? "text-[#FF8A00]"
+                        ? "text-selected"
                         : "text-white/50 hover:text-white"
                     }
                     d="M6 2a2 2 0 00-2 2v18l8-4 8 4V4a2 2 0 00-2-2H6z"
@@ -113,7 +113,7 @@ export default function BlogHero({
                   >
                     <svg
                       className={`w-3.5 h-3.5 transition-transform group-active:scale-125 ${
-                        isLiked ? "text-[#FF3B16]" : "text-white/70"
+                        isLiked ? "text-error" : "text-white/70"
                       }`}
                       fill="currentColor"
                       viewBox="0 0 20 20"

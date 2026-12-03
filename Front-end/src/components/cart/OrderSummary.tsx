@@ -56,7 +56,7 @@ export default function OrderSummary({
       */}
       <div
         className="
-          w-[calc(100%+2rem)] -mx-4 px-4 py-6 bg-[#EBEBEB]
+          w-[calc(100%+2rem)] -mx-4 px-4 py-6 bg-GRAY-100
           sm:w-full sm:mx-0 sm:p-5 sm:rounded-md
           sm:min-h-[409px] lg:min-h-[389px]
           flex flex-col justify-between text-xs
@@ -111,8 +111,8 @@ export default function OrderSummary({
                   )}
                 </div>
                 {!isAuthenticated && (
-                  <p className="flex items-center gap-1.5 text-[10px] text-[#FF3B16] mt-1 font-medium">
-                    <span className="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full border border-[#FF3B16] text-[9px] font-bold shrink-0">
+                  <p className="flex items-center gap-1.5 text-[10px] text-error mt-1 font-medium">
+                    <span className="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full border border-error text-[9px] font-bold shrink-0">
                       !
                     </span>
                     <span>You must log in to use the discount code</span>
@@ -127,7 +127,7 @@ export default function OrderSummary({
                     type="checkbox"
                     checked={packInGiftBox}
                     onChange={(e) => onToggleGiftBox(e.target.checked)}
-                    className="w-3.5 h-3.5 rounded text-[#3B72D9] focus:ring-0 shrink-0"
+                    className="w-3.5 h-3.5 rounded text-primary focus:ring-0 shrink-0"
                   />
                   <span className="truncate">Pack in a Gift Box</span>
                 </span>
@@ -158,8 +158,8 @@ export default function OrderSummary({
                 w-full h-[46px] rounded text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition
                 ${
                   canProceed
-                    ? "bg-[#3D3D3D] hover:bg-[#2C2C2C] active:scale-[0.99] cursor-pointer"
-                    : "bg-[#CFCFCF] cursor-not-allowed"
+                    ? "bg-GRAY-700 hover:bg-GRAY-800 active:scale-[0.99] cursor-pointer"
+                    : "bg-DISABLED cursor-not-allowed"
                 }
               `}
             >
@@ -201,8 +201,8 @@ export default function OrderSummary({
               h-full px-3 md:px-4 text-white text-[10px] md:text-[11px] font-semibold leading-tight text-center transition shrink-0
               ${
                 isAuthenticated
-                  ? "bg-[#3B72D9] hover:bg-blue-700"
-                  : "bg-[#262626] hover:bg-black"
+                  ? "bg-primary hover:bg-primary-hover"
+                  : "bg-GRAY-800 hover:bg-black"
               }
             `}
           >
