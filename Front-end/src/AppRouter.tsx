@@ -21,7 +21,7 @@ export default function AppRouter() {
         <Route path="/catalog" element={<Catalogpage />} />
         <Route path="/product/:id" element={<ProductDetailPage />} />
         <Route path="/blog" element={<BlogPage />} />
-        <Route path="about" element={<AboutUsPage></AboutUsPage>} />
+        <Route path="/about" element={<AboutUsPage></AboutUsPage>} />
         <Route path="/favorites" element={<FavoritesPage />} />
       </Route>
       ``

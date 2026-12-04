@@ -7,6 +7,7 @@ import MobileCartSheet from "./MobileCartSheet";
 import { useCart } from "../../context/CartContext";
 import type { Product, CartItem } from "../../types/product";
 import { useLocalStorage } from "../../hooks/useStorage";
+import ThemeToggle from "./ThemeToggle";
 import {
   CATEGORIES,
   buildCatalogUrl,
@@ -93,28 +94,35 @@ export default function Header({ products = [], onMenuClick }: HeaderProps) {
         }`}
       >
         {/* ================= MOBILE HEADER (< 640px) ================= */}
-        <div className="flex flex-col gap-4 w-full px-4 py-2 min-[640px]:hidden">
-          <div className="flex items-center justify-between w-full h-[27px]">
-            <button
-              type="button"
-              onClick={onMenuClick}
-              aria-label="Open menu"
-              className="p-0.5 active:scale-95 transition"
+        <div className="flex flex-col gap-4 w-full px-4 py-2.5 min-[640px]:hidden bg-surface border-b border-line">
+          <div className="grid grid-cols-[1fr_auto_1fr] items-center w-full h-[32px]">
+            {/* Left: Hamburger */}
+            <div className="flex items-center justify-start">
+              <button
+                type="button"
+                onClick={onMenuClick}
+                aria-label="Open menu"
+                className="p-1 text-ink active:scale-95 transition"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  className="h-6 w-6"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                >
+                  <path d="M3 6h18M3 12h18M3 18h18" />
+                </svg>
+              </button>
+            </div>
+
+            {/* Center: Always Dead-Center Logo */}
+            <Link
+              to="/"
+              className="flex items-center gap-1.5 justify-self-center"
             >
               <svg
-                viewBox="0 0 24 24"
-                className="h-6 w-6"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-              >
-                <path d="M3 6h18M3 12h18M3 18h18" />
-              </svg>
-            </button>
-
-            <Link to="/" className="flex items-center gap-1.5">
-              <svg
-                className="h-6 w-6 text-	brand-indigo"
+                className="h-6 w-6 text-brand-indigo"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -122,35 +130,41 @@ export default function Header({ products = [], onMenuClick }: HeaderProps) {
               >
                 <path d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.7 2.39-6.314H5.106m2.394 6.314L5.106 5.272" />
               </svg>
-              <span className="text-xl font-bold tracking-tight text-slate-900">
+              <span className="text-xl font-bold tracking-tight text-ink">
                 Stillform
               </span>
             </Link>
 
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setIsCartOpen((prev) => !prev);
-              }}
-              className="relative p-0.5"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                className="h-6 w-6"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
+            {/* Right: Theme Toggle + Cart */}
+            <div className="flex items-center justify-end gap-3 pr-1.5">
+              <ThemeToggle className="text-ink-muted hover:text-ink" />
+
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setIsCartOpen((prev) => !prev);
+                }}
+                aria-label="Open cart"
+                className="relative p-0.5 text-ink"
               >
-                <path d="M5 8h14l1 13H4L5 8Z" />
-                <path d="M9 8V6a3 3 0 0 1 6 0v2" />
-              </svg>
-              {totalItemsCount > 0 && (
-                <span className="absolute -top-1 -right-2.5 flex h-4 w-4 items-center justify-center rounded-full bg-success text-[10px] font-bold text-white">
-                  {totalItemsCount}
-                </span>
-              )}
-            </button>
+                <svg
+                  viewBox="0 0 24 24"
+                  className="h-6 w-6"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                >
+                  <path d="M5 8h14l1 13H4L5 8Z" />
+                  <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+                </svg>
+                {totalItemsCount > 0 && (
+                  <span className="absolute -top-1.5 -right-2 flex h-4 w-4 items-center justify-center rounded-full bg-success text-[10px] font-bold text-white">
+                    {totalItemsCount}
+                  </span>
+                )}
+              </button>
+            </div>
           </div>
 
           <SearchBar products={products} />
@@ -161,7 +175,7 @@ export default function Header({ products = [], onMenuClick }: HeaderProps) {
           <div className="flex items-center justify-between gap-4 px-4 sm:px-6 lg:px-10 xl:px-14 py-3 min-h-[56px] max-w-[1680px] mx-auto">
             <Link to="/" className="flex items-center gap-2 shrink-0">
               <svg
-                className="w-8 h-8 text-	brand-indigo"
+                className="w-8 h-8 text-brand-indigo"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -311,6 +325,11 @@ export default function Header({ products = [], onMenuClick }: HeaderProps) {
                     <span className="absolute right-0 top-1/2 -translate-y-1/2 pointer-events-none">
                       ▾
                     </span>
+                  </div>
+                  <div className="flex items-center gap-3 text-neutral-300 text-[11px]">
+                    {/* Currency select */}
+                    {/* Language select */}
+                    <ThemeToggle className="text-neutral-300 hover:text-white hover:bg-neutral-700/60" />
                   </div>
                 </div>
               </div>

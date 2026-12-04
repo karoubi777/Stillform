@@ -75,7 +75,7 @@ export default function SearchBar({
     setQuery("");
     // Falls back to product.id if slug is not defined
     const targetPath = product.id;
-    navigate(`/catalog/${targetPath}`);
+    navigate(`/product/${product.id}`);
   }
 
   function handleSubmit(event?: React.SubmitEvent<HTMLFormElement>) {
@@ -90,18 +90,18 @@ export default function SearchBar({
     });
 
     setIsOpen(false);
-    navigate(`/search?${params.toString()}`);
+    navigate(`/catalog?${params.toString()}`);
   }
 
   return (
     <div
       ref={containerRef}
-      className="relative w-full max-w-[440px] md:max-w-[345px]"
+      className="relative w-full max-w-[440px] md:max-w-[345px] mx-auto"
     >
       <form
         role="search"
         onSubmit={handleSubmit}
-        className="flex items-center h-[50px] md:h-[45px] w-full border border-gray-300 bg-white rounded"
+        className="flex items-center h-[50px] md:h-[45px] w-full border border-gray-300 bg-white rounded overflow-hidden"
       >
         <input
           type="search"
@@ -111,16 +111,16 @@ export default function SearchBar({
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search products"
           aria-label="Search products"
-          className="h-full min-w-0 flex-1 px-3 text-sm text-gray-800 outline-none"
+          className="h-full min-w-0 flex-1 px-3 text-sm text-gray-800 bg-transparent outline-none"
         />
 
-        <div className="h-6 w-px bg-gray-300" />
+        <div className="h-6 w-px bg-gray-300 shrink-0" />
 
         <select
           value={category}
           onChange={(e) => setCategory(e.target.value)}
           aria-label="Product category"
-          className="h-full max-w-[120px] bg-white px-2 text-sm capitalize text-gray-700 outline-none"
+          className="h-full w-[76px] sm:w-[90px] shrink-0 bg-white px-2 text-sm capitalize text-gray-700 outline-none truncate"
         >
           <option value="all">All</option>
           {categories.map((cat) => (
@@ -133,7 +133,7 @@ export default function SearchBar({
         <button
           type="submit"
           aria-label="Search"
-          className="h-full px-4 text-sm font-medium text-gray-700 hover:bg-gray-100 transition-colors"
+          className="h-full px-3 sm:px-4 shrink-0 text-sm font-medium text-gray-700 hover:bg-gray-100 transition-colors"
         >
           Search
         </button>

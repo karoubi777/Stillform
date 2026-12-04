@@ -12,10 +12,7 @@ import { mockCartItems } from "../data/masterProducts";
 type LayoutProps = {
   footerVariant?: "default" | "blog";
 };
-export default function SiteLayout({
-  footerVariant,
-  ...headerProps
-}: LayoutProps) {
+export default function SiteLayout({ footerVariant }: LayoutProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const { pathname } = useLocation();
   const activeFooter =

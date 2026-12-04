@@ -198,8 +198,8 @@ export default function ProductDetailTabs({
                 </div>
 
                 {!isExpanded && (
-                  <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-white via-white/85 to-transparent pointer-events-none" />
-                )}
+  <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-background via-background/85 to-transparent pointer-events-none" />
+)}
               </div>
 
               <div className="flex items-center gap-4 mt-4">

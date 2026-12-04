@@ -73,7 +73,7 @@ export default function AboutHero() {
         <div className="hidden md:flex relative shrink-0 bg-blue-tint rounded-2xl p-6 sm:p-8 max-w-[280px] lg:max-w-[320px] w-full text-center mt-12 lg:mt-16 shadow-xs">
           {/* Circular Quote Mark Badge */}
           <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-blue-soft flex items-center justify-center text-primary text-3xl font-serif ">
-            <img src="/images/about-us/quotes.png" alt="" className="paddin" />
+            <img src="/images/about-us/quotes.png" alt="" className="padding" />
           </div>
           <p className="text-xs sm:text-sm font-semibold text-gray-700 leading-relaxed pt-2">
             We have made many people satisfied with our Platform

@@ -9,7 +9,7 @@ export default function HeroTabletDesktop() {
         bg-hero-blue
        
         h-[460px] lg:h-[480px]
-        max-w-[1800x] mx-auto
+        max-w-[1800px] mx-auto
       "
     >
       {/* ========================================================

@@ -116,7 +116,6 @@ export default function PromoBanner({
           </div>
         </article>
       </section>
-      ;
     </div>
   );
 }

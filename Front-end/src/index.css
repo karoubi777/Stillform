@@ -1,8 +1,21 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: "Inter", sans-serif;
-}
-@theme {
+
+  /* =========================================================
+     LIGHT MODE TOKENS (Mild off-white canvas, no harsh glare)
+     ========================================================= */
+  --color-background: #f4f3ef;
+  --color-surface: #faf9f6;
+  --color-border: #dcdad3;
+
+  --color-ink: #1f2023;
+  --color-ink-heading: #18191c;
+  --color-ink-secondary: #555555;
+  --color-ink-muted: #7b7b7b;
+
   /* Brand & Interactive */
   --color-primary: #3b72d9;
   --color-primary-hover: #2c62c9;
@@ -27,25 +40,155 @@
   --color-blue-border: #b4c8e4;
   --color-card-5: #fbe5d8;
 
-  /* Footer / Slate Scale (existing in index.css) */
+  /* Footer / Slate Scale */
   --color-footer-100: #d1e2eb;
   --color-footer-400: #92adc2;
   --color-footer-600: #6c8d9e;
   --color-footer-900: #2e4a53;
 
-  /* Gray Scale (existing in index.css) */
-  --color-gray-50: #f5f5f5;
-  --color-gray-100: #e9e9e9;
+  /* Gray Scale (Light Mode) */
+  --color-gray-50: #f0efeb;
+  --color-gray-100: #e6e4de;
   --color-gray-700: #434343;
   --color-gray-800: #262626;
 }
 
+/* =========================================================
+   DARK MODE VARIABLES (Muddy white main text, gray small text,
+   layered dark surfaces from #0f1115 -> #171a21 -> #1f232c -> #272c37)
+   ========================================================= */
+.dark {
+  color-scheme: dark;
+
+  --color-background: #0f1115;   /* Layer 0: Page canvas */
+  --color-surface: #171a21;      /* Layer 1: Header, cards, modals, inputs */
+  --color-border: #2c313d;       /* Hairline dividers & card borders */
+
+  --color-ink: #d4d6dc;          /* Muddy white: main body & titles */
+  --color-ink-heading: #b8bcc6;  /* Slightly dimmer muddy white for H1-H3 */
+  --color-ink-secondary: #8c929e;/* Gray for descriptions & smaller text */
+  --color-ink-muted: #6e7480;    /* Captions, placeholders, breadcrumbs */
+
+  /* Brand & Interactive */
+  --color-primary: #3b6fd4;
+  --color-primary-hover: #2d5bb8;
+  --color-brand-indigo: #6366f1;
+  --color-button: #3b6fd4;
+
+  /* Semantic Status & Accents */
+  --color-selected: #d97a16;
+  --color-error: #d9482e;
+  --color-warning: #cfa01d;
+  --color-success: #169c6f;
+  --color-disabled: #2b2f3a;
+
+  /* Banners, Cards & Tints */
+  --color-hero-blue: #1b3152;
+  --color-hero-lavender: #312740;
+  --color-promo-blue: #0e3d5c;
+  --color-promo-crimson: #591821;
+  --color-promo-teal: #112b33;
+  --color-blue-tint: #17202e;
+  --color-blue-soft: #1e2a3d;
+  --color-blue-border: #2e405c;
+  --color-card-5: #261b16;
+
+  /* Footer / Slate Scale */
+  --color-footer-100: #161d24;
+  --color-footer-400: #1d2630;
+  --color-footer-600: #24303c;
+  --color-footer-900: #9db6c4;
+
+  /* Gray Scale (Progressive dark steps — NEVER darker than canvas) */
+  --color-gray-50: #1f232c;      /* Layer 2: Muted panels & thumb frames */
+  --color-gray-100: #272c37;     /* Layer 3: OrderSummary, selected cards */
+  --color-gray-700: #2b303a;     /* Dark inputs & charcoal buttons */
+  --color-gray-800: #12141a;     /* Darkest chrome bars (Header nav, Footer bottom) */
+}
+
+/* =========================================================
+   BASE PAGE STYLES
+   ========================================================= */
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-ink);
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  .dark h1,
+  .dark h2,
+  .dark h3,
+  .dark .text-2xl,
+  .dark .text-3xl,
+  .dark .text-4xl {
+    color: var(--color-ink-heading);
+  }
+}
+
+/* =========================================================
+   TOP-LEVEL DARK MODE OVERRIDES (Must NOT be nested inside .dark!)
+   ========================================================= */
+.dark .bg-white {
+  background-color: var(--color-surface);
+}
+
+/* Page roots stay on Layer 0 (#0f1115) while cards/header stay Layer 1 (#171a21) */
+.dark main.bg-white,
+.dark main > .bg-white,
+.dark #root > div > .bg-white {
+  background-color: var(--color-background);
+}
+
+.dark .text-black,
+.dark .text-gray-900,
+.dark .text-gray-800,
+.dark .text-slate-900 {
+  color: var(--color-ink);
+}
+
+.dark .text-gray-700,
+.dark .text-gray-600,
+.dark .text-gray-500 {
+  color: var(--color-ink-secondary);
+}
+
+.dark .text-gray-400,
+.dark .placeholder\:text-gray-400::placeholder {
+  color: var(--color-ink-muted);
+}
+
+.dark .border-gray-100,
+.dark .border-gray-200,
+.dark .border-gray-300 {
+  border-color: var(--color-border);
+}
+
+.dark .divide-gray-100 > :not(:last-child),
+.dark .divide-gray-200 > :not(:last-child) {
+  border-color: var(--color-border);
+}
+
+.dark .hover\:text-black:hover,
+.dark .hover\:text-gray-900:hover {
+  color: var(--color-ink);
+}
+
+.dark .hover\:bg-gray-50:hover,
+.dark .hover\:bg-gray-100:hover {
+  background-color: var(--color-gray-100);
+}
+
 .sec-text {
-  color: #555;
-  font-size: 14;
+  color: var(--color-ink-secondary);
+  font-size: 14px;
 }
 .pr-text {
-  color: [--color-text-primary];
-  font-size: 14;
+  color: var(--color-ink);
+  font-size: 14px;
   font-weight: bold;
 }

@@ -18,7 +18,7 @@ export default function TrendingCard({
   isNewArrival = false,
 }: TrendingCardProps) {
   const targetUrl = id
-    ? `/catalog/${id}`
+    ? `/product/${id}`
     : `/catalog?q=${encodeURIComponent(title)}`;
 
   return (

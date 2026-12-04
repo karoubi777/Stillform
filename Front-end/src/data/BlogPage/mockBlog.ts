@@ -54,7 +54,7 @@ export const MOCK_HERO_BLOGS: BlogPost[] = [
     content:
       "Modern workwear no longer forces a choice between comfort and polish. Relaxed tailoring, neutral palettes, and breathable knits adapt seamlessly across remote days and in-person presentations.",
     category: "Fashion",
-    image: "/images/about/blog-2.png",
+    image: "/images/blog/blog-2.png",
     publishedAt: "02 September 2023",
     likes: 915,
     isLiked: false,

@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+
 import {
   CATEGORIES,
   CATEGORY_MENUS,
@@ -140,6 +141,7 @@ export default function MobileMenu({ isOpen, onClose }: MenuProps) {
         </div>
 
         {/* BOTTOM AUTH & INFO LINKS */}
+
         <div className="bg-white px-4 py-2 border-t border-gray-100 mt-auto">
           {BOTTOM_LINKS.map((link) => (
             <Link

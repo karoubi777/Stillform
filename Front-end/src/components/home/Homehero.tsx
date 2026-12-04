@@ -1,3 +1,5 @@
+import redHero from "../../assets/home/red-hero.jpg";
+import blueHero from "../../assets/home/blue-hero.jpg";
 export default function Homehero() {
   return (
     <>
@@ -27,7 +29,7 @@ export default function Homehero() {
 
           <div className="relative h-full min-h-[200px] w-full">
             <img
-              src="src\assets\home\red-hero.jpg"
+              src={redHero}
               alt="Never-ending summer collection"
               className="h-full w-full object-cover object-center"
             />
@@ -59,14 +61,13 @@ export default function Homehero() {
 
           <div className="relative h-full min-h-[200px] w-full">
             <img
-              src="src\assets\home\blue-hero.jpg"
+              src={blueHero}
               alt="Best lovin sellers collection"
               className="h-full w-full object-cover object-center"
             />
           </div>
         </div>
       </section>
-      <section className="flash-sales"></section>
     </>
   );
 }
