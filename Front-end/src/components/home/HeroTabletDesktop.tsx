@@ -56,7 +56,7 @@ export default function HeroTabletDesktop() {
 
         {/* Bottom Dark Tag */}
         <div className="w-full bg-GRAY-800 py-1.5 text-center">
-          <span className="text-[11px] font-medium text-white tracking-wider uppercase">
+          <span className="text-[11px] font-medium text-gray-900 tracking-wider uppercase">
             19 Jul - 30 Jul
           </span>
         </div>

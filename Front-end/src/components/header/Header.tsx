@@ -8,6 +8,7 @@ import { useCart } from "../../context/CartContext";
 import type { Product, CartItem } from "../../types/product";
 import CurrencySelector from "./CurrencySelector";
 import ThemeToggle from "./ThemeToggle";
+import { HashLink } from "react-router-hash-link";
 
 import {
   CATEGORIES,
@@ -196,12 +197,18 @@ export default function Header({ products = [], onMenuClick }: HeaderProps) {
               <Link to="/blog" className="hover:text-black transition">
                 Blog
               </Link>
-              <Link to="/contact" className="hover:text-black transition">
+              <HashLink
+                to="/about#contact-us"
+                className="hover:text-black transition"
+              >
                 Contact Us
-              </Link>
-              <Link to="/contact" className="hover:text-black transition">
+              </HashLink>
+              <HashLink
+                to="/about#contact-us"
+                className="hover:text-black transition"
+              >
                 Help &amp; support
-              </Link>
+              </HashLink>
             </nav>
 
             <div className="flex items-center gap-3 text-gray-400 shrink-0">

@@ -8,7 +8,12 @@ export const MASTER_PRODUCTS: (Product & { endTime?: string })[] = [
     brand: "Mango",
     name: "Kimono & Caftan - Black - Casual",
     category: "CLOTHES",
-    specialCategories: ["Summer Offer", "Special Offer", "Trending"],
+    specialCategories: [
+      "Summer Offer",
+      "Special Offer",
+      "Trending",
+      "Sport & Outdoor",
+    ],
     model: "Short",
     style: "Casual",
     description:

@@ -1,4 +1,4 @@
-import womanPromoImage from "../assets/home/image-363.png";
+import { PROMO_BANNERS, type PromoBannerItem } from "../data/home/promoBanners";
 
 export const CATEGORIES = [
   "Women",
@@ -28,8 +28,7 @@ export type CategoryMenuConfig = {
     sort?: string;
     special?: string;
   };
-  promoImage?: string;
-  promoAlt?: string;
+  promoBanners?: PromoBannerItem[];
   columns: MegaMenuSection[][];
 };
 
@@ -69,15 +68,19 @@ const SHARED_SECTIONS = {
 export const CATEGORY_MENUS: Record<CategoryName, CategoryMenuConfig> = {
   Women: {
     baseParams: { gender: "Women" },
-    promoImage: womanPromoImage,
-    promoAlt: "Woman fashion collection",
+    promoBanners: [PROMO_BANNERS[0], PROMO_BANNERS[3]], // Summer + Best Sellers
     columns: [
       [
         SHARED_SECTIONS.womanShoeBag,
         {
-          title: "LUXURY & DESIGNER",
-          categoryParam: "Luxury",
-          items: ["Towels", "Bathroom Scales", "Bath Mats", "Shower Caps"],
+          title: "SPECIAL CAMPAIGNS",
+          specialParam: "Summer Offer",
+          items: [
+            "Never-Ending Summer",
+            "Best Lovin Sellers",
+            "Flash Sale",
+            "Top 100",
+          ],
         },
       ],
       [SHARED_SECTIONS.homeTextile, SHARED_SECTIONS.cosmeticsHair],
@@ -97,7 +100,6 @@ export const CATEGORY_MENUS: Record<CategoryName, CategoryMenuConfig> = {
             "Seasonal Collections",
             "Sports Bras",
             "Workout Tops",
-            "Fall Wardrobe",
           ],
         },
       ],
@@ -106,7 +108,7 @@ export const CATEGORY_MENUS: Record<CategoryName, CategoryMenuConfig> = {
 
   Men: {
     baseParams: { gender: "Men" },
-    // Add promoImage here later if needed
+    promoBanners: [PROMO_BANNERS[1], PROMO_BANNERS[2]], // Sport + Special Offer
     columns: [
       [
         {
@@ -148,6 +150,7 @@ export const CATEGORY_MENUS: Record<CategoryName, CategoryMenuConfig> = {
 
   "Mother-Child": {
     baseParams: { gender: "Kids" },
+    promoBanners: [PROMO_BANNERS[0], PROMO_BANNERS[2]],
     columns: [
       [
         {
@@ -176,6 +179,7 @@ export const CATEGORY_MENUS: Record<CategoryName, CategoryMenuConfig> = {
 
   Accessory: {
     baseParams: { category: "Accessory" },
+    promoBanners: [PROMO_BANNERS[2]],
     columns: [
       [
         {
@@ -206,6 +210,7 @@ export const CATEGORY_MENUS: Record<CategoryName, CategoryMenuConfig> = {
 
   Cosmetics: {
     baseParams: { category: "Cosmetics" },
+    promoBanners: [PROMO_BANNERS[2]],
     columns: [
       [SHARED_SECTIONS.cosmeticsHair],
       [
@@ -231,6 +236,7 @@ export const CATEGORY_MENUS: Record<CategoryName, CategoryMenuConfig> = {
 
   "Shoe & Bag": {
     baseParams: { category: "Shoe & Bag" },
+    promoBanners: [PROMO_BANNERS[1], PROMO_BANNERS[3]],
     columns: [
       [SHARED_SECTIONS.womanShoeBag],
       [
@@ -256,6 +262,7 @@ export const CATEGORY_MENUS: Record<CategoryName, CategoryMenuConfig> = {
 
   "Sport & Outdoor": {
     baseParams: { category: "Sport & Outdoor" },
+    promoBanners: [PROMO_BANNERS[1]], // The most famous sport brands
     columns: [
       [SHARED_SECTIONS.sportOutdoors],
       [
@@ -267,7 +274,7 @@ export const CATEGORY_MENUS: Record<CategoryName, CategoryMenuConfig> = {
       [
         {
           title: "ATHLETIC FOOTWEAR",
-          items: ["Running Shoes", "Training Sneakers", "Trail Boots"],
+          items: ["Sneakers", "Running Shoes", "Training Sneakers"],
         },
       ],
       [
@@ -281,11 +288,13 @@ export const CATEGORY_MENUS: Record<CategoryName, CategoryMenuConfig> = {
 
   "Best seller": {
     baseParams: { sort: "popular" },
+    promoBanners: [PROMO_BANNERS[3], PROMO_BANNERS[0]], // Best Lovin Sellers + Summer
     columns: [
       [
         {
           title: "TRENDING FASHION",
-          items: ["Dresses", "Sweater", "Casual Wear", "Minimalist"],
+          specialParam: "Trending",
+          items: ["Trending", "Top 100", "Best Lovin Sellers"],
         },
       ],
       [
@@ -298,30 +307,54 @@ export const CATEGORY_MENUS: Record<CategoryName, CategoryMenuConfig> = {
       [SHARED_SECTIONS.cosmeticsHair],
     ],
   },
+
   "Special Offer": {
     baseParams: { special: "Special Offer" },
+    promoBanners: PROMO_BANNERS, // All 4 campaign banners in a 2x2 grid
     columns: [
       [
         {
-          title: "EXCLUSIVE DEALS",
+          title: "FEATURED BANNERS",
           specialParam: "Special Offer",
-          items: ["Summer Offer", "Flash Sale", "Top 100"],
+          items: [
+            "Never-Ending Summer",
+            "The most famous sport brands",
+            "Weekly Flash & Special Offers",
+            "Best Lovin Sellers",
+          ],
         },
       ],
       [
         {
-          title: "FEATURED CAMPAIGNS",
-          specialParam: "Summer Offer",
-          items: ["Swimwear & Resort", "Casual Essentials", "Dresses"],
+          title: "DEAL COLLECTIONS",
+          specialParam: "Special Offer",
+          items: ["Summer Offer", "Flash Sale", "Top 100", "Trending"],
         },
       ],
     ],
   },
 };
 
+// Direct URL overrides for banner & special-collection names
+const DIRECT_CAMPAIGN_URLS: Record<string, string> = {
+  "Never-Ending Summer": "/catalog?special=Summer+Offer",
+  "Summer Offer": "/catalog?special=Summer+Offer",
+  "The most famous sport brands": "/catalog?category=Sport+%26+Outdoor",
+  "Weekly Flash & Special Offers": "/catalog?special=Special+Offer",
+  "Special Offer": "/catalog?special=Special+Offer",
+  "Best Lovin Sellers": "/catalog?special=Top+100",
+  "Top 100": "/catalog?special=Top+100",
+  "Flash Sale": "/catalog?special=Flash+Sale",
+  Trending: "/catalog?special=Trending",
+};
+
 export function buildCatalogUrl(
   categoryName: CategoryName,
-  options?: { sectionCategory?: string; special?: string; query?: string },
+  options?: {
+    sectionCategory?: string;
+    sectionSpecial?: string;
+    query?: string;
+  },
 ): string {
   const config = CATEGORY_MENUS[categoryName];
   const params = new URLSearchParams();
@@ -333,7 +366,7 @@ export function buildCatalogUrl(
   if (cat) {
     params.set("category", cat);
   }
-  const spec = options?.special ?? config.baseParams.special;
+  const spec = options?.sectionSpecial ?? config.baseParams.special;
   if (spec) {
     params.set("special", spec);
   }
@@ -346,4 +379,19 @@ export function buildCatalogUrl(
 
   const qs = params.toString();
   return qs ? `/catalog?${qs}` : "/catalog";
+}
+
+export function getMegaMenuItemUrl(
+  categoryName: CategoryName,
+  section: MegaMenuSection,
+  item: string,
+): string {
+  if (DIRECT_CAMPAIGN_URLS[item]) {
+    return DIRECT_CAMPAIGN_URLS[item];
+  }
+  return buildCatalogUrl(categoryName, {
+    sectionCategory: section.categoryParam,
+    sectionSpecial: section.specialParam,
+    query: item,
+  });
 }

@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { useCurrency } from "../../context/CurrencyContext";
-import { SUPPORTED_CURRENCIES, type CurrencyCode } from "../../hooks/currency";
+import { useTheme } from "../../context/ThemeContext";
+import CurrencySelector from "./CurrencySelector";
 import {
   CATEGORIES,
   CATEGORY_MENUS,
   buildCatalogUrl,
+  getMegaMenuItemUrl,
   type CategoryName,
 } from "../../data/header";
 
@@ -25,6 +26,7 @@ export default function MobileMenu({ isOpen, onClose }: MenuProps) {
   const [activeCategory, setActiveCategory] = useState<CategoryName | "">(
     "Women",
   );
+  const { isDark, toggleTheme } = useTheme();
 
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
@@ -45,11 +47,11 @@ export default function MobileMenu({ isOpen, onClose }: MenuProps) {
   function handleCategoryClick(category: CategoryName) {
     setActiveCategory((current) => (current === category ? "" : category));
   }
-  const { currency, setCurrency } = useCurrency();
+
   return (
     <div className="fixed inset-0 z-50 flex bg-black/50 backdrop-blur-xs transition-opacity animate-in fade-in">
-      <aside className="relative h-full flex flex-col justify-between overflow-y-auto w-full sm:w-[400px] bg-gray-50 text-GRAY-800 shadow-2xl animate-in slide-in-from-left duration-200">
-        {/* TOP BAR / CLOSE BUTTON */}
+      <aside className="relative h-full flex flex-col justify-between overflow-y-auto w-full sm:w-[400px] bg-gray-50 text-gray-900 shadow-2xl animate-in slide-in-from-left duration-200">
+        {/* TOP BAR & CATEGORIES */}
         <div>
           <header className="sticky top-0 z-10 flex h-[52px] items-center justify-center bg-white border-b border-gray-100">
             <button
@@ -63,12 +65,12 @@ export default function MobileMenu({ isOpen, onClose }: MenuProps) {
             <h2 className="text-sm font-semibold">Menu</h2>
           </header>
 
-          {/* CATEGORIES LIST */}
           <nav className="px-4 pt-3 pb-4">
             {CATEGORIES.map((category) => {
               const isActive = activeCategory === category;
               const menuConfig = CATEGORY_MENUS[category];
               const sections = menuConfig.columns.flat();
+              const banners = menuConfig.promoBanners ?? [];
 
               return (
                 <div key={category}>
@@ -88,7 +90,6 @@ export default function MobileMenu({ isOpen, onClose }: MenuProps) {
                     </span>
                   </button>
 
-                  {/* EXPANDED SUB-CATEGORIES ACCORDION */}
                   {isActive && (
                     <div className="rounded bg-white px-4 py-4 my-1 shadow-xs">
                       <div className="mb-3 pb-2 border-b border-gray-100">
@@ -107,6 +108,7 @@ export default function MobileMenu({ isOpen, onClose }: MenuProps) {
                             <Link
                               to={buildCatalogUrl(category, {
                                 sectionCategory: group.categoryParam,
+                                sectionSpecial: group.specialParam,
                               })}
                               onClick={onClose}
                               className="block mb-2 text-[10px] font-bold tracking-wider uppercase text-gray-900 leading-tight hover:text-selected"
@@ -118,10 +120,11 @@ export default function MobileMenu({ isOpen, onClose }: MenuProps) {
                               {group.items.map((item) => (
                                 <li key={item}>
                                   <Link
-                                    to={buildCatalogUrl(category, {
-                                      sectionCategory: group.categoryParam,
-                                      query: item,
-                                    })}
+                                    to={getMegaMenuItemUrl(
+                                      category,
+                                      group,
+                                      item,
+                                    )}
                                     onClick={onClose}
                                     className="text-[10px] text-gray-500 hover:text-black transition-colors block"
                                   >
@@ -133,6 +136,35 @@ export default function MobileMenu({ isOpen, onClose }: MenuProps) {
                           </div>
                         ))}
                       </div>
+
+                      {/* Clickable Mini Banners inside Mobile Drawer */}
+                      {banners.length > 0 && (
+                        <div className="mt-4 pt-3 border-t border-gray-100 grid grid-cols-1 gap-2">
+                          {banners.map((banner) => (
+                            <Link
+                              key={banner.id}
+                              to={banner.to}
+                              onClick={onClose}
+                              style={{ backgroundColor: banner.bgColor }}
+                              className="flex items-center justify-between h-[64px] rounded overflow-hidden text-white dark:brightness-90"
+                            >
+                              <div className="px-3 py-2 flex-1 min-w-0 text-left">
+                                <p className="text-[11px] font-bold truncate !text-white">
+                                  {banner.title}
+                                </p>
+                                <p className="text-[9px] text-white/85 truncate">
+                                  {banner.subtitle}
+                                </p>
+                              </div>
+                              <img
+                                src={banner.mobileImage || banner.image}
+                                alt={banner.title}
+                                className="w-16 h-full object-cover object-top shrink-0"
+                              />
+                            </Link>
+                          ))}
+                        </div>
+                      )}
                     </div>
                   )}
                 </div>
@@ -141,28 +173,33 @@ export default function MobileMenu({ isOpen, onClose }: MenuProps) {
           </nav>
         </div>
 
-        {/* BOTTOM AUTH & INFO LINKS */}
-
+        {/* BOTTOM SETTINGS + AUTH & INFO LINKS */}
         <div className="bg-white px-4 py-2 border-t border-gray-100 mt-auto">
-          <div className="flex min-h-[42px] items-center justify-between border-b border-gray-100 px-1 text-xs font-semibold text-gray-800">
+          <div className="flex min-h-[44px] items-center justify-between border-b border-gray-100 px-1 text-xs font-semibold text-gray-800">
             <span>Currency</span>
-            <select
-              value={currency}
-              onChange={(e) => setCurrency(e.target.value as CurrencyCode)}
-              aria-label="Select currency"
-              className="bg-transparent text-xs font-medium text-gray-600 outline-none cursor-pointer"
-            >
-              {SUPPORTED_CURRENCIES.map((code) => (
-                <option
-                  key={code}
-                  value={code}
-                  className="bg-white dark:bg-neutral-900 text-gray-900 dark:text-white"
-                >
-                  {code}
-                </option>
-              ))}
-            </select>
+            <CurrencySelector variant="pills" />
           </div>
+
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className="flex min-h-[44px] w-full items-center justify-between border-b border-gray-100 text-xs font-semibold text-gray-800 hover:bg-gray-50 px-1 transition"
+          >
+            <span>Theme</span>
+            <span className="inline-flex items-center gap-2 text-gray-500 font-medium">
+              <span>{isDark ? "Dark" : "Light"}</span>
+              <span
+                className={`w-8 h-4 rounded-full p-0.5 transition-colors flex items-center ${
+                  isDark
+                    ? "bg-primary justify-end"
+                    : "bg-gray-300 justify-start"
+                }`}
+              >
+                <span className="w-3 h-3 rounded-full bg-white shadow-xs" />
+              </span>
+            </span>
+          </button>
+
           {BOTTOM_LINKS.map((link) => (
             <Link
               key={link.label}

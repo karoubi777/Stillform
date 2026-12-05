@@ -11,7 +11,6 @@ import BlogPage from "./pages/BlogPage";
 import AuthLayout from "./components/AuthLayout";
 import AboutUsPage from "./pages/AboutUsPage";
 import FavoritesPage from "./pages/FavoritesPage";
-
 export default function AppRouter() {
   return (
     <Routes> 

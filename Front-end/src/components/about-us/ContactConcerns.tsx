@@ -19,7 +19,10 @@ export default function ContactConcerns() {
   }
 
   return (
-    <section className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-[8.5%] py-12 sm:py-16">
+    <section
+      id="contact-us"
+      className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-[8.5%] py-12 sm:py-16"
+    >
       {/* Container: 
           - Mobile: Single column dark form
           - Tablet & Desktop: 2 equal columns (form on left, photo on right)
@@ -29,7 +32,7 @@ export default function ContactConcerns() {
         <div className="w-full sm:w-1/2 p-6 sm:p-10 lg:p-14 flex flex-col justify-between text-left">
           {/* Header Title with Orange Accent */}
           <div className="mb-6">
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-tight">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-gray-900  tracking-tight leading-tight">
               Tell us about your <span className="text-warning">Concerns</span>
             </h2>
           </div>
