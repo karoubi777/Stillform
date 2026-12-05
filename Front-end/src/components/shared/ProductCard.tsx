@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useFavorites } from "../../hooks/useFavorites";
+import { useCurrency } from "../../context/CurrencyContext";
 import type { Product } from "../../types/product";
 
 interface ProductCardProps {
@@ -12,8 +13,10 @@ export default function ProductCard({
   className = "",
 }: ProductCardProps) {
   const { isFavorite, toggleFavorite } = useFavorites();
+  const { formatPrice } = useCurrency();
   const favorited = isFavorite(product.id);
 
+  // Discount % stays identical regardless of currency
   const discountPercent =
     product.originalPrice > product.price
       ? Math.round(
@@ -23,7 +26,6 @@ export default function ProductCard({
       : null;
 
   const filledStars = Math.round(product.rating);
-
   return (
     <article
       className={`w-full bg-white rounded-md border border-gray-100 shadow-xs overflow-hidden flex flex-col hover:shadow-md transition-shadow ${className}`}
@@ -108,10 +110,12 @@ export default function ProductCard({
 
         {/* Prices */}
         <div className="flex items-center gap-2 mt-1">
-          <span className="text-xs font-bold text-error">${product.price}</span>
+          <span className="text-xs font-bold text-error">
+            {formatPrice(product.price)}
+          </span>
           {product.originalPrice > product.price && (
             <span className="text-[11px] text-gray-400 line-through">
-              ${product.originalPrice}
+              {formatPrice(product.originalPrice)}
             </span>
           )}
           {discountPercent && (

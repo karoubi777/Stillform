@@ -3,6 +3,7 @@ import { useRef } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
 import type { NavigationOptions } from "swiper/types";
+import { useCurrency } from "../../context/CurrencyContext";
 
 import "swiper/css";
 import "swiper/css/navigation";
@@ -25,7 +26,7 @@ export default function CatalogNotFound({
 }: CatalogNotFoundProps) {
   const prevRef = useRef<HTMLButtonElement>(null);
   const nextRef = useRef<HTMLButtonElement>(null);
-
+  const { formatPrice } = useCurrency();
   return (
     <div className="w-full flex flex-col gap-10 min-w-0">
       {/* ========================================================
@@ -148,11 +149,11 @@ export default function CatalogNotFound({
                       </div>
                       <div className="flex items-center gap-2 text-xs mt-2">
                         <span className="font-bold text-error text-sm">
-                          ${product.price.toFixed(2)}
+                          {formatPrice(product.price)}
                         </span>
                         {product.originalPrice && (
                           <span className="text-gray-400 line-through text-[11px]">
-                            ${product.originalPrice.toFixed(2)}
+                            {formatPrice(product.originalPrice)}
                           </span>
                         )}
                       </div>

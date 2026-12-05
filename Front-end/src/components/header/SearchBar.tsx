@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-
+import { useCurrency } from "../../context/CurrencyContext";
 import type { Product } from "../../types/product";
 
 type SearchBarProps = {
@@ -18,6 +18,7 @@ export default function SearchBar({
 }: SearchBarProps) {
   const navigate = useNavigate();
   const containerRef = useRef<HTMLDivElement>(null);
+  const { formatPrice } = useCurrency();
 
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
@@ -161,7 +162,7 @@ export default function SearchBar({
                         {product.name}
                       </span>
                       <span className="block text-xs text-gray-500 font-semibold mt-0.5">
-                        ${product.price.toFixed(2)}
+                        {formatPrice(product.price)}
                       </span>
                     </div>
                   </button>

@@ -1,6 +1,8 @@
 const HERO_IMAGE = "/images/homepage/hero-big.png";
-
+import { useCurrency } from "../../context/CurrencyContext";
 export default function HeroTabletDesktop() {
+  const { formatPrice } = useCurrency();
+
   return (
     <section
       className="
@@ -79,7 +81,7 @@ export default function HeroTabletDesktop() {
 
           {/* Subtitle */}
           <p className="mt-2 sm:mt-3 lg:mt-4 text-xs sm:text-sm md:text-base lg:text-lg font-normal text-white/90">
-            Poolside glam included From $4.99
+            Poolside glam included From {formatPrice(4.99)}
           </p>
 
           {/* SHOP NOW Button: fluid max-width with your exact 243x56 cap */}

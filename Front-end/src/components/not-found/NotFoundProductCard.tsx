@@ -2,6 +2,7 @@
 import { Link } from "react-router-dom";
 import { useFavorites } from "../../hooks/useFavorites"; // Adjust path to your hook
 import type { Product } from "../../types/product";
+import { useCurrency } from "../../context/CurrencyContext";
 
 interface NotFoundProductCardProps {
   product: Product;
@@ -14,7 +15,7 @@ export default function NotFoundProductCard({
 }: NotFoundProductCardProps) {
   const { isFavorite, toggleFavorite } = useFavorites();
   const favorited = isFavorite(product.id);
-
+  const { formatPrice } = useCurrency();
   const discountPercent =
     product.originalPrice && product.originalPrice > product.price
       ? Math.round(
@@ -120,7 +121,7 @@ export default function NotFoundProductCard({
           </span>
           {product.originalPrice && product.originalPrice > product.price && (
             <span className="text-[11px] text-gray-400 line-through">
-              ${product.originalPrice.toFixed(2)}
+              {formatPrice(product.originalPrice)}
             </span>
           )}
           {discountPercent && (

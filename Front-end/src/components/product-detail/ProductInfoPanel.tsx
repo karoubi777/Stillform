@@ -1,5 +1,7 @@
 import { useState, useMemo } from "react";
 import type { Product, ProductVariant } from "../../types/product";
+import { useCurrency } from "../../context/CurrencyContext";
+
 interface PurchaseActionsBoxProps {
   unitPrice: number;
   quantity: number;
@@ -21,12 +23,13 @@ export function PurchaseActionsBox({
 }: PurchaseActionsBoxProps) {
   const insuranceCost = addInsurance ? 9 : 0;
   const total = unitPrice * quantity + insuranceCost;
+  const { formatPrice } = useCurrency();
 
   return (
     <div className="w-full flex flex-col gap-3">
       <div className="w-full bg-GRAY-100 rounded-md p-4">
         <p className="text-base font-bold text-gray-900 pb-3 border-b border-gray-300/80">
-          ${total.toFixed(2)}
+          {formatPrice(total)}
         </p>
 
         <label className="flex items-start gap-2 pt-3 cursor-pointer text-[11px] text-gray-600">
@@ -37,7 +40,7 @@ export function PurchaseActionsBox({
             className="mt-0.5 w-3.5 h-3.5 rounded-full text-primary focus:ring-0 shrink-0"
           />
           <span>
-            Add shipping insurance for $9{" "}
+            Add shipping insurance for {formatPrice(9, 0)}
             <span className="text-gray-400">
               (declared value only if the package gets lost, stolen or damaged.)
             </span>
@@ -109,6 +112,7 @@ export default function ProductInfoPanel({
   onAddToBasket,
 }: ProductInfoPanelProps) {
   const [showSizeGuide, setShowSizeGuide] = useState(false);
+  const { formatPrice } = useCurrency();
 
   const uniqueColors = useMemo(
     () =>
@@ -200,12 +204,12 @@ export default function ProductInfoPanel({
 
           <div className="flex items-center gap-2 mt-1">
             <span className="text-base sm:text-lg font-bold text-gray-900">
-              ${product.price.toFixed(2)}
+              {formatPrice(product.price)}
             </span>
 
             {product.originalPrice > product.price && (
               <span className="text-xs text-gray-400 line-through">
-                ${product.originalPrice.toFixed(2)}
+                {formatPrice(product.originalPrice)}
               </span>
             )}
           </div>

@@ -4,6 +4,7 @@ import type {
   PaymentMethod,
   ShippingMethod,
 } from "../../types/product";
+import { useCurrency } from "../../context/CurrencyContext";
 
 interface ShippingPaymentStepProps {
   paymentMethods: PaymentMethod[];
@@ -94,7 +95,7 @@ export default function ShippingPaymentStep({
           {paymentMethods.map((method) => {
             const isSelected = selectedPaymentId === method.id;
             const isAvailable = method.available;
-
+            const { formatPrice } = useCurrency();
             return (
               <button
                 key={method.id}
@@ -241,17 +242,17 @@ export default function ShippingPaymentStep({
                   }`}
                 >
                   <p>
-                    Delivery time:{" "}
+                    Delivery time:
                     <span className="font-medium">{method.deliveryTime}</span>
                   </p>
                   <p>
-                    Shipping cost:{" "}
+                    Shipping cost:
                     <span className="font-medium">
-                      {method.cost === 0 ? "Free" : `$${method.cost}`}
+                      method.cost === 0 ? "Free" : formatPrice(method.cost)
                     </span>
                   </p>
                   <p>
-                    Insurance:{" "}
+                    Insurance:
                     <span
                       className={`font-semibold ${
                         !isAvailable

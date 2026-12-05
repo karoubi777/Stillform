@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import EmailConfirmationModal from "../components/shared/EmailConfirmationModal";
+import { useCurrency } from "../context/CurrencyContext";
 
 type AuthMode = "signin" | "signup";
 
@@ -29,7 +30,7 @@ export default function AuthPage() {
 
   const canSubmit =
     isEmailValid && isPasswordValid && isNameValid && isTermsValid;
-
+  const { formatPrice } = useCurrency();
   async function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!canSubmit) return;
@@ -288,8 +289,7 @@ export default function AuthPage() {
               />
             </svg>
             <span>
-              Sign up to save $9 for free shipping with Ausff company through
-              australian territory
+              Sign up to save {formatPrice(9, 0)} for free shipping...
             </span>
           </div>
 

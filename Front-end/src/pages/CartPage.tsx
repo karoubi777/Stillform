@@ -1,5 +1,6 @@
 import { useState, useMemo, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { useCurrency } from "../context/CurrencyContext";
 
 import { useSessionStorage, useLocalStorage } from "../hooks/useStorage";
 import { useAuth } from "../context/AuthContext";
@@ -244,7 +245,7 @@ export default function CartPage() {
       total: Math.max(0, totals.total + totals.discount),
     };
   }, [totals, isAuthenticated]);
-
+  const { formatPrice } = useCurrency();
   if (placedOrderId) {
     return (
       <div className="w-full bg-white py-14 px-4 sm:px-6 max-w-[640px] mx-auto text-center">
@@ -395,7 +396,7 @@ export default function CartPage() {
             <p className="text-xs text-gray-600 leading-relaxed mb-4">
               You are about to place an order of{" "}
               <span className="font-bold text-gray-900">
-                ${effectiveTotals.total.toFixed(2)}
+                {formatPrice(effectiveTotals.total)}
               </span>{" "}
               via{" "}
               <span className="font-semibold text-gray-900">

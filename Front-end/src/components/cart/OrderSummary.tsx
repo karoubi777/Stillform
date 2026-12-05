@@ -1,4 +1,5 @@
 import type { CartTotals, CheckoutStep } from "../../types/product";
+import { useCurrency } from "../../context/CurrencyContext";
 
 interface OrderSummaryProps {
   totals: CartTotals;
@@ -36,7 +37,7 @@ export default function OrderSummary({
 
   const giftBoxPrice = packInGiftBox ? 10.9 : 0;
   const itemOptionsCost = Math.max(0, totals.optionsTotal - giftBoxPrice);
-
+  const { formatPrice } = useCurrency();
   return (
     <div
       className="
@@ -72,7 +73,7 @@ export default function OrderSummary({
               <div className="flex justify-between gap-2">
                 <span>Price</span>
                 <span className="font-semibold text-gray-800 whitespace-nowrap">
-                  ${totals.subtotal.toFixed(2)}
+                  {formatPrice(totals.subtotal)}
                 </span>
               </div>
 
@@ -80,7 +81,7 @@ export default function OrderSummary({
                 <div className="flex justify-between gap-2">
                   <span>Item Insurance / Options</span>
                   <span className="font-semibold text-gray-800 whitespace-nowrap">
-                    +${itemOptionsCost.toFixed(2)}
+                    +{formatPrice(itemOptionsCost)}
                   </span>
                 </div>
               )}
@@ -88,14 +89,14 @@ export default function OrderSummary({
               <div className="flex justify-between gap-2">
                 <span>Shipping</span>
                 <span className="font-semibold text-gray-800 whitespace-nowrap">
-                  ${totals.shipping === 0 ? "0" : totals.shipping.toFixed(2)}
+                  {formatPrice(totals.shipping)}
                 </span>
               </div>
 
               <div className="flex justify-between gap-2">
                 <span>Tax</span>
                 <span className="font-semibold text-gray-800 whitespace-nowrap">
-                  ${totals.tax === 0 ? "0" : totals.tax.toFixed(2)}
+                  {formatPrice(totals.tax)}
                 </span>
               </div>
 
@@ -106,7 +107,7 @@ export default function OrderSummary({
                   </span>
                   {isAuthenticated && (
                     <span className="font-semibold text-gray-800 whitespace-nowrap">
-                      -${totals.discount.toFixed(2)}
+                      -{formatPrice(totals.discount)}
                     </span>
                   )}
                 </div>
@@ -132,7 +133,7 @@ export default function OrderSummary({
                   <span className="truncate">Pack in a Gift Box</span>
                 </span>
                 <span className="font-semibold text-gray-800 whitespace-nowrap shrink-0">
-                  $10.90
+                  {formatPrice(10.9)}
                 </span>
               </label>
             </div>
@@ -145,7 +146,7 @@ export default function OrderSummary({
                 Total Price
               </span>
               <span className="text-base font-extrabold text-gray-900 whitespace-nowrap">
-                ${totals.total.toFixed(2)}
+                {formatPrice(totals.total)}
               </span>
             </div>
 

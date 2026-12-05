@@ -6,6 +6,7 @@ import type {
   PaymentMethod,
   ShippingMethod,
 } from "../../types/product";
+import { useCurrency } from "../../context/CurrencyContext";
 
 interface ConfirmationStepProps {
   items: CartItem[];
@@ -53,7 +54,7 @@ export default function ConfirmationStep({
 
   const fullName =
     `${customerInfo.firstName} ${customerInfo.lastName}`.trim() || "—";
-
+  const { formatPrice } = useCurrency();
   return (
     <div className="w-full">
       <h2 className="text-base sm:text-lg font-bold text-gray-900 mb-4">
@@ -109,7 +110,7 @@ export default function ConfirmationStep({
                   {/* Unit Price & Quantity */}
                   <div className="text-right text-xs text-gray-600 shrink-0 w-16 lg:w-20">
                     <p className="whitespace-nowrap">
-                      ${item.product.price.toFixed(2)}
+                      {formatPrice(item.product.price)}
                     </p>
                     <p className="text-[11px] text-gray-500 mt-0.5">
                       x{item.quantity}
@@ -118,7 +119,7 @@ export default function ConfirmationStep({
 
                   {/* Line Total (Row 2 left on mobile/tablet, far right on desktop) */}
                   <div className="w-full lg:w-24 text-left lg:text-right text-xs sm:text-sm font-medium text-gray-800 whitespace-nowrap pl-[68px] lg:pl-0">
-                    ${lineTotal.toFixed(2)}
+                    {formatPrice(lineTotal)}
                   </div>
                 </div>
               );

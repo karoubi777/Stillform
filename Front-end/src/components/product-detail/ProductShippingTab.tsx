@@ -4,6 +4,7 @@ import type {
   PaymentMethod,
   ShippingMethod,
 } from "../../types/product";
+import { useCurrency } from "../../context/CurrencyContext";
 
 interface ProductShippingTabProps {
   countries: CountryOption[];
@@ -23,7 +24,7 @@ function BrandLogo({
   isAvailable: boolean;
 }) {
   const [failed, setFailed] = useState(false);
-
+  const { formatPrice } = useCurrency();
   return (
     <div className="w-[72px] sm:w-[92px] h-[28px] sm:h-[32px] flex items-center justify-start overflow-hidden shrink-0">
       {src && !failed ? (
@@ -55,6 +56,7 @@ export default function ProductShippingTab({
   shippingMethods,
   paymentMethods,
 }: ProductShippingTabProps) {
+  const { formatPrice } = useCurrency();
   return (
     <div className="w-full pt-6 text-left">
       {/* ================= SECTION 1: SHIPPING ================= */}
@@ -120,7 +122,7 @@ export default function ProductShippingTab({
                   />
 
                   <span className="font-medium">
-                    {method.cost === 0 ? "Free" : `$${method.cost}`}
+                    method.cost === 0 ? "Free" : formatPrice(method.cost)
                   </span>
 
                   <span>{method.deliveryTime}</span>

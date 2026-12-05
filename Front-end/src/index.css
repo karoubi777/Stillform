@@ -1,6 +1,9 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
-
+html,
+body {
+  overflow-x: clip;
+}
 @theme {
   --font-sans: "Inter", sans-serif;
 
@@ -60,14 +63,14 @@
 .dark {
   color-scheme: dark;
 
-  --color-background: #0f1115;   /* Layer 0: Page canvas */
-  --color-surface: #171a21;      /* Layer 1: Header, cards, modals, inputs */
-  --color-border: #2c313d;       /* Hairline dividers & card borders */
+  --color-background: #0f1115; /* Layer 0: Page canvas */
+  --color-surface: #171a21; /* Layer 1: Header, cards, modals, inputs */
+  --color-border: #2c313d; /* Hairline dividers & card borders */
 
-  --color-ink: #d4d6dc;          /* Muddy white: main body & titles */
-  --color-ink-heading: #b8bcc6;  /* Slightly dimmer muddy white for H1-H3 */
-  --color-ink-secondary: #8c929e;/* Gray for descriptions & smaller text */
-  --color-ink-muted: #6e7480;    /* Captions, placeholders, breadcrumbs */
+  --color-ink: #d4d6dc; /* Muddy white: main body & titles */
+  --color-ink-heading: #b8bcc6; /* Slightly dimmer muddy white for H1-H3 */
+  --color-ink-secondary: #8c929e; /* Gray for descriptions & smaller text */
+  --color-ink-muted: #6e7480; /* Captions, placeholders, breadcrumbs */
 
   /* Brand & Interactive */
   --color-primary: #3b6fd4;
@@ -100,10 +103,10 @@
   --color-footer-900: #9db6c4;
 
   /* Gray Scale (Progressive dark steps — NEVER darker than canvas) */
-  --color-gray-50: #1f232c;      /* Layer 2: Muted panels & thumb frames */
-  --color-gray-100: #272c37;     /* Layer 3: OrderSummary, selected cards */
-  --color-gray-700: #2b303a;     /* Dark inputs & charcoal buttons */
-  --color-gray-800: #12141a;     /* Darkest chrome bars (Header nav, Footer bottom) */
+  --color-gray-50: #1f232c; /* Layer 2: Muted panels & thumb frames */
+  --color-gray-100: #272c37; /* Layer 3: OrderSummary, selected cards */
+  --color-gray-700: #2b303a; /* Dark inputs & charcoal buttons */
+  --color-gray-800: #12141a; /* Darkest chrome bars (Header nav, Footer bottom) */
 }
 
 /* =========================================================
@@ -117,7 +120,9 @@
   body {
     background-color: var(--color-background);
     color: var(--color-ink);
-    transition: background-color 200ms ease, color 200ms ease;
+    transition:
+      background-color 200ms ease,
+      color 200ms ease;
   }
 
   .dark h1,

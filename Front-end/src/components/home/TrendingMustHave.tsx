@@ -29,7 +29,6 @@ export default function TrendingMustHave({
           Trending must-haves
         </h2>
 
-        {/* Links to Catalog with Special Category */}
         <Link
           to="/catalog?special=Trending"
           className="flex items-center gap-1.5 text-xs sm:text-sm font-medium text-gray-500 hover:text-black transition-colors"
@@ -55,7 +54,7 @@ export default function TrendingMustHave({
         </Swiper>
       </div>
 
-      {/* 2. Tablet: Original vertical stack design, exactly 4 products */}
+      {/* 2. Tablet: Vertical stack, 4 products */}
       <div className="hidden sm:flex lg:hidden flex-col gap-6 items-center w-full">
         {products.slice(0, 4).map((product) => (
           <TrendingCard key={product.id} {...product} />

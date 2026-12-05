@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { useCurrency } from "../../context/CurrencyContext";
 
 type TrendingCardProps = {
   id?: number | string;
@@ -17,6 +18,8 @@ export default function TrendingCard({
   image,
   isNewArrival = false,
 }: TrendingCardProps) {
+  const { formatPrice } = useCurrency();
+
   const targetUrl = id
     ? `/product/${id}`
     : `/catalog?q=${encodeURIComponent(title)}`;
@@ -24,9 +27,11 @@ export default function TrendingCard({
   return (
     <article
       className="
-        flex flex-col justify-between overflow-hidden rounded-xl bg-GRAY-800
-        w-full h-[437px] 
-        sm:max-w-[811px] 
+        flex flex-col justify-between overflow-hidden rounded-xl
+        bg-[#262626] dark:bg-[#171a21]
+        border border-transparent dark:border-[#2c313d]
+        w-full h-[437px]
+        sm:max-w-[811px]
         lg:max-w-[406px]
         mx-auto shadow-md
       "
@@ -34,7 +39,7 @@ export default function TrendingCard({
       {/* Product Image Area */}
       <Link
         to={targetUrl}
-        className="relative flex-1 w-full min-h-0 overflow-hidden block"
+        className="relative flex-1 w-full min-h-0 overflow-hidden block bg-gray-50"
       >
         <img
           src={image}
@@ -64,21 +69,24 @@ export default function TrendingCard({
       </Link>
 
       {/* Product Information Footer */}
-      <div className="flex h-[80px] shrink-0 items-center justify-between gap-3 px-5 py-3 text-white bg-GRAY-800">
-        <div className="min-w-0 flex-1">
-          <h3 className="truncate text-sm sm:text-base font-semibold leading-tight text-white">
+      <div className="flex h-[80px] shrink-0 items-center justify-between gap-3 px-5 py-3 bg-[#262626] dark:bg-[#171a21]">
+        <div className="min-w-0 flex-1 text-left">
+          <h3 className="truncate text-sm sm:text-base font-semibold leading-tight !text-[#e5e7eb]">
             {title}
           </h3>
-          <p className="mt-1 truncate text-xs text-neutral-400">
-            {description}
-          </p>
+          <p className="mt-1 truncate text-xs text-[#a1a7b3]">{description}</p>
         </div>
 
         <Link
           to={targetUrl}
-          className="flex shrink-0 items-center justify-center whitespace-nowrap rounded border border-neutral-500/80 px-3.5 py-2 text-xs font-medium text-neutral-200 transition-colors hover:border-white hover:bg-white hover:text-GRAY-800"
+          className="
+            flex shrink-0 items-center justify-center whitespace-nowrap rounded
+            border border-[#6b7280] px-3.5 py-2 text-xs font-medium text-[#e5e7eb]
+            transition-colors
+            hover:border-[#d4d6dc] hover:bg-[#d4d6dc] hover:text-[#171a21]
+          "
         >
-          ${price.toFixed(0)}&nbsp; Shop Now
+          {formatPrice(price, 0)}&nbsp; Shop Now
         </Link>
       </div>
     </article>

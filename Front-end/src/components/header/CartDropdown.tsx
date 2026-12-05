@@ -1,13 +1,14 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { useCart } from "../../context/CartContext";
+import { useCurrency } from "../../context/CurrencyContext";
 
 type CartDropdownProps = {
   isOpen: boolean;
   onClose: () => void;
 };
 
-export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
+export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {const { formatPrice } = useCurrency();
   const dropdownRef = useRef<HTMLDivElement>(null);
   const { items, orderOptions, totals, removeFromCart, toggleOrderOption } =
     useCart();
@@ -87,13 +88,13 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
                       <p className="text-[10px] text-primary truncate mt-0.5">
                         +{" "}
                         {item.options
-                          .map((o) => `${o.label} ($${o.price})`)
+                          .map((o) => `${o.label} (${formatPrice(o.price)})`)
                           .join(", ")}
                       </p>
                     )}
 
                     <p className="text-[11px] font-bold text-gray-600 mt-0.5">
-                      ${item.product.price.toFixed(2)}
+                      {formatPrice(item.product.price)}
                       {item.quantity > 1 && (
                         <span className="text-gray-400 font-normal ml-1">
                           × {item.quantity}
@@ -151,7 +152,7 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
                   <span className="truncate">{opt.label}</span>
                   <div className="flex items-center gap-2 shrink-0">
                     <span className="font-semibold text-gray-700">
-                      +${opt.price.toFixed(2)}
+                      +{formatPrice(opt.price)}
                     </span>
                     <button
                       type="button"
@@ -172,7 +173,7 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
             <div className="flex items-center justify-between px-1 mb-3">
               <span className="text-xs text-gray-500 font-medium">Total:</span>
               <span className="text-sm font-bold text-gray-900">
-                ${totals.total.toFixed(2)}
+                {formatPrice(totals.total)}
               </span>
             </div>
 

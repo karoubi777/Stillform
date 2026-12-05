@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-
+import { useCurrency } from "../../context/CurrencyContext";
+import { SUPPORTED_CURRENCIES, type CurrencyCode } from "../../hooks/currency";
 import {
   CATEGORIES,
   CATEGORY_MENUS,
@@ -44,7 +45,7 @@ export default function MobileMenu({ isOpen, onClose }: MenuProps) {
   function handleCategoryClick(category: CategoryName) {
     setActiveCategory((current) => (current === category ? "" : category));
   }
-
+  const { currency, setCurrency } = useCurrency();
   return (
     <div className="fixed inset-0 z-50 flex bg-black/50 backdrop-blur-xs transition-opacity animate-in fade-in">
       <aside className="relative h-full flex flex-col justify-between overflow-y-auto w-full sm:w-[400px] bg-gray-50 text-GRAY-800 shadow-2xl animate-in slide-in-from-left duration-200">
@@ -143,6 +144,25 @@ export default function MobileMenu({ isOpen, onClose }: MenuProps) {
         {/* BOTTOM AUTH & INFO LINKS */}
 
         <div className="bg-white px-4 py-2 border-t border-gray-100 mt-auto">
+          <div className="flex min-h-[42px] items-center justify-between border-b border-gray-100 px-1 text-xs font-semibold text-gray-800">
+            <span>Currency</span>
+            <select
+              value={currency}
+              onChange={(e) => setCurrency(e.target.value as CurrencyCode)}
+              aria-label="Select currency"
+              className="bg-transparent text-xs font-medium text-gray-600 outline-none cursor-pointer"
+            >
+              {SUPPORTED_CURRENCIES.map((code) => (
+                <option
+                  key={code}
+                  value={code}
+                  className="bg-white dark:bg-neutral-900 text-gray-900 dark:text-white"
+                >
+                  {code}
+                </option>
+              ))}
+            </select>
+          </div>
           {BOTTOM_LINKS.map((link) => (
             <Link
               key={link.label}

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import type { CartItem, CartItemOption } from "../../types/product";
+import { useCurrency } from "../../context/CurrencyContext";
 
 interface CartItemsListProps {
   items: CartItem[];
@@ -47,7 +48,7 @@ export default function CartItemsList({
             const hasInsurance = item.options.some(
               (o) => o.type === "insurance",
             );
-
+            const { formatPrice } = useCurrency();
             return (
               <div
                 key={item.id}
@@ -110,10 +111,10 @@ export default function CartItemsList({
                           className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-blue-50 text-primary text-[10px] font-medium"
                         >
                           <span>
-                            {opt.label}: +$
-                            {(opt.price * item.quantity).toFixed(2)}{" "}
+                            {opt.label}: +
+                            {formatPrice(opt.price * item.quantity)}
                             <span className="text-[9px] text-blue-400">
-                              (${opt.price}/ea)
+                              ({formatPrice(opt.price)}/ea)
                             </span>
                           </span>
                           {onToggleItemOption && (
@@ -143,7 +144,7 @@ export default function CartItemsList({
                           }
                           className="text-[10px] text-gray-400 hover:text-primary underline transition"
                         >
-                          + Insurance ($9/ea)
+                          + Insurance ({formatPrice(9, 0)}/ea)
                         </button>
                       )}
                     </div>
@@ -152,7 +153,7 @@ export default function CartItemsList({
 
                 {/* Column 2: Unit Price */}
                 <div className="hidden sm:block text-center text-xs font-medium text-gray-600 whitespace-nowrap">
-                  ${item.product.price.toFixed(2)}
+                  {formatPrice(item.product.price)}
                 </div>
 
                 {/* Column 3: Quantity Counter (Strict 101px x 40px) */}
@@ -188,7 +189,7 @@ export default function CartItemsList({
                   <span className="text-xs text-gray-500 font-normal sm:hidden">
                     Total:
                   </span>
-                  <span>${lineTotal.toFixed(2)}</span>
+                  <span>{formatPrice(lineTotal)}</span>
                 </div>
 
                 {/* Column 5: Delete Trash Icon */}

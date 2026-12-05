@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { useFavorites } from "../../hooks/useFavorites";
 import { useCart } from "../../context/CartContext";
 import type { Product, ProductVariant } from "../../types/product";
+import { useCurrency } from "../../context/CurrencyContext";
 
 interface CompactProductCardProps {
   product: Product;
@@ -14,7 +15,7 @@ export default function CompactProductCard({
 }: CompactProductCardProps) {
   const { isFavorite, toggleFavorite } = useFavorites();
   const { addToCart } = useCart();
-
+  const { formatPrice } = useCurrency();
   const favorited = isFavorite(product.id);
   const defaultVariant = product.variants[0];
   const thumbnail = product.image || defaultVariant?.images[0] || "";
@@ -93,11 +94,11 @@ export default function CompactProductCard({
 
           <div className="flex items-center gap-1.5 mt-1 flex-wrap">
             <span className="text-xs font-bold text-error">
-              ${product.price.toFixed(2)}
+              {formatPrice(product.price)}
             </span>
             {product.originalPrice > product.price && (
               <span className="text-[10px] text-gray-400 line-through">
-                ${product.originalPrice.toFixed(2)}
+                {formatPrice(product.originalPrice)}
               </span>
             )}
             {discountPercent && (
@@ -115,7 +116,7 @@ export default function CompactProductCard({
           className="w-full h-[30px] rounded border border-gray-300 text-[11px] hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed active:scale-95 transition flex items-center justify-center gap-2"
         >
           <span className="text-gray-500 font-normal">
-            ${Math.round(product.price)}
+            {formatPrice(product.price, 0)}
           </span>
           <span className="font-semibold text-gray-800">
             {isOutOfStock ? "Out of stock" : "Add to cart"}

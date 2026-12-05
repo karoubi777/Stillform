@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useCart } from "../../context/CartContext";
+import { useCurrency } from "../../context/CurrencyContext";
 
 type MobileCartSheetProps = {
   isOpen: boolean;
@@ -19,7 +20,7 @@ export default function MobileCartSheet({
     removeFromCart,
     toggleOrderOption,
   } = useCart();
-
+  const { formatPrice } = useCurrency();
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = "hidden";
@@ -104,12 +105,12 @@ export default function MobileCartSheet({
                         <p className="text-[11px] text-primary mt-0.5 truncate">
                           +{" "}
                           {item.options
-                            .map((o) => `${o.label} ($${o.price})`)
+                            .map((o) => `${o.label} (${formatPrice(o.price)})`)
                             .join(", ")}
                         </p>
                       )}
                       <p className="text-xs text-gray-700 font-bold mt-1">
-                        ${item.product.price.toFixed(2)}
+                        {formatPrice(item.product.price)}
                         {item.quantity > 1 && (
                           <span className="text-gray-400 font-normal ml-1">
                             × {item.quantity}
@@ -154,7 +155,7 @@ export default function MobileCartSheet({
                     <span>{opt.label}</span>
                     <div className="flex items-center gap-2">
                       <span className="font-semibold text-gray-800">
-                        +${opt.price.toFixed(2)}
+                        +{formatPrice(opt.price)}
                       </span>
                       <button
                         type="button"
@@ -173,7 +174,7 @@ export default function MobileCartSheet({
             <div className="flex items-center justify-between border-t border-gray-100 pt-3">
               <span className="text-sm text-gray-500">Total:</span>
               <span className="text-base font-bold text-gray-900">
-                ${totals.total.toFixed(2)}
+                {formatPrice(totals.total)}
               </span>
             </div>
 

@@ -6,8 +6,9 @@ import CartDropdown from "./CartDropdown";
 import MobileCartSheet from "./MobileCartSheet";
 import { useCart } from "../../context/CartContext";
 import type { Product, CartItem } from "../../types/product";
-import { useLocalStorage } from "../../hooks/useStorage";
+import CurrencySelector from "./CurrencySelector";
 import ThemeToggle from "./ThemeToggle";
+
 import {
   CATEGORIES,
   buildCatalogUrl,
@@ -22,15 +23,6 @@ type HeaderProps = {
 
 export default function Header({ products = [], onMenuClick }: HeaderProps) {
   const { totalItemsCount } = useCart();
-  const [currency, setCurrency] = useLocalStorage<"EUR" | "USD">(
-    "stillform_currency",
-    "EUR",
-  );
-
-  const [language, setLanguage] = useLocalStorage<"Deutsch" | "English">(
-    "stillform_language",
-    "Deutsch",
-  );
 
   // 1. Smart Sticky Scroll Logic
   const [isVisible, setIsVisible] = useState(true);
@@ -94,15 +86,15 @@ export default function Header({ products = [], onMenuClick }: HeaderProps) {
         }`}
       >
         {/* ================= MOBILE HEADER (< 640px) ================= */}
-        <div className="flex flex-col gap-4 w-full px-4 py-2.5 min-[640px]:hidden bg-surface border-b border-line">
+        <div className="flex flex-col gap-4 w-full px-4 py-2.5 min-[640px]:hidden bg-white border-b border-gray-100">
           <div className="grid grid-cols-[1fr_auto_1fr] items-center w-full h-[32px]">
-            {/* Left: Hamburger */}
-            <div className="flex items-center justify-start">
+            {/* Left: Hamburger + Currency */}
+            <div className="flex items-center justify-start gap-2">
               <button
                 type="button"
                 onClick={onMenuClick}
                 aria-label="Open menu"
-                className="p-1 text-ink active:scale-95 transition"
+                className="p-0.5 active:scale-95 transition"
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -114,9 +106,11 @@ export default function Header({ products = [], onMenuClick }: HeaderProps) {
                   <path d="M3 6h18M3 12h18M3 18h18" />
                 </svg>
               </button>
+
+              <CurrencySelector triggerClassName="text-gray-700 hover:bg-gray-100" />
             </div>
 
-            {/* Center: Always Dead-Center Logo */}
+            {/* Center: Dead-Center Logo */}
             <Link
               to="/"
               className="flex items-center gap-1.5 justify-self-center"
@@ -130,15 +124,14 @@ export default function Header({ products = [], onMenuClick }: HeaderProps) {
               >
                 <path d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.7 2.39-6.314H5.106m2.394 6.314L5.106 5.272" />
               </svg>
-              <span className="text-xl font-bold tracking-tight text-ink">
+              <span className="text-xl font-bold tracking-tight text-slate-900">
                 Stillform
               </span>
             </Link>
 
             {/* Right: Theme Toggle + Cart */}
-            <div className="flex items-center justify-end gap-3 pr-1.5">
-              <ThemeToggle className="text-ink-muted hover:text-ink" />
-
+            <div className="flex items-center justify-end gap-2.5 pr-1.5">
+              <ThemeToggle />
               <button
                 type="button"
                 onClick={(e) => {
@@ -146,7 +139,7 @@ export default function Header({ products = [], onMenuClick }: HeaderProps) {
                   setIsCartOpen((prev) => !prev);
                 }}
                 aria-label="Open cart"
-                className="relative p-0.5 text-ink"
+                className="relative p-0.5"
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -276,61 +269,9 @@ export default function Header({ products = [], onMenuClick }: HeaderProps) {
                 </button>
                 <div className="flex items-center gap-3 text-neutral-300 text-[11px]">
                   {/* Currency */}
-                  <div className="relative">
-                    <select
-                      value={currency}
-                      onChange={(e) =>
-                        setCurrency(e.target.value as "USD" | "EUR")
-                      }
-                      className="appearance-none bg-transparent pr-4 cursor-pointer outline-none"
-                      aria-label="Select currency"
-                    >
-                      <option value="USD" className="bg-neutral-900 text-white">
-                        USD
-                      </option>
-                      <option value="EUR" className="bg-neutral-900 text-white">
-                        EUR
-                      </option>
-                    </select>
+                  <CurrencySelector triggerClassName="text-neutral-300 hover:text-white hover:bg-neutral-700/60" />
 
-                    <span className="absolute right-0 top-1/2 -translate-y-1/2 pointer-events-none">
-                      ▾
-                    </span>
-                  </div>
-
-                  {/* Language */}
-                  <div className="relative">
-                    <select
-                      value={language}
-                      onChange={(e) =>
-                        setLanguage(e.target.value as "English" | "Deutsch")
-                      }
-                      className="appearance-none bg-transparent pr-4 cursor-pointer outline-none"
-                      aria-label="Select language"
-                    >
-                      <option
-                        value="English"
-                        className="bg-neutral-900 text-white"
-                      >
-                        English
-                      </option>
-                      <option
-                        value="Deutsch"
-                        className="bg-neutral-900 text-white"
-                      >
-                        Deutsch
-                      </option>
-                    </select>
-
-                    <span className="absolute right-0 top-1/2 -translate-y-1/2 pointer-events-none">
-                      ▾
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-3 text-neutral-300 text-[11px]">
-                    {/* Currency select */}
-                    {/* Language select */}
-                    <ThemeToggle className="text-neutral-300 hover:text-white hover:bg-neutral-700/60" />
-                  </div>
+                  <ThemeToggle className="text-neutral-300 hover:text-white  " />
                 </div>
               </div>
 

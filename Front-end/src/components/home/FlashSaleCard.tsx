@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { useCountdown } from "../../hooks/useCountdown";
 import type { FlashSaleProduct } from "../../types/product";
+import { useCurrency } from "../../context/CurrencyContext";
 
 type FlashSaleCardProps = FlashSaleProduct;
 
@@ -20,7 +21,7 @@ export default function FlashSaleCard(product: FlashSaleCardProps) {
   const time = useCountdown(endTime);
   const discount =
     originalPrice > price ? Math.round((1 - price / originalPrice) * 100) : 0;
-
+const { formatPrice } = useCurrency();
   return (
     <article className="flex flex-col justify-between rounded-2xl bg-white p-4 border border-gray-100 shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-lg transition-shadow w-full max-w-[396px] lg:max-w-[300px] h-[380px] mx-auto">
       {/* Countdown Timer Header */}
@@ -81,11 +82,11 @@ export default function FlashSaleCard(product: FlashSaleCardProps) {
 
         <div className="mt-2.5 flex items-center justify-between">
           <span className="text-sm sm:text-base font-bold text-error">
-            ${price.toFixed(2)}
+            {formatPrice(price)}
           </span>
           {originalPrice > price && (
             <span className="text-xs text-gray-400 line-through">
-              ${originalPrice.toFixed(2)}
+              {formatPrice(originalPrice)}
             </span>
           )}
           {discount > 0 && (
